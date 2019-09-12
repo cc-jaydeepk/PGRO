@@ -3,6 +3,7 @@ package com.pgro.app;
 
 public class Constants {
 
+    //splash screen
     public static final int SPLASH_TIME_OUT = 3000;
 
     //web service Constants

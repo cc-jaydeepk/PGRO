@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">PGRO</string>
+
+
+    <!-- validation messages -->
+    <string name="enter_name">Please enter name.</string>
+    <string name="enter_email">Please enter email.</string>
+    <string name="enter_valid_email">Please enter valid email.</string>
+    <string name="enter_postcode">Please enter Postcode.</string>
+
+    <string name="enter_farm_name">Please enter Farm name.</string>
+    <string name="enter_field_name">Please enter Field name.</string>
+    <string name="enter_email_id">Please enter email id.</string>
+    <string name="enter_notes">Please enter notes.</string>
+    <string name="provide_gps_or_postcode">Please provide either Location or Postcode.</string>
+    <string name="capture_or_add_picture">Please either capture or add a picture.</string>
+
+
+    <!-- Register screen -->
+    <string name="register_title">Register</string>
+    <string name="submitting">Submitting…</string>
+    <string name="updating_data">Checking for updates, please wait…</string>
+    <string name="please_wait">Please wait…</string>
+
+
+    <!-- Alert/Error messages  -->
+    <string name="check_internet">Please check your internet connection.</string>
+    <string name="something_wrong">Something went wrong, please try later.</string>
+    <string name="no_image">No image available.</string>
+
+    <!--Drawer Menu-->
+    <string name="introduction">HOME</string>
+    <string name="peas">COMBINING PEAS</string>
+    <string name="growing_guide">GROWING GUIDE</string>
+    <string name="agronomy_guide">AGRONOMY GUIDE</string>
+    <string name="field_beans">FIELD BEANS</string>
+    <string name="vining_peas">VINING PEAS</string>
+    <string name="other_pulses">OTHER PULSES</string>
+    <string name="other_legumes">OTHER LEGUMES</string>
+    <string name="bean_seed_fly">BEAN SEED FLY</string>
+    <string name="pests_and_diseases">PESTS, DISEASES &amp; DEFICIENCIES</string>
+    <string name="growth_stage_lookup">GROWTH STAGE GUIDE</string>
+    <string name="calculator">CALCULATOR</string>
+    <string name="reports">REPORTS</string>
+    <string name="my_reports">MY REPORTS</string>
+    <!--<string name="comments_list">2017 COMMENTS</string>-->
+    <string name="comments_list">ANNUAL STATEMENT</string>
+    <string name="recommended_list">RECOMMENDED LIST</string>
+    <string name="settings">SETTINGS</string>
+    <string name="check_for_updates">CHECK FOR UPDATES</string>
+    <string name="peas_variety">PEAS | VARIETIES</string>
+    <string name="field_beans_variety">FIELD BEANS | VARIETIES</string>
+    <string name="vining_peas_variety">VINING PEAS | VARIETIES</string>
+    <string name="maturity_to_avola">MATURITY TO AVOLA (days)</string>
+    <string name="maturity_to_waverex">MATURITY TO WAVEREX (days)</string>
+    <string name="calc_seed_rate">SEED RATE</string>
+    <string name="calc_loss_weigth">LOSS IN WEIGHT</string>
+    <string name="lorem_ipsum">lorem epusmsd ksm asnnuhdf jadj asjn sadjnu lmansd lakn sdn dlaknd sasdoia andasn sdi fsnfki ksndf if snfkns dflflksd fiosdfn alkndi  asnd andna dlkan sd uhdf jadj asjn sadjnu lmansd lakn sdn dlaknd sasdoia andasn sdi fsnfki ksndf if snfkns dflflksd fiosdfn alkndi  asnd andna dlkan sd</string>
+
+    <!-- home screen -->
+    <string name="home_title">WELCOME TO THE PGRO</string>
+
+    <!-- calc screen -->
+    <string name="calc_lable_thousand_seed_weight">Thousand seed weight (g):</string>
+    <string name="calc_lable_target_population">Target Population:</string>
+    <string name="calc_lable_germination">Germination:</string>
+    <string name="calc_label_field_losses">Field losses:</string>
+    <string name="calc_label_initial_weight">Initial weight:</string>
+    <string name="calc_label_initial_moisture">Initial moisture content:</string>
+    <string name="calc_label_final_moisture">Final moisture content:</string>
+    <string name="calculate_btn">CALCULATE</string>
+    <string name="calc_clear_all_btn">Clear all</string>
+    <string name="calc_btn_restart">RESTART</string>
+    <string name="create_report">CREATE REPORT</string>
+
+
+    <!-- help screen -->
+    <string name="help">HELP</string>
+
+    <!--growth stage-->
+    <string name="growth_title_desc">Key pea growth stages taken from BBCH monograph: Growth stages of mono and dicotyledonous plants 2. Edition, 2001 (Weber and Bleiholder, 1990; Feller et al., 1995b)</string>
+
+    <string name="report_list_title_desc">Listed below are reports you have submitted. A new report can be submitted from the Pests, Diseases and Deficiencies section</string>
+
+</resources>

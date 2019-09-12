@@ -1,0 +1,435 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context="com.pgro.fragment.HomeFragment">
+
+
+    <com.pgro.customview.CustomTextView
+        style="@style/screen_title_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/screen_title_margin_top"
+        android:text="@string/home_title"
+        custom_textview:fonttype="light" />
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="@dimen/screen_content_width"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingBottom="20dp"
+            android:paddingTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/hf_llPeas"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@drawable/round_top_left_corner" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.9"
+                        android:background="@drawable/round_top_right_corner"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.9"
+                            android:orientation="vertical">
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/peas"
+                                custom_textview:fonttype="bold" />
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_subitem_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/agronomy_guide"
+                                custom_textview:fonttype="regular" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.1"
+                            android:src="@drawable/ic_right_arrow" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/hf_llBeans"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:background="@color/white_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@color/green_2" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8"
+                        android:orientation="vertical">
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/field_beans"
+                            custom_textview:fonttype="bold" />
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_subitem_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/agronomy_guide"
+                            custom_textview:fonttype="regular" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.1"
+                        android:src="@drawable/ic_right_arrow" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/hf_llViningPeas"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:background="@color/offwhite"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@color/green_3" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8"
+                        android:orientation="vertical">
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/vining_peas"
+                            custom_textview:fonttype="bold" />
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_subitem_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/growing_guide"
+                            custom_textview:fonttype="regular" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.1"
+                        android:src="@drawable/ic_right_arrow" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/hf_llPulses"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:background="@color/white_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@color/green_4" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8"
+                        android:orientation="vertical">
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/other_pulses"
+                            custom_textview:fonttype="bold" />
+
+                        <com.pgro.customview.CustomTextView
+                            style="@style/category_list_subitem_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text="@string/growing_guide"
+                            custom_textview:fonttype="regular" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.1"
+                        android:src="@drawable/ic_right_arrow" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/hf_llLegumes"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@color/green_5" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.9"
+                        android:background="@color/offwhite"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.9"
+                            android:orientation="vertical">
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/other_legumes"
+                                custom_textview:fonttype="bold" />
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_subitem_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/growing_guide"
+                                custom_textview:fonttype="regular" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.1"
+                            android:src="@drawable/ic_right_arrow" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/hf_llBeanSeedFly"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/drawer_menu_itemsize"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.1"
+                        android:background="@drawable/home_round_bottom_left_corner" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.9"
+                        android:background="@drawable/home_round_bottom_right_corner"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.9"
+                            android:orientation="vertical">
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/bean_seed_fly"
+                                custom_textview:fonttype="bold" />
+
+                            <com.pgro.customview.CustomTextView
+                                style="@style/category_list_subitem_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:text="@string/growing_guide"
+                                android:visibility="gone"
+                                custom_textview:fonttype="regular" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.1"
+                            android:src="@drawable/ic_right_arrow" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/home_screen_square_section_height"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/square_content_margin_top"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="1">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:orientation="vertical"
+                    android:weightSum="1">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/hf_tvPests"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/round_square_left_top_corner"
+                        android:gravity="center_vertical|left"
+                        android:paddingLeft="@dimen/screen_padding_left_right"
+                        android:paddingRight="@dimen/intro_screen_growth_right_padding"
+                        android:text="@string/pests_and_diseases"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/content_text_size"
+                        custom_textview:fonttype="bold" />
+
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/hf_tvGrowthStage"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/round_square_left_bottom_corner"
+                        android:gravity="center_vertical|left"
+                        android:paddingLeft="@dimen/screen_padding_left_right"
+                        android:paddingRight="@dimen/intro_screen_growth_right_padding"
+                        android:text="@string/growth_stage_lookup"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/content_text_size"
+                        custom_textview:fonttype="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:orientation="vertical"
+                    android:weightSum="1">
+
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/hf_tvCalculator"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/round_square_right_top_corner"
+                        android:gravity="center_vertical|left"
+                        android:paddingLeft="@dimen/screen_padding_left_right"
+                        android:text="@string/calculator"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/content_text_size"
+                        custom_textview:fonttype="bold" />
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/hf_tvReports"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/round_square_right_bottom_corner"
+                        android:gravity="center_vertical|left"
+                        android:paddingLeft="@dimen/screen_padding_left_right"
+                        android:text="@string/reports"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/content_text_size"
+                        custom_textview:fonttype="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+    </ScrollView>
+</FrameLayout>

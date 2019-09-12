@@ -1,0 +1,118 @@
+package com.pgro.adapter;
+
+
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.nostra13.universalimageloader.core.DisplayImageOptions;
+import com.nostra13.universalimageloader.core.ImageLoader;
+import com.nostra13.universalimageloader.core.assist.ImageScaleType;
+import com.pgro.R;
+import com.pgro.requestVo.CreateReportRequestVo;
+
+import java.util.List;
+
+public class ReportListAdapter extends BaseAdapter {
+
+    private Context mContext;
+    private LayoutInflater layoutInflater;
+    private List<CreateReportRequestVo> reportList = null;
+    private DisplayImageOptions options;
+
+    public ReportListAdapter(Context mContext, List<CreateReportRequestVo> reportList) {
+        this.mContext = mContext;
+        this.reportList = reportList;
+        layoutInflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+
+        options = new DisplayImageOptions.Builder()
+                .showImageForEmptyUri(R.drawable.ic_pgro_small)
+                .showImageOnFail(R.drawable.ic_pgro_small)
+                .cacheInMemory(true)
+                .cacheOnDisk(true)
+                .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
+                .considerExifParams(true)
+                .build();
+    }
+
+    @Override
+    public int getCount() {
+        return reportList.size();
+    }
+
+    @Override
+    public CreateReportRequestVo getItem(int position) {
+        return reportList.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return reportList.indexOf(getItem(position));
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+
+        ViewHolder viewHolder;
+
+        if (convertView == null) {
+            convertView = layoutInflater.inflate(R.layout.report_list_item_layout, parent, false);
+            viewHolder = new ViewHolder(convertView);
+            convertView.setTag(viewHolder);
+        } else {
+            viewHolder = (ViewHolder) convertView.getTag();
+        }
+
+        viewHolder.tvReportTitle.setText(getItem(position).getPest_disease().toUpperCase());
+        viewHolder.tvFarmName.setText(getItem(position).getFarmName());
+        viewHolder.tvReportDate.setText(getItem(position).getDatetime());
+        ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
+
+
+        if (position % 2 == 0) {
+            viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.offwhite));
+        } else {
+            viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
+        }
+
+        if (position == 0) {
+
+            viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_top_right_corner));
+
+        } else if (position == getCount() - 1) {
+
+            viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_bottom_right_corner));
+        }
+
+        if(getCount() == 1)
+        {
+            viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner));
+        }
+
+        return convertView;
+    }
+
+
+    private class ViewHolder {
+
+        ImageView ivReportPicture;
+        TextView tvReportTitle, tvFarmName, tvReportDate;
+        LinearLayout llContainer;
+
+        public ViewHolder(View view) {
+
+            llContainer = (LinearLayout) view.findViewById(R.id.rlil_llContainer);
+            tvReportTitle = (TextView) view.findViewById(R.id.rlil_tvReportTitle);
+            tvFarmName = (TextView) view.findViewById(R.id.rlil_tvFarmName);
+            tvReportDate = (TextView) view.findViewById(R.id.rlil_tvReportDate);
+            ivReportPicture = (ImageView) view.findViewById(R.id.rlil_ivReportImage);
+
+        }
+    }
+}

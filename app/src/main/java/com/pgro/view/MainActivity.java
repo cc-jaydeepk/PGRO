@@ -1,0 +1,655 @@
+package com.pgro.view;
+
+import android.app.ProgressDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentManager;
+import android.support.v4.app.FragmentTransaction;
+import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.AnalyticsListener;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.gson.Gson;
+import com.jeremyfeinstein.slidingmenu.lib.SlidingMenu;
+import com.pgro.R;
+import com.pgro.app.BaseActivity;
+import com.pgro.app.Constants;
+import com.pgro.dao.CategoryDao;
+import com.pgro.dao.CombiningPeasDao;
+import com.pgro.dao.FieldBeansDao;
+import com.pgro.dao.ViningPeasDao;
+import com.pgro.dataBean.CategoryVo;
+import com.pgro.dataBean.CombiningPeasVo;
+import com.pgro.dataBean.FieldBeansVo;
+import com.pgro.dataBean.ViningPeasVo;
+import com.pgro.dataBean.ViningPeasWsVo;
+import com.pgro.fragment.CalculatorFragment;
+import com.pgro.fragment.FieldBeansFragment;
+import com.pgro.fragment.GrowthStageLookupFragment;
+import com.pgro.fragment.HomeFragment;
+import com.pgro.fragment.OtherLegumesFragment;
+import com.pgro.fragment.OtherPulsesFragment;
+import com.pgro.fragment.PeasFragment;
+import com.pgro.fragment.PestsAndDiseaseFragment;
+import com.pgro.fragment.ReportsFragment;
+import com.pgro.fragment.ViningPeasFragment;
+import com.pgro.network.ApiConstants;
+import com.pgro.requestVo.GetUpdateRequestVo;
+import com.pgro.responseVo.UpdateResponseVo;
+import com.pgro.util.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+public class MainActivity extends BaseActivity implements View.OnClickListener {
+
+    private static final String TAG = RegistrationActivity.class.getSimpleName();
+    private Context mContext;
+    private SlidingMenu slidingmenu;
+    private ImageView ivDrawer, ivSettings, ivSearch, mIvHelp;
+    private boolean isSecondaryMenuOpen = false;
+    private LinearLayout mllPeas, mllIntroduction, mllFieldBeans, mllVining, mllPulses, mllLegumes, mllBeanSeedFly, mllPests, mllGrowhtStage, mllCalculator, mllReports, mllCheckUpdate;
+    private ProgressDialog mProgressDialog;
+    private CategoryDao categoryDao;
+    private CombiningPeasDao combiningPeasDao;
+    private FieldBeansDao fieldBeansDao;
+    private ViningPeasDao viningPeasDao;
+    private String[] values = new String[2];
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        mContext = MainActivity.this;
+
+        categoryDao = new CategoryDao(mContext);
+        combiningPeasDao = new CombiningPeasDao(mContext);
+        fieldBeansDao = new FieldBeansDao(mContext);
+        viningPeasDao = new ViningPeasDao(mContext);
+
+        initView();
+
+    }
+
+    /**
+     * This method initializes the UI components and related Listeners.
+     */
+    private void initView() {
+
+        ivDrawer = (ImageView) findViewById(R.id.ic_drawer);
+        ivSettings = (ImageView) findViewById(R.id.ic_settings);
+        ivSearch = (ImageView) findViewById(R.id.hl_ivSearch);
+        mIvHelp = (ImageView) findViewById(R.id.ma_ivHelp);
+
+        slidingmenu = new SlidingMenu(this);
+        slidingmenu.setMode(SlidingMenu.LEFT_RIGHT);
+        //slidingmenu.setTouchModeAbove(SlidingMenu.TOUCHMODE_FULLSCREEN);
+        slidingmenu.setShadowWidthRes(R.dimen.shadow);
+        slidingmenu.setShadowDrawable(R.drawable.shadow);
+        slidingmenu.setSecondaryShadowDrawable(R.drawable.right_shadow);
+        slidingmenu.setBehindOffsetRes(R.dimen.behindres);
+        slidingmenu.setFadeDegree(0.35f);
+
+        slidingmenu.attachToActivity(this, SlidingMenu.SLIDING_CONTENT);
+        slidingmenu.setMenu(R.layout.drawer_left_menu_layout);
+        slidingmenu.setSecondaryMenu(R.layout.drawer_right_menu);
+
+        slidingmenu.setOnOpenedListener(new SlidingMenu.OnOpenedListener() {
+            @Override
+            public void onOpened() {
+
+                if (!isSecondaryMenuOpen)
+                    ivDrawer.setImageResource(R.drawable.ic_close);
+            }
+        });
+
+        slidingmenu.setOnClosedListener(new SlidingMenu.OnClosedListener() {
+            @Override
+            public void onClosed() {
+                isSecondaryMenuOpen = false;
+                ivDrawer.setImageResource(R.drawable.ic_hamburger);
+                ivSettings.setImageResource(R.drawable.ic_settings);
+            }
+        });
+
+        slidingmenu.setSecondaryOnOpenListner(new SlidingMenu.OnOpenListener() {
+            @Override
+            public void onOpen() {
+                isSecondaryMenuOpen = true;
+                ivSettings.setImageResource(R.drawable.ic_close);
+            }
+        });
+
+
+        ivDrawer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if (slidingmenu.isMenuShowing()) {
+
+                    slidingmenu.toggle(true);
+                } else {
+                    slidingmenu.toggle(true);
+                }
+            }
+        });
+
+
+        ivSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if (slidingmenu.isSecondaryMenuShowing()) {
+                    slidingmenu.showSecondaryMenu(true);
+                } else {
+                    slidingmenu.showSecondaryMenu(true);
+                }
+            }
+        });
+
+        ivSearch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent searchIntent = new Intent(MainActivity.this, SearchActivity.class);
+                startActivity(searchIntent);
+                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            }
+        });
+
+        mIvHelp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent helpIntent = new Intent(MainActivity.this, HelpActivity.class);
+                startActivity(helpIntent);
+                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            }
+        });
+
+        mllIntroduction = (LinearLayout) findViewById(R.id.llIntroduction);
+        mllPeas = (LinearLayout) findViewById(R.id.llmenuItemPeas);
+        mllFieldBeans = (LinearLayout) findViewById(R.id.llmenuItemBeans);
+        mllVining = (LinearLayout) findViewById(R.id.llmenuItemViningPeas);
+        mllPulses = (LinearLayout) findViewById(R.id.llmenuItemOtherPulses);
+        mllLegumes = (LinearLayout) findViewById(R.id.llmenuItemOtherLegumes);
+        mllBeanSeedFly = (LinearLayout) findViewById(R.id.llmenuItemBeanSeedFly);
+        mllPests = (LinearLayout) findViewById(R.id.llmenuItemPestsDisease);
+        mllGrowhtStage = (LinearLayout) findViewById(R.id.llmenuItemGrowthStage);
+        mllCalculator = (LinearLayout) findViewById(R.id.llmenuItemCalculator);
+        mllReports = (LinearLayout) findViewById(R.id.llmenuItemReports);
+
+        mllCheckUpdate = (LinearLayout) findViewById(R.id.rdl_llCheckUpdate);
+
+        mllIntroduction.setOnClickListener(this);
+        mllPeas.setOnClickListener(this);
+        mllFieldBeans.setOnClickListener(this);
+        mllVining.setOnClickListener(this);
+        mllPulses.setOnClickListener(this);
+        mllLegumes.setOnClickListener(this);
+        mllBeanSeedFly.setOnClickListener(this);
+        mllPests.setOnClickListener(this);
+        mllGrowhtStage.setOnClickListener(this);
+        mllCalculator.setOnClickListener(this);
+        mllReports.setOnClickListener(this);
+        mllCheckUpdate.setOnClickListener(this);
+
+
+        Fragment fragment = new HomeFragment();
+
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+        fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+        fragmentTransaction.replace(R.id.container_body, fragment);
+        fragmentTransaction.addToBackStack("Home");
+        fragmentTransaction.commit();
+
+        updateData();
+
+    }
+
+
+    private void changeFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            if (fragment.getClass().getName().contains("Home") && getSupportFragmentManager().getBackStackEntryCount() > 1) {
+                fragment = new HomeFragment();
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+                fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+
+                fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, 0, 0);
+                fragmentTransaction.replace(R.id.container_body, fragment);
+                fragmentTransaction.addToBackStack("Home");
+                fragmentTransaction.commit();
+            } else {
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                fragmentTransaction.setCustomAnimations(0, 0, R.anim.enter_from_left, R.anim.exit_to_right);
+                fragmentTransaction.replace(R.id.container_body, fragment);
+                if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
+                    FragmentManager fm = getSupportFragmentManager();
+                    boolean duplicate = false;
+
+                    for (int entry = 0; entry < fm.getBackStackEntryCount(); entry++) {
+                        Log.i(TAG, "Found fragment: " + fm.getBackStackEntryAt(entry).getId());
+                        if (fragment.getClass().getName().contains("Home")) {
+                            duplicate = true;
+                            break;
+                        }
+                    }
+
+                    if (!duplicate) {
+                        fragmentTransaction.addToBackStack("count" + getSupportFragmentManager().getBackStackEntryCount());
+                    }
+                }
+
+                fragmentTransaction.commit();
+            }
+
+            slidingmenu.toggle(true);
+
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+
+        if (slidingmenu.isMenuShowing() || slidingmenu.isSecondaryMenuShowing()) {
+            slidingmenu.toggle(true);
+        } else {
+            if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
+                if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
+                    if (getSupportFragmentManager().getBackStackEntryAt(0).getName().equalsIgnoreCase("Home")) {
+                        Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);
+                    } else {
+                        Fragment fragment = new HomeFragment();
+                        FragmentManager fragmentManager = getSupportFragmentManager();
+                        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                        fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, R.anim.enter_from_right, R.anim.exit_to_left);
+                        fragmentTransaction.replace(R.id.container_body, fragment);
+                        fragmentTransaction.addToBackStack("Home");
+                        fragmentTransaction.commit();
+                    }
+                }
+            } else {
+
+                Fragment fragment = new HomeFragment();
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+                fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+
+                fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, 0, 0);
+                fragmentTransaction.replace(R.id.container_body, fragment);
+                fragmentTransaction.addToBackStack("Home");
+                fragmentTransaction.commit();
+            }
+        }
+
+    }
+
+
+    @Override
+    public void onClick(View v) {
+
+        Fragment fragment = null;
+
+        switch (v.getId()) {
+            case R.id.llIntroduction:
+                fragment = new HomeFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemPeas:
+                fragment = new PeasFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemBeans:
+                fragment = new FieldBeansFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemViningPeas:
+                fragment = new ViningPeasFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemOtherPulses:
+                fragment = new OtherPulsesFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemOtherLegumes:
+                fragment = new OtherLegumesFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemBeanSeedFly:
+                fragment = new PestsAndDiseaseFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemPestsDisease:
+                fragment = new PestsAndDiseaseFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemGrowthStage:
+                fragment = new GrowthStageLookupFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemCalculator:
+                fragment = new CalculatorFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.llmenuItemReports:
+                fragment = new ReportsFragment();
+                changeFragment(fragment);
+
+                break;
+
+            case R.id.rdl_llCheckUpdate:
+                if (slidingmenu.isSecondaryMenuShowing()) {
+                    slidingmenu.toggle(true);
+                }
+                updateData();
+
+                break;
+        }
+    }
+
+
+    private void updateData() {
+        if (Utils.isNetworkAvailable(MainActivity.this)) {
+
+            mProgressDialog = Utils.showProgressDialog(MainActivity.this, getString(R.string.app_name), getString(R.string.updating_data));
+
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+
+            fetchDataFromServer();
+
+        } else {
+            Utils.showDialog(mContext, getString(R.string.app_name), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
+
+        }
+
+
+    }
+
+
+    private void fetchDataFromServer() {
+        GetUpdateRequestVo getUpdateRequestVo = new GetUpdateRequestVo();
+
+        int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
+        String authToken = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_AUTH_TOKEN, "");
+        String timeStamp = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_TIMESTAMP, ApiConstants.DEFAULT_TIMESTAMP);
+
+        getUpdateRequestVo.setTimestamp(timeStamp);
+        getUpdateRequestVo.setUserId(userId);
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
+        getUpdateRequestVo.setDeviceId(instanceId);
+
+        if (isTab) {
+            getUpdateRequestVo.setDeviceType(Constants.IS_TABLET);
+        } else {
+            getUpdateRequestVo.setDeviceType(Constants.IS_PHONE);
+        }
+
+        Log.d(TAG, "registrationVo" + getUpdateRequestVo.toString());
+
+        JSONObject getUpdateJson = null;
+
+
+        try {
+            getUpdateJson = new JSONObject(getUpdateRequestVo.toString());
+        } catch (JSONException e) {
+            Log.d(TAG, "json Parse ex = " + e.getMessage());
+        }
+
+
+        AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_PRODUCT_UPDATE)
+                .addJSONObjectBody(getUpdateJson)
+                .addHeaders(ApiConstants.KEY_AUH_TOKEN, authToken)
+                .setTag(this)
+                .setPriority(Priority.HIGH)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d(TAG, "onResponse object : " + response.toString());
+
+                        if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        dumpInDatabase(response);
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        Utils.showDialog(mContext, getString(R.string.app_name), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }
+                    }
+                });
+    }
+
+
+    private void dumpInDatabase(JSONObject response) {
+
+        Gson gson = new Gson();
+        UpdateResponseVo updateResponseVo;
+
+        try {
+            updateResponseVo = gson.fromJson(response.toString(), UpdateResponseVo.class);
+
+            if (updateResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
+                categoryDao.deleteCategories();
+                combiningPeasDao.deleteCombiningPeasData();
+                fieldBeansDao.deleteFieldBeansData();
+                viningPeasDao.deleteViningPeasData();
+
+                Utils.writeStringToSharedPref(MainActivity.this, Constants.KEY_TIMESTAMP, updateResponseVo.getTimestamps());
+
+                insertCategories(updateResponseVo.getCategoryVoList());
+                insertCombiningPeas(updateResponseVo.getCombiningPeasVoList());
+                insertFieldBeans(updateResponseVo.getFieldBeansVoList());
+                insertViningPeas(updateResponseVo.getViningPeasVoList());
+
+            } else {
+                Utils.showDialog(mContext, getString(R.string.app_name), updateResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+            }
+        } catch (Exception ex) {
+            Log.d(TAG, " dumpInDb ex = " + ex.getMessage());
+        }
+    }
+
+
+    private void insertCategories(ArrayList<CategoryVo> categoryVos) {
+
+
+        for (int i = 0; i < categoryVos.size(); i++) {
+            categoryDao.insertCategory(categoryVos.get(i));
+        }
+
+    }
+
+
+    private void insertFieldBeans(ArrayList<FieldBeansVo> fieldBeansVos) {
+
+        for (int i = 0; i < fieldBeansVos.size(); i++) {
+            fieldBeansDao.insertCategory(fieldBeansVos.get(i));
+        }
+    }
+
+
+    private void insertCombiningPeas(ArrayList<CombiningPeasVo> combiningPeasVos) {
+
+        for (int i = 0; i < combiningPeasVos.size(); i++) {
+            combiningPeasDao.insertCombiningPeas(combiningPeasVos.get(i));
+        }
+    }
+
+
+    private void insertViningPeas(ArrayList<ViningPeasWsVo> viningPeasVos) {
+
+        for (int i = 0; i < viningPeasVos.size(); i++) {
+
+
+            ViningPeasVo viningPeasVo = new ViningPeasVo();
+
+            viningPeasVo.setmProductID(viningPeasVos.get(i).getmProductID());
+            viningPeasVo.setmProductName(viningPeasVos.get(i).getmProductName());
+            viningPeasVo.setmProductParentID(viningPeasVos.get(i).getmProductParentID());
+
+            splitValues(viningPeasVos.get(i).getmNumberofTrials().split("#"));
+            viningPeasVo.setmNumberofTrials_hol(values[0]);
+            viningPeasVo.setmNumberofTrials_noc(values[1]);
+
+            splitValues(viningPeasVos.get(i).getmBreeder().split("#"));
+            viningPeasVo.setmBreeder_hol(values[0]);
+            viningPeasVo.setmBreeder_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTSW_g().split("#"));
+            viningPeasVo.setmTSW_g_hol(values[0]);
+            viningPeasVo.setmTSW_g_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR100MaturityAvola().split("#"));
+            if (values[0].equalsIgnoreCase("")) {
+                viningPeasVo.setmTR100MaturityAvola_hol(-100);
+                viningPeasVo.setmTR100MaturityAvola_noc(Integer.parseInt(values[1]));
+            } else if (values[1].equalsIgnoreCase("")) {
+                viningPeasVo.setmTR100MaturityAvola_hol(Integer.parseInt(values[0]));
+                viningPeasVo.setmTR100MaturityAvola_noc(-100);
+            } else if (values[0].equalsIgnoreCase("") && values[1].equalsIgnoreCase("")) {
+                viningPeasVo.setmTR100MaturityAvola_hol(-100);
+                viningPeasVo.setmTR100MaturityAvola_noc(-100);
+            } else {
+                viningPeasVo.setmTR100MaturityAvola_hol(Integer.parseInt(values[0]));
+                viningPeasVo.setmTR100MaturityAvola_noc(Integer.parseInt(values[1]));
+            }
+
+
+            splitValues(viningPeasVos.get(i).getmTR100YieldpercentOasis().split("#"));
+            viningPeasVo.setmTR100YieldpercentOasis_hol(values[0]);
+            viningPeasVo.setmTR100YieldpercentOasis_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR100PercentSizeLarge().split("#"));
+            viningPeasVo.setmTR100PercentSizeLarge_hol(values[0]);
+            viningPeasVo.setmTR100PercentSizeLarge_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR100PercentSizeMedium().split("#"));
+            viningPeasVo.setmTR100PercentSizeMedium_hol(values[0]);
+            viningPeasVo.setmTR100PercentSizeMedium_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR100PercentSizeSmall().split("#"));
+            viningPeasVo.setmTR100PercentSizeSmall_hol(values[0]);
+            viningPeasVo.setmTR100PercentSizeSmall_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR100PercentSizeVerySmall().split("#"));
+            viningPeasVo.setmTR100PercentSizeVerySmall_hol(values[0]);
+            viningPeasVo.setmTR100PercentSizeVerySmall_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmTR120YieldpercentOasis().split("#"));
+            viningPeasVo.setmTR120YieldpercentOasis_hol(values[0]);
+            viningPeasVo.setmTR120YieldpercentOasis_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmHaulmLength_cm().split("#"));
+            viningPeasVo.setmHaulmLength_cm_hol(values[0]);
+            viningPeasVo.setmHaulmLength_cm_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmDisease_Downymildew().split("#"));
+            viningPeasVo.setmDisease_Downymildew_hol(values[0]);
+            viningPeasVo.setmDisease_Downymildew_noc(values[1]);
+
+
+            splitValues(viningPeasVos.get(i).getmDisease_Powderymildew().split("#"));
+            viningPeasVo.setmDisease_Powderymildew_hol(values[0]);
+            viningPeasVo.setmDisease_Powderymildew_noc(values[1]);
+
+
+            viningPeasDao.insertViningPeas(viningPeasVo);
+        }
+
+    }
+
+
+    private void splitValues(String[] pValues) {
+
+        if (pValues.length == 0) {
+            values[0] = "";
+            values[1] = "";
+        } else if (pValues.length == 1) {
+            values[0] = pValues[0];
+            values[1] = "";
+        } else {
+            values[0] = pValues[0];
+            values[1] = pValues[1];
+        }
+    }
+
+
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/square_content_margin_top"
+        android:background="@android:color/transparent" />
+
+    <LinearLayout
+        android:id="@+id/clf_llMainRow"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/list_footer_section_height"
+        android:orientation="horizontal"
+        android:weightSum="1">
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/clf_tcFirstItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:background="@drawable/round_square_left_top_bottom_corner"
+            android:gravity="center_vertical|left"
+            android:paddingLeft="@dimen/screen_padding_left_right"
+            android:text="@string/pests_and_diseases"
+            android:textColor="@color/offwhite"
+            android:textSize="@dimen/edittext_text_size"
+            custom_textview:fonttype="bold" />
+
+        <LinearLayout
+            android:id="@+id/clf_tcSecondItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:background="@drawable/round_square_right_top_bottom_corner"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/screen_padding_left_right"
+            android:weightSum="1">
+
+            <com.pgro.customview.CustomTextView
+                android:id="@+id/clf_tvSecondItemTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical|left"
+                android:text="@string/comments_list"
+                android:textColor="@color/dark_grey"
+                android:textSize="@dimen/edittext_text_size"
+                custom_textview:fonttype="bold" />
+
+            <com.pgro.customview.CustomTextView
+                android:id="@+id/clf_tvSecondItemSubTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical|left"
+                android:text="@string/recommended_list"
+                android:textColor="@color/grey_text"
+                android:textSize="@dimen/drawer_subtext_size"
+                custom_textview:fonttype="regular" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/square_content_margin_top"
+        android:background="@android:color/transparent" />
+
+</LinearLayout>

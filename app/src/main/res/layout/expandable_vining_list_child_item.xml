@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:weightSum="1">
+
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/expand_vining_tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.6"
+        android:background="@color/green_3"
+        android:text="UK Agent"
+        android:paddingBottom="2dp"
+        android:paddingLeft="@dimen/screen_padding_left_right"
+        android:paddingTop="2dp"
+        custom_textview:fonttype="regular"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/expandable_child_text_size" />
+
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/expand_vining_noc_tvValue"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.2"
+        android:paddingBottom="2dp"
+        android:paddingTop="2dp"
+        android:background="@color/green_5"
+        android:gravity="center_horizontal"
+        android:text="Sen"
+        custom_textview:fonttype="regular"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/expandable_child_text_size" />
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/expand_vining_hol_tvValue"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.2"
+        android:paddingBottom="2dp"
+        android:paddingTop="2dp"
+        android:background="@color/green_5"
+        android:gravity="center_horizontal"
+        android:text="Sen"
+        custom_textview:fonttype="regular"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/expandable_child_text_size" />
+
+</LinearLayout>

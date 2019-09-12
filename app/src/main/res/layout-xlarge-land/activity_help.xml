@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/main_bg">
+
+
+    <include
+        android:id="@+id/fbva_header_layout"
+        layout="@layout/activity_header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header_height" />
+
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/ha_tvTitle"
+        style="@style/screen_title_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/fbva_header_layout"
+        android:layout_marginTop="@dimen/screen_title_margin_top"
+        android:text="@string/help"
+        custom_textview:fonttype="light" />
+
+
+    <WebView
+        android:id="@+id/ha_wvContent"
+        android:layout_width="@dimen/cms_webview_width"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/ha_tvTitle"
+        android:layout_marginTop="@dimen/activity_content_margin_top"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_centerHorizontal="true"
+        android:background="@android:color/transparent"
+        android:cacheColorHint="#00000000" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/footer_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/blue_dark" />
+
+
+</RelativeLayout>

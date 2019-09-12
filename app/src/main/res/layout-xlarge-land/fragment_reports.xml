@@ -1,0 +1,49 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context="com.pgro.fragment.PeasFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/rf_tvTitle"
+            style="@style/screen_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/screen_title_margin_top"
+            android:text="@string/my_reports"
+            custom_textview:fonttype="light" />
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/rf_tvTitleDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rf_tvTitle"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:text="@string/report_list_title_desc"
+            android:textColor="@color/white"
+            android:textSize="@dimen/drawer_subtext_size"
+            custom_textview:fonttype="regular" />
+
+        <ListView
+            android:id="@+id/rf_lvCategories"
+            android:layout_width="@dimen/screen_content_width"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rf_tvTitleDescription"
+            android:layout_centerHorizontal="true"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/footer_height"
+            android:layout_marginTop="20dp"
+            android:divider="@null"
+            android:scrollbars="none" />
+    </RelativeLayout>
+</FrameLayout>

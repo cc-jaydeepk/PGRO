@@ -1,0 +1,28 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:background="@android:color/transparent"
+    tools:context="com.pgro.fragment.PestsAndDiseaseFragment">
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/pdf_tvTitle"
+        style="@style/screen_title_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/screen_title_margin_top"
+        custom_textview:fonttype="light"
+        android:text="@string/pests_and_diseases" />
+
+    <ListView
+        android:id="@+id/pdf_lvCategories"
+        android:layout_width="@dimen/screen_content_width"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:divider="@null"
+        android:scrollbars="none" />
+
+</FrameLayout>

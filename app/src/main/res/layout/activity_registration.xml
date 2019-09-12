@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/register_bg"
+    android:gravity="center_horizontal">
+
+
+    <LinearLayout
+        android:id="@+id/ra_llCenterDetails"
+        android:layout_width="@dimen/register_center_container_width"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/register_center_container_margin_top"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/register_pgro_icon_width"
+            android:layout_height="@dimen/register_pgro_icon_height"
+            android:layout_marginBottom="@dimen/register_pgro_icon_margin_bottom"
+            android:background="@drawable/ic_pgro" />
+
+        <EditText
+            android:id="@+id/ra_etName"
+            style="@style/EditTextBox_style"
+            android:hint="Name*" />
+
+        <EditText
+            android:id="@+id/ra_etEmail"
+            style="@style/EditTextBox_style"
+            android:layout_marginTop="@dimen/register_edittext_margin_top"
+            android:hint="Email*"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/ra_etBusiness"
+            style="@style/EditTextBox_style"
+            android:layout_marginTop="@dimen/register_edittext_margin_top"
+            android:hint="Business Name" />
+
+        <Button
+            android:id="@+id/ra_btnRegister"
+            android:layout_width="@dimen/register_btn_width"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/register_btn_margin_top"
+            android:background="@drawable/button_backgrund_green"
+            android:text="REGISTER"
+            android:textColor="@color/offwhite"
+            android:textSize="@dimen/register_btn_text_size" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_above="@+id/ra_btnCancel"
+        android:background="@color/footer_seprator_color" />
+
+    <Button
+        android:id="@+id/ra_btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/register_cancel_btn_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/blue_dark"
+        android:text="Cancel"
+        android:textAllCaps="false"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/register_cancel_btn_text_size" />
+
+</RelativeLayout>
+

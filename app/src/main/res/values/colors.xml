@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_light">#005e9e</color>
+    <color name="blue_dark">#00579e</color>
+    <color name="navy_blue_dark">#11355C</color>
+    <color name="green_register">#599541</color>
+    <color name="white">#FFFFFF</color>
+    <color name="grey_text">#8c8c8c</color>
+    <color name="offwhite">#F1F1F2</color>
+    <color name="transparent">#00000000</color>
+    <color name="white_bg">#F9F9F9</color>
+    <color name="footer_seprator_color">#1665a6</color>
+    <color name="dark_grey">#666666</color>
+    <color name="description_text_color">#78A7C7</color>
+    <color name="calc_params_title_text_color">#90B6D0</color>
+    <color name="report_parms_denom_color">#8194A8</color>
+    <color name="report_parms_line_color">#0D579F</color>
+
+    <!-- green colorband -->
+    <color name="green_1">#98B76F</color>
+    <color name="green_2">#88AF64</color>
+    <color name="green_3">#79A658</color>
+    <color name="green_4">#699E4D</color>
+    <color name="green_5">#599541</color>
+    <color name="green_6">#55893D</color>
+    <color name="green_7">#517F39</color>
+    <color name="green_8">#98B76F</color>
+    <color name="green_9">#88AF64</color>
+    <color name="green_10">#79A658</color>
+    <color name="green_11">#699E4D</color>
+    <color name="green_12">#599541</color>
+    <color name="green_13">#55893D</color>
+    <color name="green_14">#517F39</color>
+
+
+    <array name="green_pallets">
+        <item>@color/green_1</item>
+        <item>@color/green_2</item>
+        <item>@color/green_3</item>
+        <item>@color/green_4</item>
+        <item>@color/green_5</item>
+        <item>@color/green_6</item>
+        <item>@color/green_7</item>
+        <item>@color/green_8</item>
+        <item>@color/green_9</item>
+        <item>@color/green_10</item>
+        <item>@color/green_11</item>
+        <item>@color/green_12</item>
+        <item>@color/green_13</item>
+        <item>@color/green_14</item>
+    </array>
+
+
+
+</resources>

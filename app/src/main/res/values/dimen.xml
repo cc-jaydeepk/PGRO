@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <bool name="isTablet">false</bool>
+
+    <dimen name="shadow">16dp</dimen>
+    <dimen name="behindres">74dp</dimen>
+
+    <dimen name="drawer_text_size">18sp</dimen>
+    <dimen name="drawer_subtext_size">10sp</dimen>
+
+    <dimen name="edittext_height">40dp</dimen>
+    <dimen name="edittext_padding_left">6dp</dimen>
+    <dimen name="edittext_text_size">20sp</dimen>
+    <dimen name="drawer_menu_itemsize">58dp</dimen>
+
+
+</resources>

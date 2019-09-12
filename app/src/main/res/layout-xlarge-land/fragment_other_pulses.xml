@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context="com.pgro.fragment.OtherLegumesFragment">
+
+
+    <com.pgro.customview.CustomTextView
+        style="@style/screen_title_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/screen_title_margin_top"
+        android:text="@string/other_pulses"
+        custom_textview:fonttype="light" />
+
+    <WebView
+        android:id="@+id/opf_wvContent"
+        android:layout_width="@dimen/cms_webview_width"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:layout_gravity="center_horizontal"
+        android:layout_below="@+id/cmspa_tvTitle"
+        android:background="@android:color/transparent"
+        android:cacheColorHint="#00000000" />
+
+</FrameLayout>

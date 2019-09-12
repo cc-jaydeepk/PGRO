@@ -1,0 +1,77 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+    </style>
+
+    <style name="Theme.AppCompat.NoActionBar.FullScreen" parent="@style/Theme.AppCompat.Light">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="EditTextBox_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/edittext_height</item>
+        <item name="android:background">@drawable/edittext_background</item>
+        <item name="android:textSize">@dimen/edittext_text_size</item>
+        <item name="android:textColor">@color/dark_grey</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:paddingLeft">@dimen/edittext_padding_left</item>
+        <item name="android:gravity">center_vertical|left</item>
+    </style>
+
+    <style name="drawer_text">
+        <item name="android:textSize">@dimen/drawer_text_size</item>
+        <item name="android:textColor">@color/green_register</item>
+        <item name="android:paddingLeft">@dimen/drawer_menu_item_padding_left</item>
+    </style>
+
+    <style name="drawer_sub_text">
+        <item name="android:textSize">@dimen/drawer_subtext_size</item>
+        <item name="android:textColor">@color/grey_text</item>
+        <item name="android:paddingLeft">@dimen/drawer_menu_item_padding_left</item>
+    </style>
+
+    <style name="category_list_text">
+        <item name="android:textSize">@dimen/content_text_size</item>
+        <item name="android:textColor">@color/green_register</item>
+        <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
+    </style>
+
+    <style name="category_list_subitem_text">
+        <item name="android:textSize">@dimen/drawer_subtext_size</item>
+        <item name="android:textColor">@color/grey_text</item>
+        <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
+    </style>
+
+    <style name="screen_title_text">
+        <item name="android:textSize">@dimen/title_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="screen_description">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">@dimen/screen_content_width</item>
+        <item name="android:textSize">@dimen/drawer_subtext_size</item>
+        <item name="android:textColor">@color/description_text_color</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="report_list_farm_text">
+        <item name="android:textSize">@dimen/content_text_size</item>
+        <item name="android:textColor">@color/grey_text</item>
+        <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
+    </style>
+
+    <style name="report_list_date_text">
+        <item name="android:textSize">@dimen/report_list_item_date_text_size</item>
+        <item name="android:textColor">@color/grey_text</item>
+        <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
+    </style>
+
+</resources>

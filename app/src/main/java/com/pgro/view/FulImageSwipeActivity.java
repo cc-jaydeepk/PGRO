@@ -1,8 +1,7 @@
 package com.pgro.view;
 
 import android.os.Bundle;
-import android.support.v4.view.ViewPager;
-import android.view.View;
+import androidx.viewpager.widget.ViewPager;
 
 import com.pgro.R;
 import com.pgro.adapter.FullScreenImageAdapter;

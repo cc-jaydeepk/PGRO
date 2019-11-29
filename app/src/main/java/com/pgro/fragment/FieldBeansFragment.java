@@ -2,7 +2,7 @@ package com.pgro.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +19,6 @@ import com.pgro.dao.CategoryDao;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.view.CmsProductActivity;
 import com.pgro.view.FieldBeansVarietyActivity;
-import com.pgro.view.PeasVarietyActivity;
 import com.pgro.view.PestAndDiseaseActivity;
 
 import java.util.ArrayList;

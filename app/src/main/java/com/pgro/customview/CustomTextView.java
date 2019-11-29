@@ -9,7 +9,7 @@ import android.util.Log;
 import com.pgro.R;
 import com.pgro.util.Utils;
 
-public class CustomTextView extends android.support.v7.widget.AppCompatTextView {
+public class CustomTextView extends androidx.appcompat.widget.AppCompatTextView {
 
     public CustomTextView(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);

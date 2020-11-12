@@ -201,7 +201,7 @@ public class FieldBeansProductActivity extends BaseActivity {
             ItemChildList.add(productDetailVo6);
 
             ProductDetailVo productDetailVo7 = new ProductDetailVo();
-            productDetailVo7.setmTitle("Shortness of straw");
+            productDetailVo7.setmTitle("Straw length (cm)");
             productDetailVo7.setmValue(String.valueOf(fieldBeansVos.get(i).getmAgronomic_char_shortnessofstraw()));
             ItemChildList.add(productDetailVo7);
 
@@ -222,6 +222,11 @@ public class FieldBeansProductActivity extends BaseActivity {
             productDetailVo11.setmTitle("Downy mildew");
             productDetailVo11.setmValue(String.valueOf(fieldBeansVos.get(i).getmResistancetoDownymildew()));
             ItemChildList.add(productDetailVo11);
+
+            ProductDetailVo productDetailVo9_12 = new ProductDetailVo();
+            productDetailVo9_12.setmTitle("Rust");
+            productDetailVo9_12.setmValue(String.valueOf(fieldBeansVos.get(i).getmResistancetoRust()));
+            ItemChildList.add(productDetailVo9_12);
 
             ProductDetailVo productDetailVo18 = new ProductDetailVo();
             ItemChildList.add(productDetailVo18);

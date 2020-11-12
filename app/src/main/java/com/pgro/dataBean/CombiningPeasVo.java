@@ -38,6 +38,9 @@ public class CombiningPeasVo implements Serializable{
     @SerializedName("ResistancetoDownymildew")
     private int mResistancetoDownymildew;
 
+    @SerializedName("ResistancetoPowderymildew")
+    private int mResistancetoPowderymildew;
+
     @SerializedName("Seedcharacters_Thousandseedweight")
     private int mSeedcharacters_Thousandseedweight;
 
@@ -127,6 +130,14 @@ public class CombiningPeasVo implements Serializable{
 
     public void setmResistancetoDownymildew(int mResistancetoDownymildew) {
         this.mResistancetoDownymildew = mResistancetoDownymildew;
+    }
+
+    public int getmResistancetoPowderymildew() {
+        return mResistancetoPowderymildew;
+    }
+
+    public void setmResistancetoPowderymildew(int mResistancetoPowderymildew) {
+        this.mResistancetoPowderymildew = mResistancetoPowderymildew;
     }
 
     public int getmSeedcharacters_Thousandseedweight() {

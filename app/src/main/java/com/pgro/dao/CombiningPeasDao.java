@@ -27,6 +27,7 @@ public class CombiningPeasDao {
     public static final String COLUMN_AGRONOMIC_CHAR_STANDINGABILITY = "Agronomic_char_standingabilityharvest";
     public static final String COLUMN_RESISTANCE_TO_PEA = "ResistancetoPeawilt";
     public static final String COLUMN_RESISTANCE_TO_DOWNY = "ResistancetoDownymildew";
+    public static final String COLUMN_RESISTANCE_TO_POWDERY = "ResistancetoPowderymildew";
     public static final String COLUMN_SEEDCHARACTERS_THOUSAND = "Seedcharacters_Thousandseedweight";
     public static final String COLUMN_SEEDCHARACTERS_PROTIEN = "Seedcharacters_ProteinContent";
     public static final String COLUMN_YEAR_FIRST_LISTED = "Yearfirstlisted";
@@ -73,6 +74,7 @@ public class CombiningPeasDao {
             combiningPeasVo.setmSeedcharacters_Thousandseedweight(cursor.getInt(10));
             combiningPeasVo.setmSeedcharacters_ProteinContent(cursor.getDouble(11));
             combiningPeasVo.setmYearfirstlisted(cursor.getInt(12));
+            combiningPeasVo.setmResistancetoPowderymildew(cursor.getInt(14));
 
 
             return combiningPeasVo;
@@ -176,6 +178,7 @@ public class CombiningPeasDao {
                 initialValues.put(COLUMN_SEEDCHARACTERS_THOUSAND, combiningPeasVo.getmSeedcharacters_Thousandseedweight());
                 initialValues.put(COLUMN_SEEDCHARACTERS_PROTIEN, combiningPeasVo.getmSeedcharacters_ProteinContent());
                 initialValues.put(COLUMN_YEAR_FIRST_LISTED, combiningPeasVo.getmYearfirstlisted());
+                initialValues.put(COLUMN_RESISTANCE_TO_POWDERY, combiningPeasVo.getmResistancetoPowderymildew());
 
                 return database.insert(TABLE_COMBINING_PEAS, null, initialValues);
             } else {

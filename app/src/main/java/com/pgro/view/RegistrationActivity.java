@@ -269,6 +269,7 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
 
         } else {
             try {
+                DataBaseHelper.manageDBVersion(RegistrationActivity.this);
                 DataBaseHelper dataBaseHelper = new DataBaseHelper(mContext);
                 dataBaseHelper.createdatabase();
             } catch (IOException e) {
@@ -292,6 +293,7 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
                     // contacts-related task you need to do.
 
                     try {
+                        DataBaseHelper.manageDBVersion(RegistrationActivity.this);
                         DataBaseHelper dataBaseHelper = new DataBaseHelper(mContext);
                         dataBaseHelper.createdatabase();
                     } catch (IOException e) {

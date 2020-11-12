@@ -27,6 +27,7 @@ public class FieldBeansDao {
     public static final String COLUMN_AGRONOMIC_CHAR_SHORTNESS = "Agronomic_char_shortnessofstraw";
     public static final String COLUMN_AGRONOMIC_CHAR_STANDINGABILITY = "Agronomic_char_standingabilityharvest";
     public static final String COLUMN_RESISTANCE_TO_DOWNY = "ResistancetoDownymildew";
+    public static final String COLUMN_RESISTANCE_TO_RUST = "ResistancetoRust";
     public static final String COLUMN_SEEDCHARACTERS_THOUSAND = "Seedcharacters_Thousandseedweight";
     public static final String COLUMN_SEEDCHARACTERS_PROTIEN = "Seedcharacters_ProteinContent";
     public static final String COLUMN_YEAR_FIRST_LISTED = "Yearfirstlisted";
@@ -73,6 +74,7 @@ public class FieldBeansDao {
             fieldBeansVo.setmSeedcharacters_Thousandseedweight(cursor.getInt(10));
             fieldBeansVo.setmSeedcharacters_ProteinContent(cursor.getDouble(11));
             fieldBeansVo.setmYearfirstlisted(cursor.getInt(12));
+            fieldBeansVo.setmResistancetoRust(cursor.getInt(14));
 
 
             return fieldBeansVo;
@@ -174,6 +176,7 @@ public class FieldBeansDao {
                 initialValues.put(COLUMN_SEEDCHARACTERS_THOUSAND, fieldBeansVo.getmSeedcharacters_Thousandseedweight());
                 initialValues.put(COLUMN_SEEDCHARACTERS_PROTIEN, fieldBeansVo.getmSeedcharacters_ProteinContent());
                 initialValues.put(COLUMN_YEAR_FIRST_LISTED, fieldBeansVo.getmYearfirstlisted());
+                initialValues.put(COLUMN_RESISTANCE_TO_RUST, fieldBeansVo.getmResistancetoRust());
 
                 return database.insert(TABLE_FIELD_BEANS, null, initialValues);
             } else {

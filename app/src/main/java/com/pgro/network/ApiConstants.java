@@ -13,9 +13,10 @@ public class ApiConstants {
     //public static final String WS_BASE_URL = "https://project-in-progress.com/pgro/api/";
     //Prtiv machine URL
    // public static final String WS_BASE_URL = "http://203.109.113.162:8686/pgro/api/";
-
+   //pip url
+    public static final String WS_BASE_URL = "http://php72.beeworks.in/pgro/api/";
     //Live URL
-   public static final String WS_BASE_URL = "http://pgroapp.org/api/";
+  // public static final String WS_BASE_URL = "http://pgroapp.org/api/";
 
 
     public static final String API_REGISTER = "register";

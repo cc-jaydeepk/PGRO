@@ -37,6 +37,9 @@ public class FieldBeansVo implements Serializable {
     @SerializedName("ResistancetoDownymildew")
     private int mResistancetoDownymildew;
 
+    @SerializedName("ResistancetoRust")
+    private int mResistancetoRust;
+
     @SerializedName("Seedcharacters_Thousandseedweight")
     private int mSeedcharacters_Thousandseedweight;
 
@@ -126,6 +129,14 @@ public class FieldBeansVo implements Serializable {
 
     public void setmResistancetoDownymildew(int mResistancetoDownymildew) {
         this.mResistancetoDownymildew = mResistancetoDownymildew;
+    }
+
+    public int getmResistancetoRust() {
+        return mResistancetoRust;
+    }
+
+    public void setmResistancetoRust(int mResistancetoRust) {
+        this.mResistancetoRust = mResistancetoRust;
     }
 
     public int getmSeedcharacters_Thousandseedweight() {

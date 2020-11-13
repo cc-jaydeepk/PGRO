@@ -74,7 +74,7 @@ public class CombiningPeasDao {
             combiningPeasVo.setmSeedcharacters_Thousandseedweight(cursor.getInt(10));
             combiningPeasVo.setmSeedcharacters_ProteinContent(cursor.getDouble(11));
             combiningPeasVo.setmYearfirstlisted(cursor.getInt(12));
-            combiningPeasVo.setmResistancetoPowderymildew(cursor.getInt(14));
+            combiningPeasVo.setmResistancetoPowderymildew(cursor.getString(14));
 
 
             return combiningPeasVo;

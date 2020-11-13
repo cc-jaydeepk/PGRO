@@ -120,14 +120,13 @@ public class PeasProductsActivity extends BaseActivity {
 
             @Override
             public void onGroupExpand(int groupPosition) {
-                if(groupPosition != previousGroup)
+                if (groupPosition != previousGroup)
                     expListView.collapseGroup(previousGroup);
                 previousGroup = groupPosition;
             }
         });
 
-        if(isFromSearch)
-        {
+        if (isFromSearch) {
             expListView.expandGroup(0);
         }
     }
@@ -220,7 +219,10 @@ public class PeasProductsActivity extends BaseActivity {
 
             ProductDetailVo productDetailVo9_12 = new ProductDetailVo();
             productDetailVo9_12.setmTitle("Powdery mildew");
-            productDetailVo9_12.setmValue(String.valueOf(combiningPeasVos.get(i).getmResistancetoPowderymildew()));
+            if (combiningPeasVos.get(i).getmResistancetoPowderymildew() != null)
+                productDetailVo9_12.setmValue(String.valueOf(combiningPeasVos.get(i).getmResistancetoPowderymildew()));
+            else
+                productDetailVo9_12.setmValue("");
             ItemChildList.add(productDetailVo9_12);
 
 

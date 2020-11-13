@@ -171,7 +171,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         // int version = oldVersion;
 
         if (oldVersion == 1) {
-            db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew INTEGER DEFAULT 0");
+            db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew TEXT DEFAULT 0");
             db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRust INTEGER DEFAULT 0");
         }
 

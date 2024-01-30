@@ -44,32 +44,27 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
     }
 
-    public static void manageDBVersion(Context context)
-    {
-        try
-        {
+    public static void manageDBVersion(Context context) {
+        try {
             String myPath = context.getDatabasePath(DB_NAME).toString();
             //open a database directly without Sqliteopenhelper
             SQLiteDatabase myDataBase = SQLiteDatabase.openDatabase(myPath, null, SQLiteDatabase.OPEN_READWRITE | SQLiteDatabase.NO_LOCALIZED_COLLATORS);
             //if the version is default 0 the update the version
-            if (myDataBase.getVersion() == 0)
-            {
+            if (myDataBase.getVersion() == 0) {
                 //update the database version to the previous one
                 myDataBase.execSQL("PRAGMA user_version = " + PREVIOUS_DATABASE_VERSION);
             }
             //Close DataBase
             myDataBase.close();
-        }
-        catch (Exception e)
-        {
-            Log.e("DBHelper manage version",e.getMessage());
+        } catch (Exception e) {
+            Log.e("DBHelper manage version", e.getMessage());
         }
     }
 
     public void createdatabase() throws IOException {
         boolean dbexist = checkdatabase();
 
-        if(dbexist){
+        if (dbexist) {
             // By calling this method here onUpgrade will be called on a
             // writable database, but only if the version number has been increased
 
@@ -143,7 +138,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         //Open the database
         String mypath = DB_PATH + DB_NAME;
         myDataBase = SQLiteDatabase.openDatabase(mypath, null, SQLiteDatabase.OPEN_READWRITE);
-        System.out.println("Database ver = " +  myDataBase.getVersion());
+        System.out.println("Database ver = " + myDataBase.getVersion());
     }
 
 
@@ -171,9 +166,17 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         // int version = oldVersion;
 
         if (oldVersion == 1) {
-            db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew TEXT DEFAULT 0");
-            db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRust INTEGER DEFAULT 0");
+            db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildewnew TEXT DEFAULT 0");
+            db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRustnew INTEGER DEFAULT 0");
         }
+
+        /*if (newVersion > oldVersion) {
+            // db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew TEXT DEFAULT 0");
+            //  db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRust INTEGER DEFAULT 0");
+
+            db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew");
+            db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRust");
+        }*/
 
     }
 

@@ -29,6 +29,7 @@
         <activity
             android:name=".view.SplashActivity"
             android:screenOrientation="nosensor"
+            android:exported="true"
             android:theme="@style/Theme.AppCompat.NoActionBar.FullScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,7 +70,8 @@
             android:name="io.fabric.ApiKey"
             android:value="6c9c7b91de8305279b24097788fb1ff06c6aa11a" />
 
-        <service android:name=".app.MyFirebaseMessagingService">
+        <service android:name=".app.MyFirebaseMessagingService"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>

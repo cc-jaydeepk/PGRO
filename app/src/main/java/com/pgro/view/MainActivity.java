@@ -9,6 +9,8 @@ import android.preference.PreferenceManager;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+
+import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -68,6 +70,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     private ViningPeasDao viningPeasDao;
     private String[] values = new String[2];
 
+    public String deviceId;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,6 +79,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         setContentView(R.layout.activity_main);
 
         mContext = MainActivity.this;
+
+        deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
 
         categoryDao = new CategoryDao(mContext);
         combiningPeasDao = new CombiningPeasDao(mContext);
@@ -417,8 +423,12 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         getUpdateRequestVo.setTimestamp(timeStamp);
         getUpdateRequestVo.setUserId(userId);
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        /*SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
+        getUpdateRequestVo.setDeviceId(instanceId);*/
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
         getUpdateRequestVo.setDeviceId(instanceId);
 
         if (isTab) {

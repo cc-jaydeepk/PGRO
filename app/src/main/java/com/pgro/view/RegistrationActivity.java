@@ -9,9 +9,12 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
+import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -47,6 +50,7 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
     private ProgressDialog mProgressDialog;
     private final int MY_PERMISSIONS_REQUEST_WRITE_STORAGE = 111;
     private Typeface face = null;
+    public String deviceId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +64,9 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
             checkPermission();
         }
 
+
+        deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+        Log.e("DEVICEID", "deviceID: " + deviceId);
 
         initView();
     }
@@ -152,9 +159,14 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
         registerVo.setName(mEtName.getText().toString().trim());
         registerVo.setEmail(mEtMail.getText().toString().trim());
         registerVo.setBusinessname(mEtBusiness.getText().toString().trim());
+        // registerVo.setDeviceId(deviceId);
+
+       /* SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
+        registerVo.setDeviceId(instanceId);*/
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
         registerVo.setDeviceId(instanceId);
 
         if (isTab) {

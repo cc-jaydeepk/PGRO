@@ -133,8 +133,6 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
     }
 
     private void RegisterUser() {
-
-
         if (Utils.isNetworkAvailable(RegistrationActivity.this)) {
 
             mProgressDialog = Utils.showProgressDialog(this, getString(R.string.register_title), getString(R.string.submitting));
@@ -147,8 +145,6 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
             Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
 
         }
-
-
     }
 
 

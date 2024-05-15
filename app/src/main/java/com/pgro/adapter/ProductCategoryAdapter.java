@@ -73,8 +73,11 @@ public class ProductCategoryAdapter extends BaseAdapter {
         }
 
         if (position % 2 == 0) {
+            //comment write by denisha
+            // * bg for even no.
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.offwhite));
         } else {
+            // * bg for odd no.
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
         }
 

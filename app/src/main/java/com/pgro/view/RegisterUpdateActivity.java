@@ -1,0 +1,411 @@
+package com.pgro.view;
+
+import static com.pgro.app.BaseActivity.isTab;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+import android.Manifest;
+import android.app.ProgressDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.provider.Settings;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.AnalyticsListener;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.gson.Gson;
+import com.pgro.R;
+import com.pgro.app.Constants;
+import com.pgro.database.DataBaseHelper;
+import com.pgro.network.ApiConstants;
+import com.pgro.requestVo.RegisterUpdateVo;
+import com.pgro.requestVo.RegisterVo;
+import com.pgro.responseVo.RegisterResponseVo;
+import com.pgro.responseVo.RegisterUpdateResponseVo;
+import com.pgro.util.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+
+public class RegisterUpdateActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+
+    private static final String TAG = RegistrationActivity.class.getSimpleName();
+    public EditText mEdtName, mEdtEMail, mEdtPhone, mEdtPassword, mEdtConfirmPassword;
+    public Button mBtnRegister, mBtnCancel;
+    private final int MY_PERMISSIONS_REQUEST_WRITE_STORAGE = 111;
+    private Context mContext;
+    private ProgressDialog mProgressDialog;
+    public String deviceId;
+    public CheckBox mCbEmail, mCbCall, mCbText;
+    public CheckBox mCbPrivacyPolicy, mCbTermsandCondition;
+    public int isEmail = 0;
+    public int isCall = 0;
+    public int isText = 0;
+    public boolean isCheckedPrivacyPolicy = false;
+    public boolean isCheckedTerms = false;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_register_update);
+        mContext = RegisterUpdateActivity.this;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            checkPermission();
+        }
+
+        deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+        Log.e("DEVICEID", "deviceID: " + deviceId);
+
+        initView();
+    }
+
+    private void initView() {
+        mEdtName = findViewById(R.id.edtName);
+        mEdtEMail = findViewById(R.id.edtEmail);
+        mEdtPhone = findViewById(R.id.edtPhoneNo);
+        mEdtPassword = findViewById(R.id.edtPassword);
+        mEdtConfirmPassword = findViewById(R.id.edtConfirmPassword);
+        mBtnRegister = findViewById(R.id.btnRegister);
+        mBtnCancel = findViewById(R.id.btnCancel);
+        mCbEmail = findViewById(R.id.cbEmail);
+        mCbCall = findViewById(R.id.cbCall);
+        mCbText = findViewById(R.id.cbText);
+        mCbPrivacyPolicy = findViewById(R.id.cbPrivacyPolicy);
+        mCbTermsandCondition = findViewById(R.id.cbTermsandCondition);
+
+        mBtnCancel.setOnClickListener(this);
+        mBtnRegister.setOnClickListener(this);
+
+        mCbEmail.setOnCheckedChangeListener(this);
+        mCbCall.setOnCheckedChangeListener(this);
+        mCbText.setOnCheckedChangeListener(this);
+        mCbPrivacyPolicy.setOnCheckedChangeListener(this);
+        mCbTermsandCondition.setOnCheckedChangeListener(this);
+
+
+       /* mCbEmail.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    isEmail = true;
+                    Log.e("DFG", "onCheckedChanged: "+ isEmail );
+                    // perform logic
+                }
+
+            }
+        });*/
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private void checkPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+
+                // Show an expanation to the user *asynchronously* -- don't block
+                // this thread waiting for the user's response! After the user
+                // sees the explanation, try again to request the permission.
+
+                Toast.makeText(this, "This permission is required to store necessary data.", Toast.LENGTH_LONG).show();
+                requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                        MY_PERMISSIONS_REQUEST_WRITE_STORAGE);
+
+            } else {
+
+                // No explanation needed, we can request the permission.
+                requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                        MY_PERMISSIONS_REQUEST_WRITE_STORAGE);
+
+                // MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE is an
+                // app-defined int constant. The callback method gets the
+                // result of the request.
+            }
+
+        } else {
+            try {
+                DataBaseHelper.manageDBVersion(RegisterUpdateActivity.this);
+                DataBaseHelper dataBaseHelper = new DataBaseHelper(mContext);
+                dataBaseHelper.createdatabase();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           String permissions[], int[] grantResults) {
+
+
+        switch (requestCode) {
+            case MY_PERMISSIONS_REQUEST_WRITE_STORAGE: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    // permission was granted, yay! Do the
+                    // contacts-related task you need to do.
+
+                    try {
+                        DataBaseHelper.manageDBVersion(RegisterUpdateActivity.this);
+                        DataBaseHelper dataBaseHelper = new DataBaseHelper(mContext);
+                        dataBaseHelper.createdatabase();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+
+                    // permission denied, boo! Disable the
+                    // functionality that depends on this permission.
+
+
+                }
+                return;
+            }
+
+            // other 'case' lines to check for other
+            // permissions this app might request
+        }
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.btnCancel:
+                finish();
+                break;
+
+            case R.id.btnRegister:
+                validateInputs();
+                break;
+        }
+    }
+
+    private void validateInputs() {
+        try {
+            if (mEdtName.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtName.setError(getString(R.string.enter_name));
+                mEdtName.requestFocus();
+            } else if (mEdtEMail.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtEMail.setError(getString(R.string.enter_email));
+                mEdtEMail.requestFocus();
+            } else if (!Utils.isValidEmail(mEdtEMail.getText().toString().trim())) {
+                mEdtEMail.setError(getString(R.string.enter_valid_email));
+                mEdtEMail.requestFocus();
+            } /*else if (mEdtEMail.getText().toString().trim() != null && mEdtEMail.getText().toString().trim().length() > 0) {
+                if (!Utils.isValidEmail(mEdtEMail.getText().toString().trim())) {
+                    mEdtEMail.setError(getString(R.string.enter_valid_email));
+                    mEdtEMail.requestFocus();
+                } else {
+                    //RegisterUser();
+                }
+            }*/ else if (mEdtPhone.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtPhone.setError(getString(R.string.enter_phone));
+                mEdtPhone.requestFocus();
+            } else if (mEdtPassword.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtPassword.setError(getString(R.string.enter_password));
+                mEdtPassword.requestFocus();
+            } else if (mEdtPassword.getText().toString().trim().length() < 8) {
+                mEdtPassword.setError(getString(R.string.password_length));
+                mEdtPassword.requestFocus();
+            } else if (mEdtConfirmPassword.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtConfirmPassword.setError(getString(R.string.enter_confirm_password));
+                mEdtConfirmPassword.requestFocus();
+            } else if (!mEdtPassword.getText().toString().trim().equals(mEdtConfirmPassword.getText().toString().trim())) {
+                mEdtConfirmPassword.setError(getString(R.string.enter_password_match));
+                mEdtConfirmPassword.requestFocus();
+            } else if (!isCheckedPrivacyPolicy) {
+                Toast.makeText(mContext, "Please accept the Privacy Policy", Toast.LENGTH_SHORT).show();
+            } else if (!isCheckedTerms) {
+                Toast.makeText(mContext, "Please accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
+            } else {
+                registerUser();
+            }
+
+        } catch (Exception e) {
+            Log.d(TAG, "validation = " + e.getMessage());
+        }
+    }
+
+    private void registerUser() {
+        if (Utils.isNetworkAvailable(RegisterUpdateActivity.this)) {
+
+            mProgressDialog = Utils.showProgressDialog(this, getString(R.string.register_title), getString(R.string.submitting));
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+
+            RegistrationWS();
+
+        } else {
+            Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
+
+        }
+    }
+
+    private void RegistrationWS() {
+
+        RegisterUpdateVo registerVo = new RegisterUpdateVo();
+
+        registerVo.setName(mEdtName.getText().toString().trim());
+        registerVo.setEmail(mEdtEMail.getText().toString().trim());
+        registerVo.setPhone(mEdtPhone.getText().toString().trim());
+        registerVo.setPassword(mEdtPassword.getText().toString().trim());
+        registerVo.setPassword_confirmation(mEdtConfirmPassword.getText().toString().trim());
+        registerVo.setPlatformType(1);
+        registerVo.setEmail_me(isEmail);
+        registerVo.setCall_me(isCall);
+        registerVo.setText_me(isText);
+        registerVo.setBusiness_name("test");
+        //registerVo.setBusinessname(mEtBusiness.getText().toString().trim());
+        // registerVo.setDeviceId(deviceId);
+
+       /* SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
+        registerVo.setDeviceId(instanceId);*/
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
+        registerVo.setDeviceId(instanceId);
+
+        if (isTab) {
+            registerVo.setDevice_type(Constants.IS_TABLET);
+        } else {
+            registerVo.setDevice_type(Constants.IS_PHONE);
+        }
+
+        Log.d(TAG, "registrationVo" + registerVo.toString());
+
+        JSONObject registerJson = null;
+
+
+        try {
+            registerJson = new JSONObject(registerVo.toString());
+        } catch (JSONException e) {
+            Log.d(TAG, "json Parse ex = " + e.getMessage());
+        }
+
+
+        AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_REGISTER)
+                .addJSONObjectBody(registerJson)
+                .setTag(this)
+                .setPriority(Priority.MEDIUM)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d(TAG, "onResponse object : " + response.toString());
+
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        /*Gson gson = new Gson();
+                        RegisterResponseVo registerResponseVo;
+                        registerResponseVo = gson.fromJson(response.toString(), RegisterResponseVo.class);*/
+
+                        Gson gson = new Gson();
+                        RegisterUpdateResponseVo registerResponseVo;
+                        registerResponseVo = gson.fromJson(response.toString(), RegisterUpdateResponseVo.class);
+
+                        try {
+                            if (registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS || registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_ALREADY_REGISTERED) {
+
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_ID, registerResponseVo.getUser().getId());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_AUTH_TOKEN, registerResponseVo.getAuthToken());
+                                Utils.writeBoolToSharedPref(RegisterUpdateActivity.this, Constants.KEY_IS_REGISTERD, true);
+
+                                Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                            } else if (registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                if (registerResponseVo.getUserId() > 0) {
+                                    Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ALREADY_REGISTRATION, true);
+                                    //Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                                } else {
+                                    Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                                }
+                            }
+                        } catch (Exception e) {
+                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                        }
+
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+                        Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+                            // received ANError from server
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }
+                    }
+                });
+    }
+
+    @Override
+    public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
+        if (isChecked) {
+            switch (compoundButton.getId()) {
+                case R.id.cbEmail:
+                    isEmail = 1;
+                    mCbCall.setChecked(false);
+                    mCbText.setChecked(false);
+                    break;
+                case R.id.cbCall:
+                    isCall = 1;
+                    mCbEmail.setChecked(false);
+                    mCbText.setChecked(false);
+                    break;
+                case R.id.cbText:
+                    isText = 1;
+                    mCbEmail.setChecked(false);
+                    mCbCall.setChecked(false);
+                    break;
+                case R.id.cbPrivacyPolicy:
+                    isCheckedPrivacyPolicy = isChecked;
+                    break;
+                case R.id.cbTermsandCondition:
+                    isCheckedTerms = isChecked;
+                    break;
+
+            }
+        }
+    }
+}

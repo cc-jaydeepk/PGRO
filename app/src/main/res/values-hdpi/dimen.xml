@@ -25,6 +25,19 @@
     <dimen name="activity_content_margin_top">30dp</dimen>
     <dimen name="expandable_child_text_size">12sp</dimen>
 
+    <!--landing screen -->
+    <dimen name="lending_btn_width">250dp</dimen>
+    <dimen name="lending_btn_text_size">14sp</dimen>
+    <dimen name="lending_top_image">490dp</dimen>
+    <dimen name="lending_marginlr">40dp</dimen>
+    <dimen name="lending_welcometxt">18sp</dimen>
+    <dimen name="lending_desctxt">12sp</dimen>
+    <dimen name="lending_alredy_acc">16sp</dimen>
+
+    <!--registration page-->
+    <dimen name="linear_margin_top">30dp</dimen>
+    <dimen name="register_center_container_width_update">268dp</dimen>
+
     <!-- header -->
     <dimen name="header_height">66dp</dimen>
     <dimen name="header_content_height">56dp</dimen>

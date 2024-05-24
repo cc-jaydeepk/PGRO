@@ -24,6 +24,20 @@
         <item name="android:gravity">center_vertical|left</item>
     </style>
 
+    <style name="EditTextBox_style_update">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">12dp</item>
+        <item name="android:layout_marginRight">12dp</item>
+        <item name="android:textColorHint">@color/hintcolor</item>
+        <item name="android:background">@drawable/edittext_background</item>
+        <item name="android:textSize">@dimen/edittext_text_size</item>
+        <item name="android:textColor">@color/dark_grey</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
     <style name="drawer_text">
         <item name="android:textSize">@dimen/drawer_text_size</item>
         <item name="android:textColor">@color/green_register</item>

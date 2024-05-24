@@ -16,10 +16,16 @@ public class ApiConstants {
    //pip url
    // public static final String WS_BASE_URL = "http://php72.beeworks.in/pgro/api/";
     //Live URL
-   public static final String WS_BASE_URL = "http://pgroapp.org/api/";
+   //public static final String WS_BASE_URL = "http://pgroapp.org/api/";
+
+    //Staging URL
+   public static final String WS_BASE_URL = "http://14.194.129.238:6932/pgro_staging/api/";
+
+
 
 
     public static final String API_REGISTER = "register";
+    public static final String API_LOGIN = "login";
     public static final String API_PRODUCT_UPDATE = "productupdates";
     public static final String API_GET_REPORTS = "getreports";
     public static final String API_CREATE_REPORT = "createreport";

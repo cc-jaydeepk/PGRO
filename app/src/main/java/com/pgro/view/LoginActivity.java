@@ -1,0 +1,230 @@
+package com.pgro.view;
+
+import static com.pgro.app.BaseActivity.isTab;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.app.ProgressDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.provider.Settings;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.AnalyticsListener;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.pgro.R;
+import com.pgro.app.Constants;
+import com.pgro.network.ApiConstants;
+import com.pgro.requestVo.LoginRequestVo;
+import com.pgro.responseVo.LoginResponse;
+import com.pgro.util.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
+    private static final String TAG = RegistrationActivity.class.getSimpleName();
+    public TextView textForgotPassword;
+    public EditText mEdtEMail, mEdtPassword;
+    public Button mBtnLogin, mBtnCancel;
+    private Context mContext;
+    private ProgressDialog mProgressDialog;
+    public String deviceId;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        mContext = LoginActivity.this;
+
+        deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+
+        initView();
+
+
+    }
+
+    private void initView() {
+        textForgotPassword = findViewById(R.id.txtForgotPsw);
+        mEdtEMail = findViewById(R.id.edtEmail);
+        mEdtPassword = findViewById(R.id.edtPassword);
+        mBtnLogin = findViewById(R.id.btnLogin);
+
+        textForgotPassword.setOnClickListener(this);
+        mBtnLogin.setOnClickListener(this);
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.txtForgotPsw:
+                Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+                startActivity(intent);
+                break;
+
+            case R.id.btnLogin:
+                validateInputs();
+                break;
+
+        }
+    }
+
+    private void validateInputs() {
+        try {
+            if (mEdtEMail.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtEMail.setError(getString(R.string.enter_email));
+                mEdtEMail.requestFocus();
+            } else if (!Utils.isValidEmail(mEdtEMail.getText().toString().trim())) {
+                mEdtEMail.setError(getString(R.string.enter_valid_email));
+                mEdtEMail.requestFocus();
+            } else if (mEdtPassword.getText().toString().trim().equalsIgnoreCase("")) {
+                mEdtPassword.setError(getString(R.string.enter_password));
+                mEdtPassword.requestFocus();
+            } else if (mEdtPassword.getText().toString().trim().length() < 8) {
+                mEdtPassword.setError(getString(R.string.password_length));
+                mEdtPassword.requestFocus();
+            } else {
+                loginUser();
+            }
+
+            /*if (!password.equals(confirmPassword)) {
+                etConfirmPassword.setError("Passwords do not match");
+                return false;
+            }*/
+
+        } catch (Exception e) {
+            Log.d(TAG, "validation = " + e.getMessage());
+        }
+    }
+
+    private void loginUser() {
+        if (Utils.isNetworkAvailable(LoginActivity.this)) {
+
+            //mProgressDialog = Utils.showProgressDialog(this, getString(R.string.register_title), getString(R.string.submitting));
+            // mProgressDialog.setCancelable(false);
+            // mProgressDialog.show();
+
+            loginUserWS();
+
+        } else {
+            Utils.showDialog(mContext, getString(R.string.login_title), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
+
+        }
+    }
+
+    private void loginUserWS() {
+
+        LoginRequestVo loginVo = new LoginRequestVo();
+
+        loginVo.setEmail(mEdtEMail.getText().toString().trim());
+        loginVo.setPassword(mEdtPassword.getText().toString().trim());
+
+        //registerVo.setBusinessname(mEtBusiness.getText().toString().trim());
+        // registerVo.setDeviceId(deviceId);
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
+        loginVo.setDeviceId(instanceId);
+
+        if (isTab) {
+            loginVo.setDevice_type(Constants.IS_TABLET);
+        } else {
+            loginVo.setDevice_type(Constants.IS_PHONE);
+        }
+
+        Log.d(TAG, "loginVo" + loginVo.toString());
+
+        JSONObject loginJson = null;
+
+
+        try {
+            loginJson = new JSONObject(loginVo.toString());
+        } catch (JSONException e) {
+            Log.d(TAG, "json Parse ex = " + e.getMessage());
+        }
+
+
+        AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_LOGIN)
+                .addJSONObjectBody(loginJson)
+                .setTag(this)
+                .setPriority(Priority.MEDIUM)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+                        Toast.makeText(mContext, "Success", Toast.LENGTH_SHORT).show();
+
+                        Gson gson = new GsonBuilder().create();
+                        LoginResponse loginResponse = gson.fromJson(response.toString(), LoginResponse.class);
+                        Log.d("LoginResponse", "Message: " + loginResponse.getMessage());
+                        Log.d("LoginResponse", "User Name: " + loginResponse.getUser().getName());
+
+
+                        try {
+                            if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
+                                Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_ID, loginResponse.getUser().getId());
+                                Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_AUTH_TOKEN, loginResponse.getAuthToken());
+                                Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_USER_NAME, loginResponse.getUser().getName());
+                                Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_USER_EMAIL, loginResponse.getUser().getEmail());
+                                Utils.writeBoolToSharedPref(LoginActivity.this, Constants.KEY_IS_REGISTERD, true);
+
+                                Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
+                            } else if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            }
+                        } catch (Exception e) {
+                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                        }
+
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
+                        Log.e("error", error.getErrorBody());
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+                        Utils.showDialog(mContext, getString(R.string.register_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                        /*
+                        Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+                            // received ANError from server
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }*/
+                    }
+                });
+    }
+}

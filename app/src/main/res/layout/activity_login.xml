@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".view.LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/relative"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/lending_top_image"
+            android:background="@drawable/ic_welcome">
+
+            <!--<View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/footer_height"
+                android:layout_alignParentBottom="true"
+                android:background="@color/blue_dark" />-->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginLeft="@dimen/lending_marginlr"
+                android:layout_marginRight="@dimen/lending_marginlr"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="30dp"
+                    android:gravity="center"
+                    android:text="Login"
+                    android:textAllCaps="true"
+                    android:textSize="18sp" />
+
+                <EditText
+                    android:id="@+id/edtEmail"
+                    style="@style/EditTextBox_style_update"
+                    android:layout_marginTop="10dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="10dp"
+                    android:inputType="textEmailAddress"
+                    android:hint="@string/email" />
+
+                <EditText
+                    android:id="@+id/edtPassword"
+                    style="@style/EditTextBox_style_update"
+                    android:inputType="textPassword"
+                    android:layout_marginTop="5dp"
+                    android:hint="@string/password" />
+
+                <TextView
+                    android:id="@+id/txtForgotPsw"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:textSize="14sp"
+                    android:layout_marginTop="10dp"
+                    android:text="Forgot Password?" />
+
+
+                <!--<EditText
+                    android:id="@+id/ra_etName"
+                    style="@style/EditTextBox_style"
+                    android:hint="Name*" />-->
+
+
+                <Button
+                    android:id="@+id/btnLogin"
+                    android:layout_width="@dimen/submit_btn_width"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/register_btn_margin_top"
+                    android:background="@drawable/button_backgrund_green"
+                    android:text="Submit"
+                    android:textAllCaps="true"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/register_btn_text_size" />
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+
+    <!--<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/ic_login_bg">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/ra_llCenterDetails"
+                android:layout_width="@dimen/register_center_container_width"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/register_center_container_margin_top"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/register_pgro_icon_width"
+                    android:layout_height="@dimen/register_pgro_icon_height"
+                    android:layout_marginBottom="@dimen/register_pgro_icon_margin_bottom"
+                    android:background="@drawable/ic_pgro" />
+
+                <EditText
+                    android:id="@+id/ra_etName"
+                    style="@style/EditTextBox_style"
+                    android:hint="Name*" />
+
+                <EditText
+                    android:id="@+id/ra_etEmail"
+                    style="@style/EditTextBox_style"
+                    android:layout_marginTop="@dimen/register_edittext_margin_top"
+                    android:hint="Email*"
+                    android:inputType="textEmailAddress" />
+
+                <Button
+                    android:id="@+id/ra_btnRegister"
+                    android:layout_width="@dimen/register_btn_width"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/register_btn_margin_top"
+                    android:background="@drawable/button_backgrund_green"
+                    android:text="Submit"
+                    android:textAllCaps="true"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/register_btn_text_size" />
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </LinearLayout>-->
+
+    <Button
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/register_cancel_btn_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/blue_dark"
+        android:text="Cancel"
+        android:textAllCaps="false"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/register_cancel_btn_text_size" />
+
+</RelativeLayout>

@@ -13,10 +13,13 @@ import android.location.Location;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
+
 import androidx.appcompat.app.AlertDialog;
+
 import android.util.Log;
 
 import com.pgro.app.Constants;
+import com.pgro.view.LoginActivity;
 import com.pgro.view.MainActivity;
 
 import java.io.IOException;
@@ -55,8 +58,6 @@ public class Utils {
         }
         return false;
     }
-
-
 
 
     /**
@@ -114,6 +115,7 @@ public class Utils {
 
 
         if (!showCancel) {
+            Intent intent;
             builder.setTitle(title)
                     .setMessage(message)
                     .setCancelable(isCancelable)
@@ -124,10 +126,22 @@ public class Utils {
                                 case Constants.DLG_NO_ACTION:
                                     dialog.dismiss();
                                     break;
+                                case Constants.DLG_ALREADY_REGISTRATION:
+                                    Intent alredyIntent = new Intent(context, LoginActivity.class);
+                                    context.startActivity(alredyIntent);
+                                    alredyIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    break;
                                 case Constants.DLG_ACTION_REGISTRATION_SUCCESS:
                                     Intent registerIntent = new Intent(context, MainActivity.class);
                                     context.startActivity(registerIntent);
                                     ((Activity) context).finish();
+                                    break;
+
+                                case Constants.DLG_ACTION_LOGIN_SUCCESS:
+                                    Intent loginIntent = new Intent(context, MainActivity.class);
+                                    context.startActivity(loginIntent);
+                                    loginIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    //((Activity) context).finish();
                                     break;
 
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
@@ -221,9 +235,9 @@ public class Utils {
     public static double roundDouble(double value, int places) {
         if (places < 0) throw new IllegalArgumentException();
 
-            BigDecimal bd = new BigDecimal(value);
-            bd = bd.setScale(places, RoundingMode.HALF_UP);
-            return bd.doubleValue();
+        BigDecimal bd = new BigDecimal(value);
+        bd = bd.setScale(places, RoundingMode.HALF_UP);
+        return bd.doubleValue();
     }
 
 
@@ -288,9 +302,7 @@ public class Utils {
                 locality = address.getAddressLine(0) + ", " + address.getAddressLine(1);
             } else if (address.getAddressLine(0) != null && address.getAddressLine(1) == null) {
                 locality = address.getAddressLine(0);
-            }
-            else
-            {
+            } else {
                 locality = "No address available.";
             }
 
@@ -317,9 +329,7 @@ public class Utils {
 
                 // return subLocality + ", " + locality;
                 return address;
-            }
-            else
-            {
+            } else {
                 return "No address available.";
             }
         } catch (IOException e) {

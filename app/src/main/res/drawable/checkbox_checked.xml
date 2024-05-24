@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- <solid android:color="#fff"/> &lt;!&ndash; Red background for checked state &ndash;&gt;
+     <size android:width="14dp" android:height="14dp"/>
+     <corners android:radius="4dp"/>-->
+
+    <solid android:color="#FF0000" /> <!-- Replace with your desired checked color or drawable -->
+    <corners android:radius="18dp" /> <!-- Optional: to make the corners rounded -->
+</shape>

@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.os.Handler;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import android.util.Log;
 
 import com.pgro.R;
@@ -24,12 +26,9 @@ public class SplashActivity extends AppCompatActivity {
 
         isTab = getResources().getBoolean(R.bool.isTablet);
 
-        if (isTab)
-        {
+        if (isTab) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-        }
-        else
-        {
+        } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         }
 
@@ -37,8 +36,8 @@ public class SplashActivity extends AppCompatActivity {
             new Handler().postDelayed(new Runnable() {
                 /*
                  * Showing splash screen with a timer. This will be useful when
-				 * you want to setup some resources
-				 */
+                 * you want to setup some resources
+                 */
                 @Override
                 public void run() {
                     // This method will be executed once the timer is over
@@ -68,7 +67,8 @@ public class SplashActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         } else {
-            final Intent intent = new Intent(SplashActivity.this, RegistrationActivity.class);
+            //final Intent intent = new Intent(SplashActivity.this, RegistrationActivity.class);
+            final Intent intent = new Intent(SplashActivity.this, LandingActivity.class);
             startActivity(intent);
             finish();
         }

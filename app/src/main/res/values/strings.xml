@@ -5,6 +5,11 @@
     <!-- validation messages -->
     <string name="enter_name">Please enter name.</string>
     <string name="enter_email">Please enter email.</string>
+    <string name="enter_phone">Please enter phone no.</string>
+    <string name="enter_password">Please enter password.</string>
+    <string name="enter_confirm_password">Please enter confirm password.</string>
+    <string name="password_length">Password must be at least 8 characters long.</string>
+    <string name="enter_password_match">Passwords do not match.</string>
     <string name="enter_valid_email">Please enter valid email.</string>
     <string name="enter_postcode">Please enter Postcode.</string>
 
@@ -18,6 +23,7 @@
 
     <!-- Register screen -->
     <string name="register_title">Register</string>
+    <string name="login_title">Login</string>
     <string name="submitting">Submitting…</string>
     <string name="updating_data">Checking for updates, please wait…</string>
     <string name="please_wait">Please wait…</string>
@@ -81,5 +87,31 @@
     <string name="growth_title_desc">Key pea growth stages taken from BBCH monograph: Growth stages of mono and dicotyledonous plants 2. Edition, 2001 (Weber and Bleiholder, 1990; Feller et al., 1995b)</string>
 
     <string name="report_list_title_desc">Listed below are reports you have submitted. A new report can be submitted from the Pests, Diseases and Deficiencies section</string>
+
+    <!--lending page-->
+    <string name="welcome_text">welcome to the \n pgro crop monitor</string>
+    <string name="alredy_have_an_account">Already have an account?</string>
+    <string name="login">Login</string>
+
+    <!--login page-->
+    <string name="email">Email<font color="#A19F9F">*</font></string>
+    <string name="password">Password<font color="#A19F9F">*</font></string>
+
+
+    <!--OTP verify page-->
+    <string name="code">Code<font color="#A19F9F">*</font></string>
+
+    <!--reset password page-->
+    <string name="new_psw">New Password<font color="#A19F9F">*</font></string>
+    <string name="new_confirm_psw">New confirm Password<font color="#A19F9F">*</font></string>
+
+    <!--registration page-->
+    <string name="rg_name">Name<font color="#A19F9F">*</font></string>
+    <string name="rg_email">Email<font color="#A19F9F">*</font></string>
+    <string name="rg_phone">Phone<font color="#A19F9F">*</font></string>
+    <string name="rg_password">Password<font color="#A19F9F">*</font></string>
+    <string name="rg_cnf_password">Confirm Password<font color="#A19F9F">*</font></string>
+    <string name="message">We may wishto contact you directly in relation to report you submit. \n Please select your preferred method of communication</string>
+    <string name="confirmtext">Please confirm that you have read our Privacy Policy and accept our Terms and Conditions of use</string>
 
 </resources>

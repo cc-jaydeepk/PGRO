@@ -16,12 +16,16 @@ public class Constants {
     public static final String KEY_USER_ID = "KEY_USER_ID";
     public static final String KEY_IS_REGISTERD = "KEY_IS_REGISTRED";
     public static final String KEY_AUTH_TOKEN = "KEY_AUTH_TOKEN";
+    public static final String KEY_USER_NAME = "KEY_USER_NAME";
+    public static final String KEY_USER_EMAIL = "KEY_USER_EMAIL";
     public static final String KEY_TIMESTAMP = "KEY_TIMESTAMP";
     public static final String KEY_INSTANCE_ID = "KEY_INSTANCE_ID";
 
     // alert dialog actions
     public static final int DLG_NO_ACTION = 0;
+    public static final int DLG_ALREADY_REGISTRATION = 5;
     public static final int DLG_ACTION_REGISTRATION_SUCCESS = 1;
+    public static final int DLG_ACTION_LOGIN_SUCCESS = 4;
     public static final int DLG_ACTION_QUIT_APP = 2;
     public static final int DLG_ACTION_REPORT_SUBMIT_SUCCESS = 3;
 

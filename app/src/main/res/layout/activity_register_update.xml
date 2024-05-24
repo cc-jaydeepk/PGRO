@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".view.RegisterUpdateActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/btnCancel"
+        android:background="@drawable/ic_registration">
+
+        <LinearLayout
+            android:id="@+id/ra_llCenterDetails"
+            android:layout_width="@dimen/register_center_container_width_update"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/linear_margin_top"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/register_pgro_icon_width"
+                android:layout_height="@dimen/register_pgro_icon_height"
+                android:background="@drawable/ic_pgro" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="7dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="Registration"
+                        android:textAllCaps="true"
+                        android:textSize="18sp" />
+
+                    <EditText
+                        android:id="@+id/edtName"
+                        style="@style/EditTextBox_style_update"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="textPersonName"
+                        android:hint="@string/rg_name" />
+
+                    <EditText
+                        android:id="@+id/edtEmail"
+                        style="@style/EditTextBox_style_update"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="textEmailAddress"
+                        android:hint="@string/rg_email" />
+
+                    <EditText
+                        android:id="@+id/edtPhoneNo"
+                        style="@style/EditTextBox_style_update"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="number"
+                        android:hint="@string/rg_phone" />
+
+                    <EditText
+                        android:id="@+id/edtPassword"
+                        style="@style/EditTextBox_style_update"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="textPassword"
+                        android:hint="@string/rg_password" />
+
+                    <EditText
+                        android:id="@+id/edtConfirmPassword"
+                        style="@style/EditTextBox_style_update"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="textPassword"
+                        android:hint="@string/rg_cnf_password" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:text="communication preferences"
+                        android:textAllCaps="true" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="7dp"
+                        android:text="@string/message"
+                        android:textAllCaps="false"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="14dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/white"
+                            android:buttonTint="@color/white"
+                            android:foregroundTint="@color/white"
+                            android:scaleX="1.2"
+                            android:scaleY="1.2" />
+
+                        <TextView
+                            android:id="@+id/txtEmailMe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Email me" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="14dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbCall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/white"
+                            android:buttonTint="@color/white"
+                            android:foregroundTint="@color/white"
+                            android:scaleX="1.2"
+                            android:scaleY="1.2" />
+
+                        <TextView
+                            android:id="@+id/txtCallMe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Call me" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="14dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/white"
+                            android:buttonTint="@color/white"
+                            android:foregroundTint="@color/white"
+                            android:scaleX="1.2"
+                            android:scaleY="1.2" />
+
+                        <TextView
+                            android:id="@+id/textMe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Text me" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/confirmtext"
+                        android:textAllCaps="false"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="14dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbPrivacyPolicy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/white"
+                            android:buttonTint="@color/white"
+                            android:foregroundTint="@color/white"
+                            android:scaleX="1.2"
+                            android:scaleY="1.2" />
+
+                        <TextView
+                            android:id="@+id/txtPrivacyPolicy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Privacy Policy" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="14dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbTermsandCondition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/white"
+                            android:buttonTint="@color/white"
+                            android:foregroundTint="@color/white"
+                            android:scaleX="1.2"
+                            android:scaleY="1.2" />
+
+                        <TextView
+                            android:id="@+id/txtTermsAndCondition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Terms and Conditions" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnRegister"
+                        android:layout_width="@dimen/submit_btn_width"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/register_btn_margin_top"
+                        android:background="@drawable/button_backgrund_green"
+                        android:text="Submit"
+                        android:textAllCaps="true"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/register_btn_text_size" />
+
+                </LinearLayout>
+
+            </ScrollView>
+
+
+           <!-- <Button
+                android:id="@+id/ra_btnRegister"
+                android:layout_width="@dimen/register_btn_width"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/register_btn_margin_top"
+                android:background="@drawable/button_backgrund_green"
+                android:text="REGISTER"
+                android:textColor="@color/offwhite"
+                android:textSize="@dimen/register_btn_text_size" />-->
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/register_cancel_btn_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/blue_dark"
+        android:text="Cancel"
+        android:textAllCaps="false"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/register_cancel_btn_text_size" />
+
+</RelativeLayout>

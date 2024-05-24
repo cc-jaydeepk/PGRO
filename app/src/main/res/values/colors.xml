@@ -33,6 +33,9 @@
     <color name="green_14">#517F39</color>
 
 
+    <color name="hintcolor">#A19F9F</color>
+
+
     <array name="green_pallets">
         <item>@color/green_1</item>
         <item>@color/green_2</item>

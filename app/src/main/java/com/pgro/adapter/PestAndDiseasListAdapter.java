@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -95,9 +96,10 @@ public class PestAndDiseasListAdapter extends BaseAdapter {
             viewHolder.greenView.setVisibility(View.GONE);
             viewHolder.ivArrow.setVisibility(View.GONE);
             viewHolder.tvCategoryTitle.setTypeface(faceLight);
-            viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.offwhite));
+            viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName());
             viewHolder.tvCategoryTitle.setPadding(0,0,0,0);
+            viewHolder.tvCategoryTitle.setGravity(Gravity.CENTER);
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
 
         } else {
@@ -144,7 +146,7 @@ public class PestAndDiseasListAdapter extends BaseAdapter {
                 viewHolder.greenView.setBackgroundColor(colorArrayList.get(position));
             }
 
-            viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.green_register));
+            viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
             viewHolder.tvCategoryTitle.setTypeface(faceBold);
             viewHolder.tvCategoryTitle.setPadding((int)mContext.getResources().getDimension(R.dimen.category_list_item_padding_left),0,0,0);
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName().toUpperCase());

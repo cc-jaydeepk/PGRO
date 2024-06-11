@@ -14,8 +14,12 @@ public class Constants {
     //shared pref. constants
     public static final String SHARED_PREF_NAME = "PGRO_SHARED_PREF";
     public static final String KEY_USER_ID = "KEY_USER_ID";
+    public static final String KEY_USER_EMAILME = "KEY_USER_EMAILME";
+    public static final String KEY_USER_CALLME = "KEY_USER_CALLME";
+    public static final String KEY_USER_TEXTME = "KEY_USER_TEXTME";
     public static final String KEY_IS_REGISTERD = "KEY_IS_REGISTRED";
     public static final String KEY_AUTH_TOKEN = "KEY_AUTH_TOKEN";
+    public static final String KEY_PHONE_NO = "KEY_PHONE_NO";
     public static final String KEY_USER_NAME = "KEY_USER_NAME";
     public static final String KEY_USER_EMAIL = "KEY_USER_EMAIL";
     public static final String KEY_TIMESTAMP = "KEY_TIMESTAMP";
@@ -23,11 +27,19 @@ public class Constants {
 
     // alert dialog actions
     public static final int DLG_NO_ACTION = 0;
-    public static final int DLG_ALREADY_REGISTRATION = 5;
+
     public static final int DLG_ACTION_REGISTRATION_SUCCESS = 1;
-    public static final int DLG_ACTION_LOGIN_SUCCESS = 4;
     public static final int DLG_ACTION_QUIT_APP = 2;
     public static final int DLG_ACTION_REPORT_SUBMIT_SUCCESS = 3;
+    public static final int DLG_ACTION_LOGIN_SUCCESS = 4;
+    public static final int DLG_ALREADY_REGISTRATION = 5;
+    public static final int DLG_ACTION_FORGOT_PASSWORD = 6;
+    public static final int DLG_ACTION_MAX_TRY = 9;
+    public static final int DLG_ACTION_VERIFY_OTP = 7;
+    public static final int DLG_ACTION_RESET_PASS = 8;
+    public static final int DLG_ACTION_UPDATE_PROFILE = 10;
+    public static final int DLG_ACTION_LOGOUT_USER = 11;
+
 
 
     // Category Ids
@@ -42,6 +54,7 @@ public class Constants {
     public static final int GROWTH_STAGE_CATEGORY_ID = 24;
     public static final int HELP_CATEGORY_ID = 25;
     public static final int COMMENTS_CATEGORY_ID = 157;
+    public static final int CRYPTO_CATEGORY_ID = 0;
 
 
     public static final String KEY_ANALYTICS_TITLE = "KEY_ANALYTICS_TITLE";
@@ -64,5 +77,12 @@ public class Constants {
     public static final String ANALYTICS_SEARCH = "SEARCH_SCREEN";
 
     public static final String CALCULATOR_LINK = "http://calculatorScreen";
+
+    public static final int SEED_RATE_CALCULATOR_TYPE = 0;
+    public static final int LOSS_IN_WEIGHT_CALCULATOR_TYPE = 1;
+
+
+
+    public static final String CATEGORY_NAME = "CategoryName";
 
 }

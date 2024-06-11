@@ -165,10 +165,10 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         // recreate the entire database.
         // int version = oldVersion;
 
-        if (oldVersion == 1) {
+        /*if (oldVersion == 1) {
             db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildewnew TEXT DEFAULT 0");
             db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRustnew INTEGER DEFAULT 0");
-        }
+        }*/
 
         /*if (newVersion > oldVersion) {
             // db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew TEXT DEFAULT 0");

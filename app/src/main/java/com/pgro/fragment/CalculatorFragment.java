@@ -34,6 +34,8 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
     private boolean isError = false;
     private GradientDrawable bgShape1, bgShape2;
 
+    private int calculatorType = 0;
+    private String categoryName;
 
     public CalculatorFragment() {
         // Required empty public constructor
@@ -53,7 +55,15 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         // Inflate the layout for this fragment
         rootView = inflater.inflate(R.layout.fragment_calculator, container, false);
 
+        Bundle bundle = getArguments();
+        if (bundle != null) {
+            calculatorType = bundle.getInt("calculatortype", 0); // Default value is -1 if the key doesn't exist
+            categoryName = bundle.getString("title", "");
+        }
+
         initView(rootView);
+
+
 
         return rootView;
 
@@ -109,6 +119,22 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         bgShape1 = (GradientDrawable) getContext().getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner);
         bgShape2 = (GradientDrawable) getContext().getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner);
 
+        if(calculatorType == Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE)
+        {
+            isSeedRate = false;
+            clearAllInput();
+            mLlResultContainer.setVisibility(View.GONE);
+            mLlInputContainer.setVisibility(View.VISIBLE);
+            showLossWeightCalc();
+        }
+        else
+        {
+            isSeedRate = true;
+            clearAllInput();
+            mLlResultContainer.setVisibility(View.GONE);
+            mLlInputContainer.setVisibility(View.VISIBLE);
+            showSeedRateCalc();
+        }
     }
 
     @Override

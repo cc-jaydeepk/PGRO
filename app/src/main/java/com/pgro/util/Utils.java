@@ -18,9 +18,13 @@ import androidx.appcompat.app.AlertDialog;
 
 import android.util.Log;
 
+import com.pgro.R;
 import com.pgro.app.Constants;
+import com.pgro.view.LandingActivity;
 import com.pgro.view.LoginActivity;
 import com.pgro.view.MainActivity;
+import com.pgro.view.OTPVarificationActivity;
+import com.pgro.view.ResetPasswordactivity;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -112,7 +116,7 @@ public class Utils {
         } else {
             builder = new AlertDialog.Builder(context);
         }
-
+        Intent registerIntent;
 
         if (!showCancel) {
             Intent intent;
@@ -126,23 +130,71 @@ public class Utils {
                                 case Constants.DLG_NO_ACTION:
                                     dialog.dismiss();
                                     break;
+                                case Constants.DLG_ACTION_MAX_TRY:
+                                    //dialog.dismiss();
+//                                    ((Activity)context).finish();
+                                    Intent maxtryIntent = new Intent(context, LandingActivity.class);
+                                    maxtryIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    context.startActivity(maxtryIntent);
+
+                                    break;
                                 case Constants.DLG_ALREADY_REGISTRATION:
                                     Intent alredyIntent = new Intent(context, LoginActivity.class);
+                                    alredyIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(alredyIntent);
-                                    alredyIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+
                                     break;
                                 case Constants.DLG_ACTION_REGISTRATION_SUCCESS:
                                     Intent registerIntent = new Intent(context, MainActivity.class);
+                                    // registerIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    registerIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(registerIntent);
                                     ((Activity) context).finish();
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                                     break;
 
                                 case Constants.DLG_ACTION_LOGIN_SUCCESS:
                                     Intent loginIntent = new Intent(context, MainActivity.class);
+                                    //loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(loginIntent);
-                                    loginIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                                     //((Activity) context).finish();
                                     break;
+                                case Constants.DLG_ACTION_FORGOT_PASSWORD:
+                                    Intent forgotPswIntent = new Intent(context, OTPVarificationActivity.class);
+                                    // forgotPswIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    context.startActivity(forgotPswIntent);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+
+                                    //((Activity) context).finish();
+                                    break;
+                                case Constants.DLG_ACTION_VERIFY_OTP:
+                                    Intent maxTryIntent = new Intent(context, ResetPasswordactivity.class);
+                                    context.startActivity(maxTryIntent);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                    //((Activity) context).finish();
+                                    break;
+                                case Constants.DLG_ACTION_RESET_PASS:
+                                    Intent resetIntent = new Intent(context, LoginActivity.class);
+                                    resetIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    context.startActivity(resetIntent);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                    //resetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    ((Activity) context).finish();
+                                    break;
+                                case Constants.DLG_ACTION_LOGOUT_USER:
+                                    Intent logoutIntent = new Intent(context, LandingActivity.class);
+                                   // logoutIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    //logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    context.startActivity(logoutIntent);
+                                    //((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                    //resetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    ((Activity) context).finish();
+                                    break;
+
+
 
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
                                     ((Activity) context).finish();
@@ -230,6 +282,15 @@ public class Utils {
         return sharedPref.getBoolean(key, defaultValue);
 
     }
+
+    public static void clearAllPreferences(Context context) {
+        SharedPreferences sharedPreferences = context.getSharedPreferences(Constants.SHARED_PREF_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.clear();
+        editor.apply();
+       // sharedPreferences.edit().clear().commit();// or editor.commit();
+    }
+    
 
 
     public static double roundDouble(double value, int places) {

@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -15,6 +16,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
@@ -28,10 +30,12 @@ import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dao.CombiningPeasDao;
+import com.pgro.dao.CropTypeDao;
 import com.pgro.dao.FieldBeansDao;
 import com.pgro.dao.ViningPeasDao;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
+import com.pgro.dataBean.CropTypeVo;
 import com.pgro.dataBean.FieldBeansVo;
 import com.pgro.dataBean.ViningPeasVo;
 import com.pgro.dataBean.ViningPeasWsVo;
@@ -39,14 +43,22 @@ import com.pgro.fragment.CalculatorFragment;
 import com.pgro.fragment.FieldBeansFragment;
 import com.pgro.fragment.GrowthStageLookupFragment;
 import com.pgro.fragment.HomeFragment;
+import com.pgro.fragment.HomeUpdateFragment;
+import com.pgro.fragment.NotesFragment;
 import com.pgro.fragment.OtherLegumesFragment;
 import com.pgro.fragment.OtherPulsesFragment;
 import com.pgro.fragment.PeasFragment;
 import com.pgro.fragment.PestsAndDiseaseFragment;
+import com.pgro.fragment.ProfileFragment;
 import com.pgro.fragment.ReportsFragment;
 import com.pgro.fragment.ViningPeasFragment;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.GetUpdateRequestVo;
+import com.pgro.requestVo.LoginRequestVo;
+import com.pgro.requestVo.LogoutRequestVo;
+import com.pgro.requestVo.RegisterUpdateVo;
+import com.pgro.responseVo.LogoutResponseVo;
+import com.pgro.responseVo.RegisterUpdateResponseVo;
 import com.pgro.responseVo.UpdateResponseVo;
 import com.pgro.util.Utils;
 
@@ -62,15 +74,19 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     private SlidingMenu slidingmenu;
     private ImageView ivDrawer, ivSettings, ivSearch, mIvHelp;
     private boolean isSecondaryMenuOpen = false;
-    private LinearLayout mllPeas, mllIntroduction, mllFieldBeans, mllVining, mllPulses, mllLegumes, mllBeanSeedFly, mllPests, mllGrowhtStage, mllCalculator, mllReports, mllCheckUpdate;
+    private LinearLayout mllPeas, mllIntroduction, mllFieldBeans, mllVining, mllPulses, mllLegumes, mllBeanSeedFly, mllPests, mllGrowhtStage, mllCalculator, mllReports, mllLogout, mllCheckUpdate;
     private ProgressDialog mProgressDialog;
     private CategoryDao categoryDao;
     private CombiningPeasDao combiningPeasDao;
     private FieldBeansDao fieldBeansDao;
     private ViningPeasDao viningPeasDao;
+
+    private CropTypeDao cropTypeDao;
     private String[] values = new String[2];
 
     public String deviceId;
+
+    public ImageView mIcMenuProfile, mIcMenuNotes, mIcMenuHome;
 
 
     @Override
@@ -86,6 +102,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         combiningPeasDao = new CombiningPeasDao(mContext);
         fieldBeansDao = new FieldBeansDao(mContext);
         viningPeasDao = new ViningPeasDao(mContext);
+        cropTypeDao = new CropTypeDao(mContext);
 
         initView();
 
@@ -95,6 +112,11 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
      * This method initializes the UI components and related Listeners.
      */
     private void initView() {
+
+
+        mIcMenuProfile = findViewById(R.id.icMenuProfile);
+        mIcMenuNotes = findViewById(R.id.icMenuNotes);
+        mIcMenuHome = findViewById(R.id.icMenuHome);
 
         ivDrawer = (ImageView) findViewById(R.id.ic_drawer);
         ivSettings = (ImageView) findViewById(R.id.ic_settings);
@@ -198,6 +220,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mllGrowhtStage = (LinearLayout) findViewById(R.id.llmenuItemGrowthStage);
         mllCalculator = (LinearLayout) findViewById(R.id.llmenuItemCalculator);
         mllReports = (LinearLayout) findViewById(R.id.llmenuItemReports);
+        mllLogout = (LinearLayout) findViewById(R.id.llmenuItemLogout);
 
         mllCheckUpdate = (LinearLayout) findViewById(R.id.rdl_llCheckUpdate);
 
@@ -212,10 +235,13 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mllGrowhtStage.setOnClickListener(this);
         mllCalculator.setOnClickListener(this);
         mllReports.setOnClickListener(this);
+        mllLogout.setOnClickListener(this);
         mllCheckUpdate.setOnClickListener(this);
+        // mIcMenuProfile.setOnClickListener(this);
 
 
-        Fragment fragment = new HomeFragment();
+        //Fragment fragment = new HomeFragment();
+        Fragment fragment = new HomeUpdateFragment();
 
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -226,6 +252,54 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
         updateData();
 
+
+        final int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
+        Log.e("SDFFFF", "initView: " + userId);
+
+        mIcMenuProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (userId == 0) {
+                    //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                    Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    Fragment fragment = new ProfileFragment();
+                    bottomMenuFragment(fragment);
+                }
+
+            }
+        });
+
+        mIcMenuNotes.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Fragment fragment = new NotesFragment();
+                bottomMenuFragment(fragment);
+
+            }
+        });
+
+        mIcMenuHome.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Fragment fragment = new HomeUpdateFragment();
+                bottomMenuFragment(fragment);
+            }
+        });
+
+    }
+
+    private void bottomMenuFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            fragmentTransaction.commit();
+
+        }
     }
 
 
@@ -233,7 +307,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         if (fragment != null) {
 
             if (fragment.getClass().getName().contains("Home") && getSupportFragmentManager().getBackStackEntryCount() > 1) {
-                fragment = new HomeFragment();
+                fragment = new HomeUpdateFragment();
                 FragmentManager fragmentManager = getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
@@ -284,7 +358,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     if (getSupportFragmentManager().getBackStackEntryAt(0).getName().equalsIgnoreCase("Home")) {
                         Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);
                     } else {
-                        Fragment fragment = new HomeFragment();
+                        Fragment fragment = new HomeUpdateFragment();
                         FragmentManager fragmentManager = getSupportFragmentManager();
                         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
                         fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, R.anim.enter_from_right, R.anim.exit_to_left);
@@ -295,7 +369,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 }
             } else {
 
-                Fragment fragment = new HomeFragment();
+                Fragment fragment = new HomeUpdateFragment();
                 FragmentManager fragmentManager = getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
@@ -318,7 +392,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
         switch (v.getId()) {
             case R.id.llIntroduction:
-                fragment = new HomeFragment();
+                fragment = new HomeUpdateFragment();
                 changeFragment(fragment);
 
                 break;
@@ -383,6 +457,18 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
                 break;
 
+            case R.id.llmenuItemLogout:
+                logoutWS();
+                // Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                break;
+
+            /*case R.id.icMenuProfile:
+
+                fragment = new ProfileFragment();
+                bottomMenuFragment(fragment);
+
+                break;*/
+
             case R.id.rdl_llCheckUpdate:
                 if (slidingmenu.isSecondaryMenuShowing()) {
                     slidingmenu.toggle(true);
@@ -391,6 +477,105 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
                 break;
         }
+    }
+
+    private void logoutWS() {
+
+        LogoutRequestVo logoutVo = new LogoutRequestVo();
+
+        String storedAuthToken = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_AUTH_TOKEN, "");
+
+        //logoutVo.setName(mEdtName.getText().toString().trim());
+        logoutVo.setAuthToken(storedAuthToken);
+
+
+        JSONObject logoutUserJson = null;
+
+
+        try {
+            logoutUserJson = new JSONObject(logoutVo.toString());
+        } catch (JSONException e) {
+            Log.d(TAG, "json Parse ex = " + e.getMessage());
+        }
+
+
+        AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_LOGOUT_USER)
+                .addJSONObjectBody(logoutUserJson)
+                .addHeaders(ApiConstants.KEY_AUH_TOKEN, storedAuthToken)
+                .setTag(this)
+                .setPriority(Priority.MEDIUM)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d(TAG, "onResponse object : " + response.toString());
+
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        /*Gson gson = new Gson();
+                        RegisterResponseVo registerResponseVo;
+                        registerResponseVo = gson.fromJson(response.toString(), RegisterResponseVo.class);*/
+
+                        Gson gson = new Gson();
+                        LogoutResponseVo logoutResponseVo;
+                        logoutResponseVo = gson.fromJson(response.toString(), LogoutResponseVo.class);
+
+                        try {
+                            if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
+                                /*Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_ID, registerResponseVo.getUser().getId());
+
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAILME, registerResponseVo.getUser().getEmail_me());
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_CALLME, registerResponseVo.getUser().getCall_me());
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_TEXTME, registerResponseVo.getUser().getText_me());
+
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_AUTH_TOKEN, registerResponseVo.getAuthToken());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_NAME, registerResponseVo.getUser().getName());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAIL, registerResponseVo.getUser().getEmail());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_PHONE_NO, registerResponseVo.getUser().getPhone());
+                                Utils.writeBoolToSharedPref(RegisterUpdateActivity.this, Constants.KEY_IS_REGISTERD, true);*/
+
+                                Utils.clearAllPreferences(MainActivity.this);
+                                Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
+                            } else if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+
+                                Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            }
+                        } catch (Exception e) {
+                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                        }
+
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+                        Utils.showDialog(mContext, getString(R.string.logout_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+                            // received ANError from server
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }
+                    }
+                });
     }
 
 
@@ -418,6 +603,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
         String authToken = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_AUTH_TOKEN, "");
         String timeStamp = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_TIMESTAMP, ApiConstants.DEFAULT_TIMESTAMP);
+
+        Log.e("authToken", "fetchDataFromServer: " + authToken);
 
         getUpdateRequestVo.setTimestamp(timeStamp);
         getUpdateRequestVo.setUserId(userId);
@@ -511,6 +698,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 combiningPeasDao.deleteCombiningPeasData();
                 fieldBeansDao.deleteFieldBeansData();
                 viningPeasDao.deleteViningPeasData();
+                cropTypeDao.deleteCropTypes();
 
                 Utils.writeStringToSharedPref(MainActivity.this, Constants.KEY_TIMESTAMP, updateResponseVo.getTimestamps());
 
@@ -518,6 +706,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 insertCombiningPeas(updateResponseVo.getCombiningPeasVoList());
                 insertFieldBeans(updateResponseVo.getFieldBeansVoList());
                 insertViningPeas(updateResponseVo.getViningPeasVoList());
+                insertCropTypes(updateResponseVo.getCropTypeVoList());
 
             } else {
                 Utils.showDialog(mContext, getString(R.string.app_name), updateResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
@@ -553,6 +742,12 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         }
     }
 
+    private void insertCropTypes(ArrayList<CropTypeVo> cropTypeList) {
+
+        for (int i = 0; i < cropTypeList.size(); i++) {
+            cropTypeDao.insertCropType(cropTypeList.get(i));
+        }
+    }
 
     private void insertViningPeas(ArrayList<ViningPeasWsVo> viningPeasVos) {
 

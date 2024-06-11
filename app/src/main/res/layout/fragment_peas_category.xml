@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".fragment.SubCategoryFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="18dp"
+        android:layout_marginTop="35dp"
+        android:layout_marginRight="18dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtMonitor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Pgro crop monitor"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/txtCategoryName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            android:textSize="20sp" />
+
+
+        <ListView
+            android:id="@+id/pda_lvVarieties"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="@dimen/footer_height"
+            android:divider="@null"
+            android:scrollbars="none" />
+
+        <!--<ListView
+            android:id="@+id/pda_lvVarieties"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/pda_tvTitle"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="@dimen/footer_height"
+            android:layout_marginTop="10dp"
+            android:divider="@null"
+            android:scrollbars="none" />-->
+
+    </LinearLayout>
+
+
+</FrameLayout>

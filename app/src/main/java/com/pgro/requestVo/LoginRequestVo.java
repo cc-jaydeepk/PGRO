@@ -10,8 +10,6 @@ public class LoginRequestVo {
     @SerializedName("password")
     private String password = "";
 
-
-
     @SerializedName("device_type")
     private int device_type = 0;
 

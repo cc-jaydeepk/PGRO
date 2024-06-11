@@ -38,6 +38,7 @@
                     android:layout_height="20dp" />
 
                 <TextView
+                    android:id="@+id/txtVerifyOTP"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
@@ -46,10 +47,13 @@
                     android:textAllCaps="true"
                     android:textSize="18sp" />
 
+
                 <EditText
+                    android:id="@+id/edtCode"
                     style="@style/EditTextBox_style_update"
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="10dp"
+                    android:inputType="number"
                     android:hint="@string/code" />
 
 

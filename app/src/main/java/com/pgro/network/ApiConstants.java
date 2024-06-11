@@ -26,9 +26,14 @@ public class ApiConstants {
 
     public static final String API_REGISTER = "register";
     public static final String API_LOGIN = "login";
+    public static final String API_FORGOT_PASSWORD = "forgot-password";
     public static final String API_PRODUCT_UPDATE = "productupdates";
+    public static final String API_UPDATE_PROFILE = "update-profile";
     public static final String API_GET_REPORTS = "getreports";
     public static final String API_CREATE_REPORT = "createreport";
+    public static final String API_OTP_VERIFY = "opt-verified";
+    public static final String API_RESET_PASSWORD = "reset-password";
+    public static final String API_LOGOUT_USER = "logout";
 
     public static final String KEY_AUH_TOKEN = "authToken";
 

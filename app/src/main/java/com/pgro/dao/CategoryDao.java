@@ -1,6 +1,8 @@
 package com.pgro.dao;
 
 
+import static android.icu.text.MessagePattern.ArgType.SELECT;
+
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -146,6 +148,35 @@ public class CategoryDao {
         return null;
     }
 
+    public ArrayList<CategoryVo> getCryptoCategories(int categoryParentId) {
+        ArrayList<CategoryVo> categoryVos = new ArrayList<>();
+
+        try {
+
+            //SELECT * FROM " + TABLE_CATEGORIES + " WHERE " COLUMN_CATEGORY_NAME in (SELECT name FROM CropType) AND COLUMN_CATEGORY_PARENT_ID = 0
+            //Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'", null);
+            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'", null);
+            cursor.moveToFirst();
+
+            while (!cursor.isAfterLast()) {
+                CategoryVo categoryVo = cursorToCategories(cursor);
+                categoryVos.add(categoryVo);
+                cursor.moveToNext();
+            }
+            // make sure to close the cursor
+            cursor.close();
+
+            return categoryVos;
+        } catch (SQLException ex) {
+            Log.e("", "Category sqlexc =" + ex.getMessage());
+
+        } catch (Exception ex) {
+            Log.e("", "Category exc =" + ex.getMessage());
+        }
+        return null;
+    }
+
+
     /**
      * This method  fetches category data from Categories Table
      *
@@ -157,6 +188,94 @@ public class CategoryDao {
         try {
 
             Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES, null);
+            cursor.moveToFirst();
+
+            while (!cursor.isAfterLast()) {
+                CategoryVo categoryVo = cursorToCategories(cursor);
+                categoryVos.add(categoryVo);
+                cursor.moveToNext();
+            }
+            // make sure to close the cursor
+            cursor.close();
+
+            return categoryVos;
+        } catch (SQLException ex) {
+            Log.e("", "Category sqlexc =" + ex.getMessage());
+
+        } catch (Exception ex) {
+            Log.e("", "Category exc =" + ex.getMessage());
+        }
+        return null;
+    }
+
+    public ArrayList<CategoryVo> getAllCryptoCategories() {
+        ArrayList<CategoryVo> categoryVos = new ArrayList<>();
+
+        try {
+
+            //SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0
+            //"SELECT * FROM "  + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_NAME + in (SELECT name FROM CropType) AND CategoryParentID = 0
+            // Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES, null);
+            String queryString = "SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0";
+//            Cursor cursor = database.rawQuery("SELECT * FROM "  + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_NAME + IN ("SELECT name FROM CropType") AND CategoryParentID = 0);
+            Cursor cursor = database.rawQuery(queryString, null);
+
+            cursor.moveToFirst();
+
+            while (!cursor.isAfterLast()) {
+                CategoryVo categoryVo = cursorToCategories(cursor);
+                categoryVos.add(categoryVo);
+                cursor.moveToNext();
+            }
+            // make sure to close the cursor
+            cursor.close();
+
+            return categoryVos;
+        } catch (SQLException ex) {
+            Log.e("", "Category sqlexc =" + ex.getMessage());
+
+        } catch (Exception ex) {
+            Log.e("", "Category exc =" + ex.getMessage());
+        }
+        return null;
+    }
+
+    public ArrayList<CategoryVo> getCategoriesFromParentIdb() {
+        ArrayList<CategoryVo> categoryVos = new ArrayList<>();
+
+        try {
+
+            //SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0
+            String queryString = "SELECT * FROM Categories WHERE CategoryParentID = 1";
+//            Cursor cursor = database.rawQuery("SELECT * FROM "  + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_NAME + IN ("SELECT name FROM CropType") AND CategoryParentID = 0);
+            Cursor cursor = database.rawQuery(queryString, null);
+
+            cursor.moveToFirst();
+
+            while (!cursor.isAfterLast()) {
+                CategoryVo categoryVo = cursorToCategories(cursor);
+                categoryVos.add(categoryVo);
+                cursor.moveToNext();
+            }
+            // make sure to close the cursor
+            cursor.close();
+
+            return categoryVos;
+        } catch (SQLException ex) {
+            Log.e("", "Category sqlexc =" + ex.getMessage());
+
+        } catch (Exception ex) {
+            Log.e("", "Category exc =" + ex.getMessage());
+        }
+        return null;
+    }
+
+    public ArrayList<CategoryVo> getCategoriesFromParentId(int categoryParentId) {
+        ArrayList<CategoryVo> categoryVos = new ArrayList<>();
+
+        try {
+
+            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'", null);
             cursor.moveToFirst();
 
             while (!cursor.isAfterLast()) {

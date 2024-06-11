@@ -9,9 +9,10 @@ public class User {
     private String businessName;
     private String uuid;
     private String phone;
-    private int emailMe;
-    private int callMe;
-    private int textMe;
+    private int email_me;
+    private int call_me;
+    private int text_me;
+
 
 
     public int getId() {return id;}
@@ -35,14 +36,15 @@ public class User {
     public String getUuid() {return uuid;}
     public void setUuid(String uuid) {this.uuid = uuid;}
 
-    public int getEmailMe() {return emailMe;}
-    public void setEmailMe(int emailMe) {this.emailMe = emailMe;}
+    public int getEmail_me() {return email_me;}
+    public void setEmail_me(int email_me) {this.email_me = email_me;}
 
-    public int getCallMe() {return callMe;}
-    public void setCallMe(int callMe) {this.callMe = callMe;}
+    public int getCall_me() {return call_me;}
+    public void setCall_me(int call_me) {this.call_me = call_me;}
 
-    public int getTextMe() {return textMe;}
-    public void setTextMe(int textMe) {this.textMe = textMe;}
+    public int getText_me() {return text_me;}
+    public void setText_me(int text_me) {this.text_me = text_me;}
+
 
 
 }

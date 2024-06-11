@@ -8,13 +8,16 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import com.pgro.R;
 
 public class LandingActivity extends AppCompatActivity implements View.OnClickListener {
     private Typeface face = null;
+    private Typeface faceRegular = null;
     private Button mBtnRegister, mBtnLogin, mBtnSkip;
     public static boolean isTab = false;
+    private TextView mTextview, mTxtCustome, mTxtSecCustome, mTxtAlredyAcc;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,6 +25,7 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
         setContentView(R.layout.activity_landing);
 
         face = Typeface.createFromAsset(getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getAssets(), "font/Montserrat-Regular.ttf");
 
         initView();
     }
@@ -39,11 +43,19 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
         mBtnRegister = (Button) findViewById(R.id.btnRegister);
         mBtnLogin = (Button) findViewById(R.id.btnLogin);
         mBtnSkip = (Button) findViewById(R.id.btnSkip);
+        mTextview = findViewById(R.id.textview);
+        mTxtCustome = findViewById(R.id.txtCustome);
+        mTxtSecCustome = findViewById(R.id.txtSecCustome);
+        mTxtAlredyAcc = findViewById(R.id.txtAlredyAcc);
 
 
         mBtnRegister.setTypeface(face);
         mBtnLogin.setTypeface(face);
         mBtnSkip.setTypeface(face);
+        mTextview.setTypeface(face);
+        mTxtCustome.setTypeface(face);
+        mTxtSecCustome.setTypeface(face);
+        mTxtAlredyAcc.setTypeface(face);
 
         mBtnRegister.setOnClickListener(this);
         mBtnLogin.setOnClickListener(this);

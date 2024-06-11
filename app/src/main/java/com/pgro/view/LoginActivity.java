@@ -8,6 +8,7 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
@@ -36,8 +37,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
-    private static final String TAG = RegistrationActivity.class.getSimpleName();
+    private static final String TAG = LoginActivity.class.getSimpleName();
+    private Typeface face = null;
+    private Typeface faceRegular = null;
     public TextView textForgotPassword;
+    public TextView mTxtLogin;
     public EditText mEdtEMail, mEdtPassword;
     public Button mBtnLogin, mBtnCancel;
     private Context mContext;
@@ -52,6 +56,9 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
         deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
 
+        face = Typeface.createFromAsset(getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getAssets(), "font/Montserrat-Regular.ttf");
+
         initView();
 
 
@@ -62,9 +69,19 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         mEdtEMail = findViewById(R.id.edtEmail);
         mEdtPassword = findViewById(R.id.edtPassword);
         mBtnLogin = findViewById(R.id.btnLogin);
+        mBtnCancel = findViewById(R.id.btnCancel);
+        mTxtLogin = findViewById(R.id.txtLogin);
+
+        mBtnLogin.setTypeface(face);
+        mBtnCancel.setTypeface(face);
+        mTxtLogin.setTypeface(faceRegular);
+        mEdtEMail.setTypeface(face);
+        mEdtPassword.setTypeface(face);
+        textForgotPassword.setTypeface(face);
 
         textForgotPassword.setOnClickListener(this);
         mBtnLogin.setOnClickListener(this);
+        mBtnCancel.setOnClickListener(this);
     }
 
     @Override
@@ -77,6 +94,9 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
             case R.id.btnLogin:
                 validateInputs();
+                break;
+            case R.id.btnCancel:
+                finish();
                 break;
 
         }
@@ -93,7 +113,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             } else if (mEdtPassword.getText().toString().trim().equalsIgnoreCase("")) {
                 mEdtPassword.setError(getString(R.string.enter_password));
                 mEdtPassword.requestFocus();
-            } else if (mEdtPassword.getText().toString().trim().length() < 8) {
+            } else if (mEdtPassword.getText().toString().trim().length() < 6) {
                 mEdtPassword.setError(getString(R.string.password_length));
                 mEdtPassword.requestFocus();
             } else {
@@ -113,7 +133,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     private void loginUser() {
         if (Utils.isNetworkAvailable(LoginActivity.this)) {
 
-            //mProgressDialog = Utils.showProgressDialog(this, getString(R.string.register_title), getString(R.string.submitting));
+            //mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
             // mProgressDialog.setCancelable(false);
             // mProgressDialog.show();
 
@@ -128,6 +148,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     private void loginUserWS() {
 
         LoginRequestVo loginVo = new LoginRequestVo();
+        final String storedEmail = mEdtEMail.getText().toString().trim();
 
         loginVo.setEmail(mEdtEMail.getText().toString().trim());
         loginVo.setPassword(mEdtPassword.getText().toString().trim());
@@ -177,24 +198,29 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
                             mProgressDialog.dismiss();
                         }
-                        Toast.makeText(mContext, "Success", Toast.LENGTH_SHORT).show();
 
                         Gson gson = new GsonBuilder().create();
                         LoginResponse loginResponse = gson.fromJson(response.toString(), LoginResponse.class);
-                        Log.d("LoginResponse", "Message: " + loginResponse.getMessage());
-                        Log.d("LoginResponse", "User Name: " + loginResponse.getUser().getName());
 
 
                         try {
                             if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
 
                                 Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_ID, loginResponse.getUser().getId());
                                 Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_AUTH_TOKEN, loginResponse.getAuthToken());
                                 Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_USER_NAME, loginResponse.getUser().getName());
                                 Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_USER_EMAIL, loginResponse.getUser().getEmail());
                                 Utils.writeBoolToSharedPref(LoginActivity.this, Constants.KEY_IS_REGISTERD, true);
+                                Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_PHONE_NO, loginResponse.getUser().getPhone());
+
+                                Log.e("log", "onResponse: " + loginResponse.getUser().getEmail_me());
+                                Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_EMAILME, loginResponse.getUser().getEmail_me());
+                                Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_CALLME, loginResponse.getUser().getCall_me());
+                                Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_TEXTME, loginResponse.getUser().getText_me());
 
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
+                                //Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                             } else if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
@@ -212,18 +238,8 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
                             mProgressDialog.dismiss();
                         }
-                        Utils.showDialog(mContext, getString(R.string.register_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);
-                        /*
-                        Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+                        Utils.showDialog(mContext, getString(R.string.login_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);
 
-                        if (error.getErrorCode() != 0) {
-                            // received ANError from server
-                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
-                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
-                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
-                        } else {
-                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
-                        }*/
                     }
                 });
     }

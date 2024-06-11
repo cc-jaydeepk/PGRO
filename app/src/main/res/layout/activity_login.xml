@@ -16,7 +16,14 @@
             android:id="@+id/relative"
             android:layout_width="match_parent"
             android:layout_height="@dimen/lending_top_image"
-            android:background="@drawable/ic_welcome">
+            android:background="@drawable/ic_logo_image">
+
+            <ImageView
+                android:layout_width="@dimen/register_pgro_icon_width"
+                android:layout_height="@dimen/register_pgro_icon_height"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="35dp"
+                android:background="@drawable/ic_pgro" />
 
             <!--<View
                 android:layout_width="match_parent"
@@ -33,14 +40,15 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <View
+                <!--<View
                     android:layout_width="match_parent"
-                    android:layout_height="20dp" />
+                    android:layout_height="25dp" />-->
 
                 <TextView
+                    android:id="@+id/txtLogin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="30dp"
+                    android:layout_marginTop="34dp"
                     android:gravity="center"
                     android:text="Login"
                     android:textAllCaps="true"
@@ -49,27 +57,27 @@
                 <EditText
                     android:id="@+id/edtEmail"
                     style="@style/EditTextBox_style_update"
-                    android:layout_marginTop="10dp"
                     android:layout_gravity="center"
+                    android:layout_marginTop="10dp"
                     android:layout_marginBottom="10dp"
-                    android:inputType="textEmailAddress"
-                    android:hint="@string/email" />
+                    android:hint="@string/email"
+                    android:inputType="textEmailAddress" />
 
                 <EditText
                     android:id="@+id/edtPassword"
                     style="@style/EditTextBox_style_update"
-                    android:inputType="textPassword"
                     android:layout_marginTop="5dp"
-                    android:hint="@string/password" />
+                    android:hint="@string/password"
+                    android:inputType="textPassword" />
 
                 <TextView
                     android:id="@+id/txtForgotPsw"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="12dp"
-                    android:textSize="14sp"
                     android:layout_marginTop="10dp"
-                    android:text="Forgot Password?" />
+                    android:text="Forgot Password?"
+                    android:textSize="18sp" />
 
 
                 <!--<EditText

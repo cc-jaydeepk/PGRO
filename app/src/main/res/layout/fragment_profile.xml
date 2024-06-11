@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".fragment.ProfileFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtMyAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:text="My Account"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnUpdateDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="28dp"
+            android:layout_marginTop="@dimen/register_btn_margin_top"
+            android:layout_marginRight="28dp"
+            android:background="@drawable/button_backgrund_green"
+            android:text="update my Details"
+            android:textAllCaps="true"
+            android:textColor="@color/offwhite"
+            android:textSize="@dimen/register_btn_text_size" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="17dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="17dp"
+                android:layout_marginBottom="15dp"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/edtName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:inputType="textPersonName"
+                    android:padding="10dp"
+                    android:hint="@string/rg_name"
+                    android:textColor="@color/blue_light"
+                    android:textColorHint="@color/hintcolor" />
+
+                <EditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:hint="@string/email"
+                    android:inputType="textEmailAddress"
+                    android:padding="10dp"
+                    android:textColor="@color/blue_light"
+                    android:textColorHint="@color/hintcolor" />
+
+                <EditText
+                    android:id="@+id/edtPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:hint="@string/rg_phone"
+                    android:inputType="number"
+                    android:padding="10dp"
+                    android:textColor="@color/blue_light"
+                    android:textColorHint="@color/hintcolor" />
+
+                <TextView
+                    android:id="@+id/txtCommuPref"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15dp"
+                    android:text="communication preferences"
+                    android:textAllCaps="true"
+                    android:textColor="@color/blue_light"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/txtCustome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="7dp"
+                    android:text="@string/message"
+                    android:textAllCaps="false"
+                    android:textColor="@color/blue_light"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_marginTop="7dp"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/cbUpdateEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:backgroundTint="@color/blue_light"
+                        android:buttonTint="@color/blue_light"
+                        android:checked="false"
+                        android:clickable="false"
+                        android:foregroundTint="@color/blue_light"
+                        android:scaleX="1.2"
+                        android:scaleY="1.2" />
+
+                    <TextView
+                        android:id="@+id/txtEmailMe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:text="Email me"
+                        android:textColor="@color/blue_light"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_marginTop="7dp"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/cbUpdateCall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:backgroundTint="@color/blue_light"
+                        android:buttonTint="@color/blue_light"
+                        android:foregroundTint="@color/blue_light"
+                        android:scaleX="1.2"
+                        android:scaleY="1.2" />
+
+                    <TextView
+                        android:id="@+id/txtCallMe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:text="Call me"
+                        android:textColor="@color/blue_light"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_marginTop="7dp"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/cbUpdateText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:backgroundTint="@color/blue_light"
+                        android:buttonTint="@color/blue_light"
+                        android:foregroundTint="@color/blue_light"
+                        android:scaleX="1.2"
+                        android:scaleY="1.2" />
+
+                    <TextView
+                        android:id="@+id/textMe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:text="Text me"
+                        android:textColor="@color/blue_light"
+                        android:textSize="16sp" />
+
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSave"
+                    android:layout_width="@dimen/submit_btn_width"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/register_btn_margin_top"
+                    android:layout_marginBottom="70dp"
+                    android:background="@drawable/button_backgrund_green"
+                    android:text="Save"
+                    android:textAllCaps="true"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/register_btn_text_size"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/register_cancel_btn_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/blue_dark"
+        android:text="Cancel"
+        android:textAllCaps="false"
+        android:textColor="@color/offwhite"
+        android:textSize="@dimen/register_cancel_btn_text_size" />
+
+</RelativeLayout>

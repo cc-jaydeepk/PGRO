@@ -4,6 +4,7 @@ package com.pgro.responseVo;
 import com.google.gson.annotations.SerializedName;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
+import com.pgro.dataBean.CropTypeVo;
 import com.pgro.dataBean.FieldBeansVo;
 import com.pgro.dataBean.ViningPeasWsVo;
 
@@ -32,6 +33,16 @@ public class UpdateResponseVo {
     @SerializedName("viningPeas")
     private ArrayList<ViningPeasWsVo> viningPeasVoList;
 
+    @SerializedName("cropType")
+    private ArrayList<CropTypeVo> cropTypeVoList;
+
+    public ArrayList<CropTypeVo> getCropTypeVoList() {
+        return cropTypeVoList;
+    }
+
+    public void setCropTypeVoList(ArrayList<CropTypeVo> cropTypeVoList) {
+        this.cropTypeVoList = cropTypeVoList;
+    }
 
     public ArrayList<CategoryVo> getCategoryVoList() {
         return categoryVoList;

@@ -39,6 +39,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tetRegistration"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
@@ -52,53 +53,85 @@
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="10dp"
                         android:layout_marginBottom="10dp"
-                        android:inputType="textPersonName"
-                        android:hint="@string/rg_name" />
+                        android:hint="@string/rg_name"
+                        android:inputType="textPersonName" />
 
                     <EditText
                         android:id="@+id/edtEmail"
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
-                        android:inputType="textEmailAddress"
-                        android:hint="@string/rg_email" />
+                        android:hint="@string/rg_email"
+                        android:inputType="textEmailAddress" />
 
-                    <EditText
-                        android:id="@+id/edtPhoneNo"
-                        style="@style/EditTextBox_style_update"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginLeft="12dp"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="10dp"
-                        android:inputType="number"
-                        android:hint="@string/rg_phone" />
+                        android:layout_marginRight="12dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/edtCountryCode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edittext_background"
+                            android:padding="10dp"
+                            android:text="+44"
+                            android:textColor="@color/dark_grey" />
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="41dp"
+                            android:layout_gravity="center"
+                            android:background="#000" />
+
+                        <EditText
+                            android:id="@+id/edtPhoneNo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edittext_background"
+                            android:hint="@string/rg_phone"
+                            android:inputType="number"
+                            android:padding="10dp"
+                            android:textColor="@color/dark_grey"
+                            android:textColorHint="@color/hintcolor" />
+
+                    </LinearLayout>
+
 
                     <EditText
                         android:id="@+id/edtPassword"
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
-                        android:inputType="textPassword"
-                        android:hint="@string/rg_password" />
+                        android:hint="@string/rg_password"
+                        android:inputType="textPassword" />
 
                     <EditText
                         android:id="@+id/edtConfirmPassword"
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
-                        android:inputType="textPassword"
-                        android:hint="@string/rg_cnf_password" />
+                        android:hint="@string/rg_cnf_password"
+                        android:inputType="textPassword" />
 
                     <TextView
+                        android:id="@+id/txtCommuPref"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
+                        android:layout_marginLeft="15dp"
                         android:text="communication preferences"
-                        android:textAllCaps="true" />
+                        android:textAllCaps="true"
+                        android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/txtCustome"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginTop="12dp"
                         android:text="@string/message"
                         android:textAllCaps="false"
                         android:textSize="14sp" />
@@ -106,7 +139,8 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="14dp"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginTop="7dp"
                         android:orientation="horizontal">
 
                         <CheckBox
@@ -124,13 +158,16 @@
                             android:id="@+id/txtEmailMe"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Email me" />
+                            android:layout_marginLeft="5dp"
+                            android:text="Email me"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="14dp"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginTop="7dp"
                         android:orientation="horizontal">
 
                         <CheckBox
@@ -148,13 +185,16 @@
                             android:id="@+id/txtCallMe"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Call me" />
+                            android:layout_marginLeft="5dp"
+                            android:text="Call me"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="14dp"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginTop="7dp"
                         android:orientation="horizontal">
 
                         <CheckBox
@@ -172,13 +212,16 @@
                             android:id="@+id/textMe"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Text me" />
+                            android:layout_marginLeft="5dp"
+                            android:text="Text me"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/txtConformText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
+                        android:layout_marginLeft="15dp"
                         android:layout_marginTop="10dp"
                         android:text="@string/confirmtext"
                         android:textAllCaps="false"
@@ -187,7 +230,8 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="14dp"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginTop="7dp"
                         android:orientation="horizontal">
 
                         <CheckBox
@@ -205,13 +249,17 @@
                             android:id="@+id/txtPrivacyPolicy"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Privacy Policy" />
+                            android:layout_marginLeft="5dp"
+                            android:background="@drawable/txt_unserline_bg"
+                            android:text="Privacy Policy"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="14dp"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginTop="7dp"
                         android:orientation="horizontal">
 
                         <CheckBox
@@ -229,7 +277,10 @@
                             android:id="@+id/txtTermsAndCondition"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Terms and Conditions" />
+                            android:layout_marginLeft="5dp"
+                            android:background="@drawable/txt_unserline_bg"
+                            android:text="Terms and Conditions"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <Button
@@ -249,16 +300,16 @@
             </ScrollView>
 
 
-           <!-- <Button
-                android:id="@+id/ra_btnRegister"
-                android:layout_width="@dimen/register_btn_width"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/register_btn_margin_top"
-                android:background="@drawable/button_backgrund_green"
-                android:text="REGISTER"
-                android:textColor="@color/offwhite"
-                android:textSize="@dimen/register_btn_text_size" />-->
+            <!-- <Button
+                 android:id="@+id/ra_btnRegister"
+                 android:layout_width="@dimen/register_btn_width"
+                 android:layout_height="wrap_content"
+                 android:layout_gravity="center_horizontal"
+                 android:layout_marginTop="@dimen/register_btn_margin_top"
+                 android:background="@drawable/button_backgrund_green"
+                 android:text="REGISTER"
+                 android:textColor="@color/offwhite"
+                 android:textSize="@dimen/register_btn_text_size" />-->
         </LinearLayout>
 
     </RelativeLayout>

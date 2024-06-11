@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent"
+    android:background="@color/white"
     tools:context="com.pgro.fragment.HomeFragment">
 
 
@@ -13,14 +13,15 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/screen_title_margin_top"
         android:text="@string/home_title"
+        android:textColor="@color/report_parms_line_color"
         custom_textview:fonttype="light" />
 
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/footer_height"
         android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:layout_marginBottom="@dimen/footer_height"
         android:scrollbars="none">
 
         <LinearLayout
@@ -29,8 +30,8 @@
             android:layout_gravity="center_horizontal"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingBottom="20dp"
-            android:paddingTop="10dp">
+            android:paddingTop="10dp"
+            android:paddingBottom="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"

@@ -57,7 +57,7 @@ public class PestAndDiseaseActivity extends BaseActivity {
 
     private void initView() {
 
-        setData();
+       // setData();
 
         mLvVarieties = (ListView) findViewById(R.id.pda_lvVarieties);
         ivBack = (ImageView) findViewById(R.id.ahl_ivBack);

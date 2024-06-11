@@ -12,6 +12,7 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
@@ -22,6 +23,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
@@ -47,8 +49,10 @@ import java.io.IOException;
 
 public class RegisterUpdateActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
-    private static final String TAG = RegistrationActivity.class.getSimpleName();
-    public EditText mEdtName, mEdtEMail, mEdtPhone, mEdtPassword, mEdtConfirmPassword;
+    private static final String TAG = RegisterUpdateActivity.class.getSimpleName();
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    public EditText mEdtName, mEdtEMail, mEdtPhone, mEdtPassword, mEdtConfirmPassword, mEdtCountryCode;
     public Button mBtnRegister, mBtnCancel;
     private final int MY_PERMISSIONS_REQUEST_WRITE_STORAGE = 111;
     private Context mContext;
@@ -56,6 +60,7 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
     public String deviceId;
     public CheckBox mCbEmail, mCbCall, mCbText;
     public CheckBox mCbPrivacyPolicy, mCbTermsandCondition;
+    public TextView mTetRegistration, mTxtCommuPref, mTxtCustome, mTxtConformText, mTxtEmailMe, mTxtCallMe, mTextMe, mTxtPrivacyPolicy, mTxtTermsAndCondition;
     public int isEmail = 0;
     public int isCall = 0;
     public int isText = 0;
@@ -76,6 +81,9 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
         Log.e("DEVICEID", "deviceID: " + deviceId);
 
+        face = Typeface.createFromAsset(getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getAssets(), "font/Montserrat-Regular.ttf");
+
         initView();
     }
 
@@ -92,6 +100,40 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         mCbText = findViewById(R.id.cbText);
         mCbPrivacyPolicy = findViewById(R.id.cbPrivacyPolicy);
         mCbTermsandCondition = findViewById(R.id.cbTermsandCondition);
+        mTetRegistration = findViewById(R.id.tetRegistration);
+        mTxtCommuPref = findViewById(R.id.txtCommuPref);
+        mTxtCustome = findViewById(R.id.txtCustome);
+        mTxtConformText = findViewById(R.id.txtConformText);
+        mEdtCountryCode = findViewById(R.id.edtCountryCode);
+        mTxtEmailMe = findViewById(R.id.txtEmailMe);
+        mTxtCallMe = findViewById(R.id.txtCallMe);
+        mTextMe = findViewById(R.id.textMe);
+        mTxtPrivacyPolicy = findViewById(R.id.txtPrivacyPolicy);
+        mTxtTermsAndCondition = findViewById(R.id.txtTermsAndCondition);
+
+        mTetRegistration.setTypeface(faceRegular);
+        mEdtName.setTypeface(face);
+        mEdtEMail.setTypeface(face);
+        mEdtPhone.setTypeface(face);
+        mEdtPassword.setTypeface(face);
+        mEdtConfirmPassword.setTypeface(face);
+        mTxtCommuPref.setTypeface(face);
+        mTxtCustome.setTypeface(face);
+        mTxtEmailMe.setTypeface(face);
+        mTextMe.setTypeface(face);
+        mTxtCallMe.setTypeface(face);
+        mTxtPrivacyPolicy.setTypeface(face);
+        mTxtTermsAndCondition.setTypeface(face);
+        mCbText.setTypeface(face);
+        mCbCall.setTypeface(face);
+        mCbPrivacyPolicy.setTypeface(faceRegular);
+        mCbTermsandCondition.setTypeface(faceRegular);
+        mTxtConformText.setTypeface(face);
+        mBtnRegister.setTypeface(face);
+        mBtnCancel.setTypeface(face);
+
+        mEdtCountryCode.setEnabled(false);
+        mEdtCountryCode.setFocusable(false);
 
         mBtnCancel.setOnClickListener(this);
         mBtnRegister.setOnClickListener(this);
@@ -223,10 +265,13 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
             }*/ else if (mEdtPhone.getText().toString().trim().equalsIgnoreCase("")) {
                 mEdtPhone.setError(getString(R.string.enter_phone));
                 mEdtPhone.requestFocus();
+            } else if (mEdtPhone.getText().toString().trim().length() < 10) {
+                mEdtPhone.setError(getString(R.string.phone_length));
+                mEdtPhone.requestFocus();
             } else if (mEdtPassword.getText().toString().trim().equalsIgnoreCase("")) {
                 mEdtPassword.setError(getString(R.string.enter_password));
                 mEdtPassword.requestFocus();
-            } else if (mEdtPassword.getText().toString().trim().length() < 8) {
+            } else if (mEdtPassword.getText().toString().trim().length() < 6) {
                 mEdtPassword.setError(getString(R.string.password_length));
                 mEdtPassword.requestFocus();
             } else if (mEdtConfirmPassword.getText().toString().trim().equalsIgnoreCase("")) {
@@ -235,14 +280,22 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
             } else if (!mEdtPassword.getText().toString().trim().equals(mEdtConfirmPassword.getText().toString().trim())) {
                 mEdtConfirmPassword.setError(getString(R.string.enter_password_match));
                 mEdtConfirmPassword.requestFocus();
-            } else if (!isCheckedPrivacyPolicy) {
+            } else if (!mCbEmail.isChecked() && !mCbCall.isChecked() && !mCbText.isChecked()) {
+                Toast.makeText(mContext, "Please select atleast one communication prefrences", Toast.LENGTH_SHORT).show();
+            } else if (!mCbPrivacyPolicy.isChecked()) {
+                Toast.makeText(mContext, "Please accept the Privacy Policy", Toast.LENGTH_SHORT).show();
+            } else if (!mCbTermsandCondition.isChecked()) {
+                Toast.makeText(mContext, "Please accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
+            }/*else if (!isCheckedPrivacyPolicy) {
                 Toast.makeText(mContext, "Please accept the Privacy Policy", Toast.LENGTH_SHORT).show();
             } else if (!isCheckedTerms) {
                 Toast.makeText(mContext, "Please accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
-            } else {
+            }*/ else {
                 registerUser();
             }
 
+            /*mCbPrivacyPolicy.setOnCheckedChangeListener(this);
+            mCbTermsandCondition.setOnCheckedChangeListener(this);*/
         } catch (Exception e) {
             Log.d(TAG, "validation = " + e.getMessage());
         }
@@ -255,7 +308,7 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
             mProgressDialog.setCancelable(false);
             mProgressDialog.show();
 
-            RegistrationWS();
+            registrationWS();
 
         } else {
             Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
@@ -263,13 +316,13 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         }
     }
 
-    private void RegistrationWS() {
+    private void registrationWS() {
 
         RegisterUpdateVo registerVo = new RegisterUpdateVo();
 
         registerVo.setName(mEdtName.getText().toString().trim());
         registerVo.setEmail(mEdtEMail.getText().toString().trim());
-        registerVo.setPhone(mEdtPhone.getText().toString().trim());
+        registerVo.setPhone("+44" + mEdtPhone.getText().toString().trim());
         registerVo.setPassword(mEdtPassword.getText().toString().trim());
         registerVo.setPassword_confirmation(mEdtConfirmPassword.getText().toString().trim());
         registerVo.setPlatformType(1);
@@ -283,6 +336,8 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
        /* SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
         registerVo.setDeviceId(instanceId);*/
+
+        final String userPhoneNo = mEdtPhone.getText().toString().trim();
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
@@ -341,7 +396,15 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
                             if (registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS || registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_ALREADY_REGISTERED) {
 
                                 Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_ID, registerResponseVo.getUser().getId());
+
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAILME, registerResponseVo.getUser().getEmail_me());
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_CALLME, registerResponseVo.getUser().getCall_me());
+                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_TEXTME, registerResponseVo.getUser().getText_me());
+
                                 Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_AUTH_TOKEN, registerResponseVo.getAuthToken());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_NAME, registerResponseVo.getUser().getName());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAIL, registerResponseVo.getUser().getEmail());
+                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_PHONE_NO, registerResponseVo.getUser().getPhone());
                                 Utils.writeBoolToSharedPref(RegisterUpdateActivity.this, Constants.KEY_IS_REGISTERD, true);
 
                                 Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
@@ -385,18 +448,18 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
             switch (compoundButton.getId()) {
                 case R.id.cbEmail:
                     isEmail = 1;
-                    mCbCall.setChecked(false);
-                    mCbText.setChecked(false);
+                    //mCbCall.setChecked(false);
+                    //mCbText.setChecked(false);
                     break;
                 case R.id.cbCall:
                     isCall = 1;
-                    mCbEmail.setChecked(false);
-                    mCbText.setChecked(false);
+                    //mCbEmail.setChecked(false);
+                    //mCbText.setChecked(false);
                     break;
                 case R.id.cbText:
                     isText = 1;
-                    mCbEmail.setChecked(false);
-                    mCbCall.setChecked(false);
+                    // mCbEmail.setChecked(false);
+                    // mCbCall.setChecked(false);
                     break;
                 case R.id.cbPrivacyPolicy:
                     isCheckedPrivacyPolicy = isChecked;

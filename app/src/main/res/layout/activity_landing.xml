@@ -16,13 +16,17 @@
             android:id="@+id/relative"
             android:layout_width="match_parent"
             android:layout_height="@dimen/lending_top_image"
-            android:background="@drawable/ic_welcome">
+            android:background="@drawable/ic_logo_image">
+            <!-- android:background="@drawable/ic_welcome"-->
 
-            <!--<View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/footer_height"
-                android:layout_alignParentBottom="true"
-                android:background="@color/blue_dark" />-->
+
+            <ImageView
+                android:layout_width="@dimen/register_pgro_icon_width"
+                android:layout_height="@dimen/register_pgro_icon_height"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="35dp"
+                android:background="@drawable/ic_pgro" />
+
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -33,34 +37,40 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp" />
+                <!-- <ImageView
+                     android:layout_width="@dimen/register_pgro_icon_width"
+                     android:layout_height="@dimen/register_pgro_icon_height"
+                     android:background="@drawable/ic_pgro" />-->
+
 
                 <TextView
+                    android:id="@+id/textview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
                     android:gravity="center"
-                    android:layout_marginTop="25dp"
                     android:text="@string/welcome_text"
                     android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="@dimen/lending_welcometxt" />
 
                 <TextView
+                    android:id="@+id/txtCustome"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
                     android:gravity="center"
-                    android:textSize="@dimen/lending_desctxt"
-                    android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book." />
+                    android:text="The PGRO Crop Monitor is a reporting App for the monitoring of pulse and vegetable legume crops."
+                    android:textSize="@dimen/lending_desctxt" />
 
                 <TextView
+                    android:id="@+id/txtSecCustome"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="3dp"
                     android:gravity="center"
-                    android:textSize="@dimen/lending_desctxt"
-                    android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s." />
+                    android:text="Recording in season issues for self-help diagnosis, reporting for diagnostic assistance at PGRO and monitoring of crop progression, all with direct links to agronomy advice on the PGRO web site."
+                    android:textSize="@dimen/lending_desctxt" />
 
 
                 <Button
@@ -73,7 +83,7 @@
                     android:text="Create free account"
                     android:textAllCaps="true"
                     android:textColor="@color/offwhite"
-                    android:textSize="@dimen/register_btn_text_size" />
+                    android:textSize="@dimen/lending_welcometxt" />
 
             </LinearLayout>
 
@@ -86,24 +96,25 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/txtAlredyAcc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textSize="@dimen/lending_alredy_acc"
                 android:text="@string/alredy_have_an_account"
-                android:textColor="@color/blue_dark" />
+                android:textColor="@color/blue_dark"
+                android:textSize="@dimen/lending_alredy_acc" />
 
             <Button
                 android:id="@+id/btnLogin"
                 android:layout_width="@dimen/lending_btn_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="9dp"
                 android:background="@drawable/button_backgrund_green"
                 android:text="@string/login"
                 android:textAllCaps="true"
                 android:textColor="@color/offwhite"
-                android:textSize="@dimen/register_btn_text_size" />
+                android:textSize="@dimen/lending_welcometxt" />
 
         </LinearLayout>
 
@@ -111,8 +122,8 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_alignParentBottom="true"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
 
         <Button
             android:id="@+id/btnSkip"

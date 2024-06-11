@@ -5,10 +5,14 @@
     <!-- validation messages -->
     <string name="enter_name">Please enter name.</string>
     <string name="enter_email">Please enter email.</string>
+    <string name="enter_code">Please enter code.</string>
+    <string name="enter_new_psw">Please enter new password.</string>
+    <string name="enter_new_cnf_psw">Please enter new confirm password.</string>
     <string name="enter_phone">Please enter phone no.</string>
     <string name="enter_password">Please enter password.</string>
     <string name="enter_confirm_password">Please enter confirm password.</string>
-    <string name="password_length">Password must be at least 8 characters long.</string>
+    <string name="password_length">Password must be at least 6 characters long.</string>
+    <string name="phone_length">Password must be at least 10 digit long.</string>
     <string name="enter_password_match">Passwords do not match.</string>
     <string name="enter_valid_email">Please enter valid email.</string>
     <string name="enter_postcode">Please enter Postcode.</string>
@@ -23,6 +27,11 @@
 
     <!-- Register screen -->
     <string name="register_title">Register</string>
+    <string name="logout_title">Logout User</string>
+    <string name="update_profile_title">Update profile</string>
+    <string name="forgot_psw_title">Forgot Password</string>
+    <string name="otp_title">OTP Verify</string>
+    <string name="forgot_reset_psw">Reset Password</string>
     <string name="login_title">Login</string>
     <string name="submitting">Submitting…</string>
     <string name="updating_data">Checking for updates, please wait…</string>
@@ -35,6 +44,7 @@
     <string name="no_image">No image available.</string>
 
     <!--Drawer Menu-->
+    <string name="logout">LOGOUT</string>
     <string name="introduction">HOME</string>
     <string name="peas">COMBINING PEAS</string>
     <string name="growing_guide">GROWING GUIDE</string>
@@ -64,7 +74,7 @@
     <string name="lorem_ipsum">lorem epusmsd ksm asnnuhdf jadj asjn sadjnu lmansd lakn sdn dlaknd sasdoia andasn sdi fsnfki ksndf if snfkns dflflksd fiosdfn alkndi  asnd andna dlkan sd uhdf jadj asjn sadjnu lmansd lakn sdn dlaknd sasdoia andasn sdi fsnfki ksndf if snfkns dflflksd fiosdfn alkndi  asnd andna dlkan sd</string>
 
     <!-- home screen -->
-    <string name="home_title">WELCOME TO THE PGRO</string>
+    <string name="home_title">PGRO CROP MONITOR</string>
 
     <!-- calc screen -->
     <string name="calc_lable_thousand_seed_weight">Thousand seed weight (g):</string>
@@ -111,7 +121,10 @@
     <string name="rg_phone">Phone<font color="#A19F9F">*</font></string>
     <string name="rg_password">Password<font color="#A19F9F">*</font></string>
     <string name="rg_cnf_password">Confirm Password<font color="#A19F9F">*</font></string>
-    <string name="message">We may wishto contact you directly in relation to report you submit. \n Please select your preferred method of communication</string>
+    <string name="message">We may wish to contact you directly in relation to report you submit. Please select your preferred method of communication</string>
     <string name="confirmtext">Please confirm that you have read our Privacy Policy and accept our Terms and Conditions of use</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="custome">A One Time Passcode(OTP) will be sent to the email address specified. This must be entered on the next screen</string>
 
 </resources>

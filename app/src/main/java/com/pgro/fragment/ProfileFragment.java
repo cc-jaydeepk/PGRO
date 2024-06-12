@@ -7,8 +7,11 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.text.Editable;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +21,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
@@ -33,12 +37,16 @@ import com.pgro.requestVo.UpdateProfileRequestVo;
 import com.pgro.responseVo.RegisterUpdateResponseVo;
 import com.pgro.responseVo.UpdateProfileResponseVo;
 import com.pgro.util.Utils;
+import com.pgro.view.LoginActivity;
 import com.pgro.view.MainActivity;
 import com.pgro.view.OTPVarificationActivity;
 import com.pgro.view.RegisterUpdateActivity;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ProfileFragment extends Fragment implements View.OnClickListener {
 
@@ -51,17 +59,17 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
     private ProgressDialog mProgressDialog;
 
     public TextView mTxtMyAccount, mTxtCommuPref, mTxtCustome, mTxtEmailMe, mTxtCallMe, mTextMe;
-    public Button mBtnUpdateDetails, mBtnCancel, mBtnSave;
-    public EditText mEdtName, mEdtEmail, mEdtPhone;
+    public Button mBtnUpdateDetails, mBtnCancel, mBtnSave, mBtnChangePassword;
+    public EditText mEdtName, mEdtEmail, mEdtPhone, mEdtCountryCode;
     public CheckBox mCbUpdateEmail, mCbUpdateCall, mCbUpdateText;
 
-    public int isupdateEmail = 0;
-    public int isupdateCall = 0;
-    public int isupdateText = 0;
 
     public boolean isTrueEmail = false;
     public boolean isTrueCall = false;
     public boolean isTrueText = false;
+
+    String countryCode;
+    String mainNumber;
 
 
     @Override
@@ -98,9 +106,11 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
         mTxtCallMe = rootView.findViewById(R.id.txtCallMe);
         mTextMe = rootView.findViewById(R.id.textMe);
         mBtnSave = rootView.findViewById(R.id.btnSave);
+        mBtnChangePassword = rootView.findViewById(R.id.btnChangePassword);
         mCbUpdateEmail = rootView.findViewById(R.id.cbUpdateEmail);
         mCbUpdateCall = rootView.findViewById(R.id.cbUpdateCall);
         mCbUpdateText = rootView.findViewById(R.id.cbUpdateText);
+        mEdtCountryCode = rootView.findViewById(R.id.edtCountryCode);
 
         mTxtMyAccount.setTypeface(faceRegular);
         mBtnUpdateDetails.setTypeface(face);
@@ -108,12 +118,14 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
         mEdtName.setTypeface(face);
         mEdtEmail.setTypeface(face);
         mEdtPhone.setTypeface(face);
-        mTxtCommuPref.setTypeface(faceRegular);
-        mTxtCustome.setTypeface(faceRegular);
+        mEdtCountryCode.setTypeface(face);
+        mTxtCommuPref.setTypeface(face);
+        mTxtCustome.setTypeface(face);
         mTxtEmailMe.setTypeface(face);
         mTxtCallMe.setTypeface(face);
         mTextMe.setTypeface(face);
         mBtnSave.setTypeface(face);
+        mBtnChangePassword.setTypeface(face);
 
         mEdtName.setEnabled(false);
         mEdtName.setFocusable(false);
@@ -133,12 +145,28 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
         mCbUpdateText.setEnabled(false);
         mCbUpdateText.setClickable(false);
 
+        mEdtCountryCode.setEnabled(false);
+        mEdtCountryCode.setClickable(false);
+
         String storedName = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_USER_NAME, "");
         String storedEmail = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_USER_EMAIL, "");
         String storedPhone = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_PHONE_NO, "");
         int emailMe = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_EMAILME, 0);
         int calleMe = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_CALLME, 0);
         int textMe = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_TEXTME, 0);
+
+
+        String phoneNumber = storedPhone;
+        String[] splitResult = splitCountryCode(phoneNumber);
+
+
+        if (splitResult != null) {
+            countryCode = splitResult[0];
+            mainNumber = splitResult[1];
+
+        } else {
+
+        }
 
         mEdtName.setText(storedName);
         mEdtEmail.setText(storedEmail);
@@ -162,16 +190,26 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
             mCbUpdateText.setChecked(false);
         }
 
-        Log.e("CHECKBOXVALUE", "email: " + emailMe);
-        Log.e("CHECKBOXVALUE", "call: " + calleMe);
-        Log.e("CHECKBOXVALUE", "text: " + textMe);
-
         mBtnCancel.setOnClickListener(this);
         mBtnUpdateDetails.setOnClickListener(this);
         mBtnSave.setOnClickListener(this);
+        mBtnChangePassword.setOnClickListener(this);
 
 
+    }
 
+    private String[] splitCountryCode(String phoneNumber) {
+        // Check if the phone number starts with a '+' followed by digits
+        if (phoneNumber.startsWith("+")) {
+            Pattern pattern = Pattern.compile("^\\+(\\d{1,2})(\\d+)$");
+            Matcher matcher = pattern.matcher(phoneNumber);
+            if (matcher.matches()) {
+                String countryCode = matcher.group(1);
+                String mainNumber = matcher.group(2);
+                return new String[]{countryCode, mainNumber};
+            }
+        }
+        return null;
     }
 
     @Override
@@ -206,13 +244,59 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                 break;
 
             case R.id.btnSave:
-                updateUserProfile();
+                if (isEditTextEmpty(mEdtName)) {
+                    mEdtName.setError(getString(R.string.enter_name));
+                    mEdtName.requestFocus();
+                } else if (isEditTextEmpty(mEdtEmail)) {
+                    mEdtEmail.setError(getString(R.string.enter_email));
+                    mEdtEmail.requestFocus();
+                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
+                } else if (!Utils.isValidEmail(mEdtEmail.getText().toString().trim())) {
+                    mEdtEmail.setError(getString(R.string.enter_valid_email));
+                    mEdtEmail.requestFocus();
+                } else if (isEditTextEmpty(mEdtPhone)) {
+                    mEdtPhone.setError(getString(R.string.enter_phone));
+                    mEdtPhone.requestFocus();
+                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
+                } else if (mEdtPhone.length() < 10 || mEdtPhone.length() > 10) {
+                    mEdtPhone.setError(getString(R.string.password_max_length));
+                    mEdtPhone.requestFocus();
+                } else if (!mCbUpdateEmail.isChecked() && !mCbUpdateCall.isChecked() && !mCbUpdateText.isChecked()) {
+                    Toast.makeText(getActivity(), "Please select atleast one communication prefrences", Toast.LENGTH_SHORT).show();
+                } else {
+                    updateUserProfile();
+                }
+
+                break;
+
+            case R.id.btnChangePassword:
+                Fragment fragment = new ChangePasswordFragment();
+                changeFragment(fragment);
                 break;
 
             case R.id.btnCancel:
                 getActivity().finish();
                 break;
         }
+    }
+
+    private void changeFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            fragmentTransaction.commit();
+
+        }
+    }
+
+    private boolean isEditTextEmpty(EditText editText) {
+        // Check if the EditText is empty or null
+        String text = editText.getText().toString().trim();
+        return TextUtils.isEmpty(text);
     }
 
     private void updateUserProfile() {
@@ -308,11 +392,11 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
 
                                 String updadeName = updateProfileResponseVo.getUser().getName();
                                 String updadeEmail = updateProfileResponseVo.getUser().getEmail();
-                                String updadePhone = updateProfileResponseVo.getUser().getPhone();
+                                String updatePhone = updateProfileResponseVo.getUser().getPhone();
 
                                 mEdtName.setText(Editable.Factory.getInstance().newEditable(updadeName));
                                 mEdtEmail.setText(Editable.Factory.getInstance().newEditable(updadeEmail));
-                                mEdtPhone.setText(Editable.Factory.getInstance().newEditable(updadePhone));
+                                mEdtPhone.setText(Editable.Factory.getInstance().newEditable(updatePhone));
 
                                 mEdtName.setEnabled(false);
                                 mEdtName.setFocusable(false);
@@ -335,6 +419,10 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                                 Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_EMAILME, updateProfileResponseVo.getUser().getEmail_me());
                                 Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_CALLME, updateProfileResponseVo.getUser().getCall_me());
                                 Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_TEXTME, updateProfileResponseVo.getUser().getText_me());
+
+                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_USER_NAME, updateProfileResponseVo.getUser().getName());
+                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_USER_EMAIL, updateProfileResponseVo.getUser().getEmail());
+                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_PHONE_NO, updateProfileResponseVo.getUser().getPhone());
 
                                 if (updateProfileResponseVo.getUser().getEmail_me() == 1) {
                                     mCbUpdateEmail.setChecked(true);

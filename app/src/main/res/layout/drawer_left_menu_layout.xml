@@ -260,11 +260,12 @@
                 android:orientation="vertical">
 
                 <com.pgro.customview.CustomTextView
+                    android:id="@+id/llmenuTxtLogout"
                     style="@style/drawer_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:text="@string/logout"
+
                     custom_textview:fonttype="bold" />
 
             </LinearLayout>

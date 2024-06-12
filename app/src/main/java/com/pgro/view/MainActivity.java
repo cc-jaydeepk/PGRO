@@ -16,6 +16,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
@@ -87,6 +88,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     public String deviceId;
 
     public ImageView mIcMenuProfile, mIcMenuNotes, mIcMenuHome;
+    public TextView mLlMenuTxtLogout;
 
 
     @Override
@@ -113,6 +115,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
      */
     private void initView() {
 
+        final int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
+        Log.e("SDFFFF", "USER ID: " + userId);
+
 
         mIcMenuProfile = findViewById(R.id.icMenuProfile);
         mIcMenuNotes = findViewById(R.id.icMenuNotes);
@@ -122,6 +127,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         ivSettings = (ImageView) findViewById(R.id.ic_settings);
         ivSearch = (ImageView) findViewById(R.id.hl_ivSearch);
         mIvHelp = (ImageView) findViewById(R.id.ma_ivHelp);
+        // mLlMenuTxtLogout = (TextView) findViewById(R.id.llmenuTxtLogout);
 
         slidingmenu = new SlidingMenu(this);
         slidingmenu.setMode(SlidingMenu.LEFT_RIGHT);
@@ -135,6 +141,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         slidingmenu.attachToActivity(this, SlidingMenu.SLIDING_CONTENT);
         slidingmenu.setMenu(R.layout.drawer_left_menu_layout);
         slidingmenu.setSecondaryMenu(R.layout.drawer_right_menu);
+
 
         slidingmenu.setOnOpenedListener(new SlidingMenu.OnOpenedListener() {
             @Override
@@ -223,6 +230,13 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mllLogout = (LinearLayout) findViewById(R.id.llmenuItemLogout);
 
         mllCheckUpdate = (LinearLayout) findViewById(R.id.rdl_llCheckUpdate);
+        mLlMenuTxtLogout = slidingmenu.findViewById(R.id.llmenuTxtLogout);
+
+        if (userId == 0) {
+            mLlMenuTxtLogout.setText("Login");
+        } else {
+            mLlMenuTxtLogout.setText("Logout");
+        }
 
         mllIntroduction.setOnClickListener(this);
         mllPeas.setOnClickListener(this);
@@ -253,9 +267,6 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         updateData();
 
 
-        final int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
-        Log.e("SDFFFF", "initView: " + userId);
-
         mIcMenuProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -273,9 +284,13 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mIcMenuNotes.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Fragment fragment = new NotesFragment();
-                bottomMenuFragment(fragment);
-
+                if (userId == 0) {
+                    //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                    Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    Fragment fragment = new NotesFragment();
+                    bottomMenuFragment(fragment);
+                }
             }
         });
 
@@ -458,7 +473,17 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 break;
 
             case R.id.llmenuItemLogout:
-                logoutWS();
+                String textStatus = mLlMenuTxtLogout.getText().toString();
+                if (textStatus.equalsIgnoreCase("Logout")) {
+                    logoutWS();
+                } else {
+                    Intent searchIntent = new Intent(MainActivity.this, LandingActivity.class);
+                    startActivity(searchIntent);
+                    finish();
+                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                }
+
+                //logoutWS();
                 // Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                 break;
 

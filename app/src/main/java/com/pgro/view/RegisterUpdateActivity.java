@@ -61,9 +61,9 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
     public CheckBox mCbEmail, mCbCall, mCbText;
     public CheckBox mCbPrivacyPolicy, mCbTermsandCondition;
     public TextView mTetRegistration, mTxtCommuPref, mTxtCustome, mTxtConformText, mTxtEmailMe, mTxtCallMe, mTextMe, mTxtPrivacyPolicy, mTxtTermsAndCondition;
-    public int isEmail = 0;
+    /*public int isEmail = 0;
     public int isCall = 0;
-    public int isText = 0;
+    public int isText = 0;*/
     public boolean isCheckedPrivacyPolicy = false;
     public boolean isCheckedTerms = false;
 
@@ -111,7 +111,7 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         mTxtPrivacyPolicy = findViewById(R.id.txtPrivacyPolicy);
         mTxtTermsAndCondition = findViewById(R.id.txtTermsAndCondition);
 
-        mTetRegistration.setTypeface(faceRegular);
+        mTetRegistration.setTypeface(face);
         mEdtName.setTypeface(face);
         mEdtEMail.setTypeface(face);
         mEdtPhone.setTypeface(face);
@@ -120,6 +120,7 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         mTxtCommuPref.setTypeface(face);
         mTxtCustome.setTypeface(face);
         mTxtEmailMe.setTypeface(face);
+        mEdtCountryCode.setTypeface(face);
         mTextMe.setTypeface(face);
         mTxtCallMe.setTypeface(face);
         mTxtPrivacyPolicy.setTypeface(face);
@@ -138,24 +139,10 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         mBtnCancel.setOnClickListener(this);
         mBtnRegister.setOnClickListener(this);
 
-        mCbEmail.setOnCheckedChangeListener(this);
-        mCbCall.setOnCheckedChangeListener(this);
-        mCbText.setOnCheckedChangeListener(this);
         mCbPrivacyPolicy.setOnCheckedChangeListener(this);
         mCbTermsandCondition.setOnCheckedChangeListener(this);
 
 
-       /* mCbEmail.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    isEmail = true;
-                    Log.e("DFG", "onCheckedChanged: "+ isEmail );
-                    // perform logic
-                }
-
-            }
-        });*/
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -322,20 +309,31 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
 
         registerVo.setName(mEdtName.getText().toString().trim());
         registerVo.setEmail(mEdtEMail.getText().toString().trim());
-        registerVo.setPhone("+44" + mEdtPhone.getText().toString().trim());
+        registerVo.setPhone(mEdtPhone.getText().toString().trim());
         registerVo.setPassword(mEdtPassword.getText().toString().trim());
         registerVo.setPassword_confirmation(mEdtConfirmPassword.getText().toString().trim());
         registerVo.setPlatformType(1);
-        registerVo.setEmail_me(isEmail);
-        registerVo.setCall_me(isCall);
-        registerVo.setText_me(isText);
-        registerVo.setBusiness_name("test");
-        //registerVo.setBusinessname(mEtBusiness.getText().toString().trim());
-        // registerVo.setDeviceId(deviceId);
 
-       /* SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, "");
-        registerVo.setDeviceId(instanceId);*/
+        // !mCbEmail.isChecked() && !mCbCall.isChecked() && !mCbText.isChecked()
+        if (mCbEmail.isChecked()) {
+            registerVo.setEmail_me(1);
+        } else {
+            registerVo.setEmail_me(0);
+        }
+
+        if (mCbCall.isChecked()) {
+            registerVo.setCall_me(1);
+        } else {
+            registerVo.setCall_me(0);
+        }
+
+        if (mCbText.isChecked()) {
+            registerVo.setText_me(1);
+        } else {
+            registerVo.setText_me(0);
+        }
+        registerVo.setBusiness_name("test");
+
 
         final String userPhoneNo = mEdtPhone.getText().toString().trim();
 
@@ -446,21 +444,6 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
     public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
         if (isChecked) {
             switch (compoundButton.getId()) {
-                case R.id.cbEmail:
-                    isEmail = 1;
-                    //mCbCall.setChecked(false);
-                    //mCbText.setChecked(false);
-                    break;
-                case R.id.cbCall:
-                    isCall = 1;
-                    //mCbEmail.setChecked(false);
-                    //mCbText.setChecked(false);
-                    break;
-                case R.id.cbText:
-                    isText = 1;
-                    // mCbEmail.setChecked(false);
-                    // mCbCall.setChecked(false);
-                    break;
                 case R.id.cbPrivacyPolicy:
                     isCheckedPrivacyPolicy = isChecked;
                     break;

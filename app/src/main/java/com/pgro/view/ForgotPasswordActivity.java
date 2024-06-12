@@ -78,7 +78,7 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
         mBtnCancel.setTypeface(face);
         mTxtReturnLogin.setTypeface(face);
         mEdtEMail.setTypeface(face);
-        mTxtPasscodeMessage.setTypeface(faceRegular);
+        mTxtPasscodeMessage.setTypeface(face);
 
         buttonSunmit.setOnClickListener(this);
         mEdtEMail.setOnClickListener(this);

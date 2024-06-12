@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent"
+    android:background="@color/white"
     tools:context="com.pgro.fragment.CalculatorFragment">
 
     <com.pgro.customview.CustomTextView
@@ -13,6 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/screen_title_margin_top"
         android:text="@string/calculator"
+        android:textColor="@color/blue_light"
         custom_textview:fonttype="light" />
 
     <ScrollView

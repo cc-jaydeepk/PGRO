@@ -12,6 +12,7 @@
     <string name="enter_password">Please enter password.</string>
     <string name="enter_confirm_password">Please enter confirm password.</string>
     <string name="password_length">Password must be at least 6 characters long.</string>
+    <string name="password_max_length">Password must be 10 characters long.</string>
     <string name="phone_length">Password must be at least 10 digit long.</string>
     <string name="enter_password_match">Passwords do not match.</string>
     <string name="enter_valid_email">Please enter valid email.</string>

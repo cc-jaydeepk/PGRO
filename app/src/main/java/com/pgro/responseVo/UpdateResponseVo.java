@@ -6,6 +6,7 @@ import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
 import com.pgro.dataBean.CropTypeVo;
 import com.pgro.dataBean.FieldBeansVo;
+import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.dataBean.ViningPeasWsVo;
 
 import java.util.ArrayList;
@@ -35,6 +36,18 @@ public class UpdateResponseVo {
 
     @SerializedName("cropType")
     private ArrayList<CropTypeVo> cropTypeVoList;
+
+
+    @SerializedName("soilType")
+    private ArrayList<SoilTypeVo> soilTypeVoList;
+
+    public ArrayList<SoilTypeVo> getSoilTypeVoList() {
+        return soilTypeVoList;
+    }
+
+    public void setSoilTypeVoList(ArrayList<SoilTypeVo> soilTypeVoList) {
+        this.soilTypeVoList = soilTypeVoList;
+    }
 
     public ArrayList<CropTypeVo> getCropTypeVoList() {
         return cropTypeVoList;

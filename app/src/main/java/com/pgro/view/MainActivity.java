@@ -39,11 +39,13 @@ import com.pgro.dao.CategoryDao;
 import com.pgro.dao.CombiningPeasDao;
 import com.pgro.dao.CropTypeDao;
 import com.pgro.dao.FieldBeansDao;
+import com.pgro.dao.SoilTypeDao;
 import com.pgro.dao.ViningPeasDao;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
 import com.pgro.dataBean.CropTypeVo;
 import com.pgro.dataBean.FieldBeansVo;
+import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.dataBean.ViningPeasVo;
 import com.pgro.dataBean.ViningPeasWsVo;
 import com.pgro.fragment.CalculatorFragment;
@@ -89,6 +91,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     private ViningPeasDao viningPeasDao;
 
     private CropTypeDao cropTypeDao;
+    private SoilTypeDao soilTypeDao;
     private String[] values = new String[2];
 
     public String deviceId;
@@ -112,6 +115,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         fieldBeansDao = new FieldBeansDao(mContext);
         viningPeasDao = new ViningPeasDao(mContext);
         cropTypeDao = new CropTypeDao(mContext);
+        soilTypeDao = new SoilTypeDao(mContext);
 
         initView();
 
@@ -273,7 +277,6 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         fragmentTransaction.commit();
 
         updateData();
-
 
         mIcMenuProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -755,6 +758,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 fieldBeansDao.deleteFieldBeansData();
                 viningPeasDao.deleteViningPeasData();
                 cropTypeDao.deleteCropTypes();
+                soilTypeDao.deleteCropTypes();
 
                 Utils.writeStringToSharedPref(MainActivity.this, Constants.KEY_TIMESTAMP, updateResponseVo.getTimestamps());
 
@@ -763,6 +767,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 insertFieldBeans(updateResponseVo.getFieldBeansVoList());
                 insertViningPeas(updateResponseVo.getViningPeasVoList());
                 insertCropTypes(updateResponseVo.getCropTypeVoList());
+                insertSoilTypes(updateResponseVo.getSoilTypeVoList());
 
             } else {
                 Utils.showDialog(mContext, getString(R.string.app_name), updateResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
@@ -802,6 +807,12 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
         for (int i = 0; i < cropTypeList.size(); i++) {
             cropTypeDao.insertCropType(cropTypeList.get(i));
+        }
+    }
+
+    private void insertSoilTypes(ArrayList<SoilTypeVo> soilTypeList) {
+        for (int i = 0; i < soilTypeList.size(); i++) {
+            soilTypeDao.insertSoilType(soilTypeList.get(i));
         }
     }
 

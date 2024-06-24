@@ -16,14 +16,21 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.nostra13.universalimageloader.core.DisplayImageOptions;
+import com.nostra13.universalimageloader.core.ImageLoader;
+import com.nostra13.universalimageloader.core.assist.ImageScaleType;
 import com.pgro.R;
 import com.pgro.app.Constants;
 import com.pgro.customview.CustomTextView;
 import com.pgro.util.Utils;
 import com.pgro.view.CalculatorActivity;
 import com.pgro.view.CmsProductActivity;
+import com.pgro.view.FulImageSwipeActivity;
 import com.pgro.view.HelpActivity;
+import com.pgro.view.PestsAndDiseaseDetailActivity;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.regex.Pattern;
 
 public class CmsProductFragment extends Fragment {
@@ -42,6 +49,10 @@ public class CmsProductFragment extends Fragment {
     private String mAnalyticsTitle = "";
     public CustomTextView tvTitle1, tvCategoryName, mTxtPGROMonitor;
     public  TextView mTctCreateReport;
+    public ImageView ivGallery;
+    private ArrayList<String> imageList;
+    private String imageArray[];
+    private DisplayImageOptions options;
 
 
     @Override
@@ -76,6 +87,15 @@ public class CmsProductFragment extends Fragment {
 
     private void initView(View rootView) {
 
+        options = new DisplayImageOptions.Builder()
+                .showImageForEmptyUri(R.drawable.iv_default_img)
+                .showImageOnFail(R.drawable.iv_default_img)
+                .cacheInMemory(true)
+                .cacheOnDisk(true)
+                .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
+                .considerExifParams(true)
+                .build();
+
         setData();
 
 
@@ -88,6 +108,7 @@ public class CmsProductFragment extends Fragment {
         tvCategoryName = (CustomTextView) rootView.findViewById(R.id.pdda_tvCategoryName);
         mTxtPGROMonitor = (CustomTextView) rootView.findViewById(R.id.txtPGROMonitor);
         mTctCreateReport = (TextView) rootView.findViewById(R.id.tctCreateReport);
+        ivGallery = (ImageView) rootView.findViewById(R.id.pdda_ivGallery);
 
         mTxtPGROMonitor.setTypeface(face);
         tvCategoryName.setTypeface(face);
@@ -142,9 +163,14 @@ public class CmsProductFragment extends Fragment {
 
         mWvCmsDisplay.loadDataWithBaseURL(null, description, "text/html", "UTF-8", null);
 
+        if (imageList != null && imageList.size() > 0)
+            ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+
         mWvCmsDisplay.setWebViewClient(new WebViewClient() {
             // Override URL
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
+
+
 
                 if (Pattern.compile(Pattern.quote(Constants.CALCULATOR_LINK), Pattern.CASE_INSENSITIVE).matcher(url).find()) {
                     Intent intent = new Intent(getActivity(), CalculatorActivity.class);
@@ -152,10 +178,51 @@ public class CmsProductFragment extends Fragment {
                 }
                 return true;
             }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.loadUrl(
+                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\");"
+                );
+            }
+        });
+
+        /*mWvCmsDisplay.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Inject JavaScript to change text color
+                *//*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                    mWvCmsDisplay.evaluateJavascript("document.getElementById('text').style.color = 'blue';", null);
+                }*//*
+                view.loadUrl(
+                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\");"
+                );
+            }
+        });*/
+
+        ivGallery.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (imageList != null && imageList.size() > 0) {
+                    Intent intent = new Intent(getActivity(), FulImageSwipeActivity.class);
+                    intent.putStringArrayListExtra("urls", imageList);
+                    startActivity(intent);
+                    getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                } else {
+                    Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.no_image), false, Constants.DLG_NO_ACTION, true);
+                }
+
+            }
         });
     }
 
     private void setData() {
+       // imageUrl
+        if (imageUrl != null && !imageUrl.isEmpty()) {
+            imageList = new ArrayList<>();
+            imageArray = imageUrl.split(",");
+            imageList = new ArrayList<>(Arrays.asList(imageArray));
+        }
 
         if (description != null) {
             description = description.replaceAll("(\r\n)", "");

@@ -235,7 +235,6 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
                         }
 
-
                     }
 
                     @Override

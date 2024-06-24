@@ -265,18 +265,17 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mllCheckUpdate.setOnClickListener(this);
         // mIcMenuProfile.setOnClickListener(this);
 
+        updateData();
 
         //Fragment fragment = new HomeFragment();
-        Fragment fragment = new HomeUpdateFragment();
+       /* Fragment fragment = new HomeUpdateFragment();
 
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
         fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
         fragmentTransaction.replace(R.id.container_body, fragment);
         fragmentTransaction.addToBackStack("Home");
-        fragmentTransaction.commit();
-
-        updateData();
+        fragmentTransaction.commit();*/
 
         mIcMenuProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -337,14 +336,37 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
     }
 
+    public void setHomeFragment()
+    {
+        Fragment fragment = new HomeUpdateFragment();
+
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+        fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+        fragmentTransaction.replace(R.id.container_body, fragment);
+        fragmentTransaction.addToBackStack("Home");
+        fragmentTransaction.commit();
+    }
+
     public void bottomMenuFragment(Fragment fragment) {
         if (fragment != null) {
 
             FragmentManager fragmentManager = getSupportFragmentManager();
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+            fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+
             fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
             fragmentTransaction.replace(R.id.container_body, fragment);
-            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            if(fragment instanceof HomeUpdateFragment)
+            {
+                fragmentTransaction.addToBackStack("Home" + fragmentManager.getBackStackEntryCount());
+            }
+            else
+            {
+                fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            }
+
             fragmentTransaction.commit();
 
         }
@@ -404,9 +426,13 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         if (slidingmenu.isMenuShowing() || slidingmenu.isSecondaryMenuShowing()) {
             slidingmenu.toggle(true);
         } else {
-            if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
+            int currentIndex = getSupportFragmentManager().getBackStackEntryCount()-1;
+            if (getSupportFragmentManager().getBackStackEntryAt(currentIndex).getName().contains("Home")) {
+                Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);
+            }
+            else if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
                 if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
-                    if (getSupportFragmentManager().getBackStackEntryAt(0).getName().equalsIgnoreCase("Home")) {
+                    if (getSupportFragmentManager().getBackStackEntryAt(0).getName().contains("Home")) {
                         Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);
                     } else {
                         Fragment fragment = new HomeUpdateFragment();
@@ -647,6 +673,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             fetchDataFromServer();
 
         } else {
+            setHomeFragment();
             Utils.showDialog(mContext, getString(R.string.app_name), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
 
         }
@@ -712,10 +739,10 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     public void onResponse(JSONObject response) {
                         Log.d(TAG, "onResponse object : " + response.toString());
 
-                        if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                        /*if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
                             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
-                        }
+                        }*/
 
                         dumpInDatabase(response);
 
@@ -738,6 +765,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         } else {
                             Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
                         }
+                        setHomeFragment();
                     }
                 });
     }
@@ -769,8 +797,20 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 insertCropTypes(updateResponseVo.getCropTypeVoList());
                 insertSoilTypes(updateResponseVo.getSoilTypeVoList());
 
+                if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                    mProgressDialog.dismiss();
+                }
+
+                setHomeFragment();
+
             } else {
+                if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                    mProgressDialog.dismiss();
+                }
                 Utils.showDialog(mContext, getString(R.string.app_name), updateResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                setHomeFragment();
             }
         } catch (Exception ex) {
             Log.d(TAG, " dumpInDb ex = " + ex.getMessage());

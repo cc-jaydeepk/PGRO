@@ -180,7 +180,7 @@ public class Utils {
                                     loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(loginIntent);
                                     ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                                    //((Activity) context).finish();
+                                    ((Activity) context).finish();
                                     break;
 
                                 case Constants.DLG_ACTION_FORGOT_PASSWORD:

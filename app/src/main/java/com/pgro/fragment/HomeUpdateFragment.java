@@ -15,6 +15,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.FrameLayout;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -25,7 +26,11 @@ import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dao.CategoryDataDao;
 import com.pgro.dataBean.CategoryVo;
+import com.pgro.util.Utils;
+import com.pgro.view.CreateReportActivity;
+import com.pgro.view.LoginActivity;
 import com.pgro.view.PestAndDiseaseActivity;
+import com.pgro.view.PestsAndDiseaseDetailActivity;
 
 import java.util.ArrayList;
 
@@ -42,6 +47,7 @@ public class HomeUpdateFragment extends Fragment {
     public ArrayList<CategoryVo> mCategoryList;
     private ProductCategoryUpdateAdapter mCategoryListAdapter;
     public FrameLayout mFragmeLayout;
+    public RelativeLayout mRlCreateReport;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -76,6 +82,7 @@ public class HomeUpdateFragment extends Fragment {
         //  mTxtCategorySub = rootView.findViewById(R.id.txtCategorySub);
         mLvCategoriesId = rootView.findViewById(R.id.lvCategories);
         mFragmeLayout = rootView.findViewById(R.id.frame_home_container_body);
+        mRlCreateReport = rootView.findViewById(R.id.rlCreateReport);
 
         setData();
 
@@ -89,6 +96,28 @@ public class HomeUpdateFragment extends Fragment {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
                 openScreen(position);
+            }
+        });
+
+        mRlCreateReport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+              /*  int categoryId = mCategoryList.get(position).getmCategoryId();
+                int categoryParentId = mCategoryList.get(position).getmCategoryParentID();
+                String categoryName = mCategoryList.get(position).getmCategoryName();
+                Bundle bundle = new Bundle();
+                bundle.putInt("myIntKey", categoryId);
+                bundle.putString(Constants.CATEGORY_NAME, categoryName);*/
+
+                /*Intent intent = new Intent(PestsAndDiseaseDetailActivity.this, CreateReportActivity.class);
+                intent.putExtra("title", mTitle);
+                intent.putExtra("cropType", cropType);
+                intent.putExtra("pestOrDisease", pestOrDisease);
+                startActivity(intent);*/
+
+                Fragment fragment = new CreateReportFragment();
+                //fragment.setArguments(bundle);
+                changeFragment(fragment);
             }
         });
     }
@@ -108,9 +137,12 @@ public class HomeUpdateFragment extends Fragment {
         int categoryId = mCategoryList.get(position).getmCategoryId();
         int categoryParentId = mCategoryList.get(position).getmCategoryParentID();
         String categoryName = mCategoryList.get(position).getmCategoryName();
+        String pestAndDieses = mCategoryList.get(position).getPestOrDiseases();
         Bundle bundle = new Bundle();
         bundle.putInt("myIntKey", categoryId);
         bundle.putString(Constants.CATEGORY_NAME, categoryName);
+
+        Utils.writeStringToSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, categoryName);
 
         Fragment fragment = new SubCategoryFragment();
         fragment.setArguments(bundle);
@@ -126,6 +158,7 @@ public class HomeUpdateFragment extends Fragment {
             fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
             fragmentTransaction.replace(R.id.container_body, fragment);
             fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            // getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
             fragmentTransaction.commit();
 
         }

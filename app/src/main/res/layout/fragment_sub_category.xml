@@ -16,22 +16,14 @@
 
         <TextView
             android:id="@+id/txtMonitor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/crop_monitor_text"
             android:gravity="center"
-            android:text="Pgro crop monitor"
-            android:textAllCaps="true"
-            android:textColor="@color/blue_light"
-            android:textSize="20sp" />
+            android:text="Pgro crop monitor" />
 
         <TextView
             android:id="@+id/txtCategoryName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textAllCaps="true"
-            android:textColor="@color/blue_light"
-            android:textSize="20sp" />
+            style="@style/crop_monitor_text"
+            android:gravity="center" />
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -43,14 +35,10 @@
 
             <TextView
                 android:id="@+id/tctCreateReport"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/create_report_text"
                 android:layout_centerInParent="true"
                 android:gravity="center"
-                android:text="Create Report"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:text="Create Report" />
 
 
             <ImageView

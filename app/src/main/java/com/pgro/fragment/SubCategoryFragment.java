@@ -34,7 +34,7 @@ public class SubCategoryFragment extends Fragment {
     private Typeface faceBold = null;
 
     public ListView mLvSubCategory;
-    public TextView mTxtCategoryName, mTxtMonitor;
+    public TextView mTxtCategoryName, mTxtMonitor, mTctCreateReport;
     public ArrayList<CategoryVo> mCategoryList;
     private CategoryDao categoryDao;
     private SubCategoryAdapter mSubCategory;
@@ -78,9 +78,11 @@ public class SubCategoryFragment extends Fragment {
         mLvSubCategory = rootView.findViewById(R.id.lvSubCategory);
         mTxtCategoryName = rootView.findViewById(R.id.txtCategoryName);
         mTxtMonitor = rootView.findViewById(R.id.txtMonitor);
+        mTctCreateReport = rootView.findViewById(R.id.tctCreateReport);
 
         mTxtMonitor.setTypeface(face);
         mTxtCategoryName.setTypeface(face);
+        mTctCreateReport.setTypeface(faceBold);
 
         mTxtCategoryName.setText(categoryName);
 
@@ -112,15 +114,48 @@ public class SubCategoryFragment extends Fragment {
         String categoryName = mCategoryList.get(position).getmCategoryName();
         boolean hasChild = mCategoryList.get(position).ismHasChild() == 1;
 
-        if(categoryName.toUpperCase().contains("GROWTH STAGE GUIDE"))
-        {
+        if (categoryName.toUpperCase().contains("GROWTH STAGE GUIDE")) {
             Intent intent = new Intent(getActivity(), GrowthStageDetailActivity.class);
             intent.putExtra("title", mCategoryList.get(position).getmCategoryName());
             intent.putExtra("data", mCategoryList.get(position).getmDiscription());
             getActivity().startActivity(intent);
-        }
-        else if(categoryName.toUpperCase().contains("SEED RATE CALCULATOR"))
-        {
+
+        } else if (categoryName.toUpperCase().contains("WEED")) {
+            if (hasChild) {
+                Bundle bundle = new Bundle();
+                bundle.putInt("myIntKey", categoryId);
+                bundle.putString(Constants.CATEGORY_NAME, categoryName);
+
+                Fragment fragment = new SubCategoryFragment();
+                fragment.setArguments(bundle);
+                changeFragment(fragment);
+            } else {
+               /* Intent intent = new Intent(getActivity(), CmsProductActivity.class);
+                intent.putExtra("data", mCategoryList.get(position).getmDiscription());
+                intent.putExtra("title", mCategoryList.get(position).getmCategoryName());
+                intent.putExtra(Constants.KEY_ANALYTICS_TITLE, "Field Beans");
+                getActivity().startActivity(intent);
+                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
+                Bundle bundle = new Bundle();
+                bundle.putString("data", mCategoryList.get(position).getmDiscription());
+                bundle.putString("title", mCategoryList.get(position).getmCategoryName());
+                bundle.putString("imageurl", mCategoryList.get(position).getImageUrls());
+                bundle.putString(Constants.KEY_ANALYTICS_TITLE, "Field Beans");
+
+                Fragment fragment = new CmsProductFragment();
+                fragment.setArguments(bundle);
+                changeFragment(fragment);
+            }
+
+           /* Bundle bundle = new Bundle();
+            bundle.putInt("myIntKey", categoryId);
+            bundle.putString(Constants.CATEGORY_NAME, categoryName);
+
+            Fragment fragment = new SubCategoryFragment();
+            fragment.setArguments(bundle);
+            changeFragment(fragment);*/
+        } else if (categoryName.toUpperCase().contains("SEED RATE CALCULATOR")) {
             Bundle bundle = new Bundle();
             bundle.putInt("calculatortype", Constants.SEED_RATE_CALCULATOR_TYPE);
             bundle.putString("title", categoryName);
@@ -128,9 +163,7 @@ public class SubCategoryFragment extends Fragment {
             Fragment fragment = new CalculatorFragment();
             fragment.setArguments(bundle);
             changeFragment(fragment);
-        }
-        else if(categoryName.toUpperCase().contains("LOSS IN WEIGHT CALCULATOR"))
-        {
+        } else if (categoryName.toUpperCase().contains("LOSS IN WEIGHT CALCULATOR")) {
             Bundle bundle = new Bundle();
             bundle.putInt("calculatortype", Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE);
             bundle.putString("title", categoryName);
@@ -138,10 +171,8 @@ public class SubCategoryFragment extends Fragment {
             Fragment fragment = new CalculatorFragment();
             fragment.setArguments(bundle);
             changeFragment(fragment);
-        }
-        else {
-            if(hasChild)
-            {
+        } else {
+            if (hasChild) {
                 Bundle bundle = new Bundle();
                 bundle.putInt("categoryId", categoryId);
                 bundle.putString("title", categoryName);
@@ -149,15 +180,23 @@ public class SubCategoryFragment extends Fragment {
                 Fragment fragment = new PestAndDiseaseFragment();
                 fragment.setArguments(bundle);
                 changeFragment(fragment);
-            }
-            else
-            {
-                Intent intent = new Intent(getActivity(), CmsProductActivity.class);
+            } else {
+                {
+                    Bundle bundle = new Bundle();
+                    bundle.putString("data", mCategoryList.get(position).getmDiscription());
+                    bundle.putString("title", mCategoryList.get(position).getmCategoryName());
+                    bundle.putString(Constants.KEY_ANALYTICS_TITLE, "Field Beans");
+
+                    Fragment fragment = new CmsProductFragment();
+                    fragment.setArguments(bundle);
+                    changeFragment(fragment);
+                }
+               /* Intent intent = new Intent(getActivity(), CmsProductActivity.class);
                 intent.putExtra("data", mCategoryList.get(position).getmDiscription());
                 intent.putExtra("title", mCategoryList.get(position).getmCategoryName());
                 intent.putExtra(Constants.KEY_ANALYTICS_TITLE, "Field Beans");
                 getActivity().startActivity(intent);
-                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
             }
 
         }

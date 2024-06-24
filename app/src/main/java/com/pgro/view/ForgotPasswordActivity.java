@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -73,7 +74,7 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
         mTxtForgotpsw = findViewById(R.id.txtForgotpsw);
         mTxtPasscodeMessage = findViewById(R.id.txtPasscodeMessage);
 
-        mTxtForgotpsw.setTypeface(faceRegular);
+        mTxtForgotpsw.setTypeface(face);
         buttonSunmit.setTypeface(face);
         mBtnCancel.setTypeface(face);
         mTxtReturnLogin.setTypeface(face);
@@ -133,6 +134,7 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
 
             mProgressDialog = Utils.showProgressDialog(this, getString(R.string.forgot_psw_title), getString(R.string.submitting));
             mProgressDialog.setCancelable(false);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
             mProgressDialog.show();
 
             ForgotPasswordWS();
@@ -181,6 +183,7 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
                     @Override
                     public void onResponse(JSONObject response) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         // Toast.makeText(mContext, "Success", Toast.LENGTH_SHORT).show();
@@ -215,8 +218,9 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
                     @Override
                     public void onError(ANError error) {
                         Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
-                        Log.e("error", error.getErrorBody());
+                       // Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(mContext, getString(R.string.forgot_psw_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);

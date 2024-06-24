@@ -68,6 +68,7 @@
                     style="@style/EditTextBox_style_update"
                     android:layout_marginTop="5dp"
                     android:hint="@string/password"
+                    android:maxLength="12"
                     android:inputType="textPassword" />
 
                 <TextView

@@ -2,7 +2,9 @@ package com.pgro.fragment;
 
 import static com.pgro.app.BaseActivity.isTab;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 
@@ -16,6 +18,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -37,10 +40,12 @@ import com.pgro.requestVo.UpdateProfileRequestVo;
 import com.pgro.responseVo.RegisterUpdateResponseVo;
 import com.pgro.responseVo.UpdateProfileResponseVo;
 import com.pgro.util.Utils;
+import com.pgro.view.ChangePasswordActivity;
 import com.pgro.view.LoginActivity;
 import com.pgro.view.MainActivity;
 import com.pgro.view.OTPVarificationActivity;
 import com.pgro.view.RegisterUpdateActivity;
+import com.pgro.view.SplashActivity;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -270,8 +275,12 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                 break;
 
             case R.id.btnChangePassword:
-                Fragment fragment = new ChangePasswordFragment();
-                changeFragment(fragment);
+                /*Fragment fragment = new ChangePasswordFragment();
+                changeFragment(fragment);*/
+                final Intent intent = new Intent(getActivity(), ChangePasswordActivity.class);
+                startActivity(intent);
+                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                //finish();
                 break;
 
             case R.id.btnCancel:
@@ -304,6 +313,7 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
 
             mProgressDialog = Utils.showProgressDialog(getActivity(), getString(R.string.update_profile_title), getString(R.string.submitting));
             mProgressDialog.setCancelable(false);
+            getActivity().getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
             mProgressDialog.show();
 
             updateUserProfileWS();
@@ -375,6 +385,7 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                         Log.d(TAG, "onResponse object : " + response.toString());
 
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
@@ -473,6 +484,7 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                     @Override
                     public void onError(ANError error) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(getActivity(), getString(R.string.update_profile_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);

@@ -16,22 +16,41 @@
 
         <TextView
             android:id="@+id/txtMonitor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/crop_monitor_text"
             android:gravity="center"
-            android:text="Pgro crop monitor"
-            android:textAllCaps="true"
-            android:textColor="@color/blue_light"
-            android:textSize="20sp" />
+            android:text="Pgro crop monitor" />
 
         <TextView
             android:id="@+id/txtCategoryName"
+            style="@style/crop_monitor_text"
+            android:gravity="center" />
+
+        <RelativeLayout
+            android:id="@+id/rlCreateReport"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textAllCaps="true"
-            android:textColor="@color/blue_light"
-            android:textSize="20sp" />
+            android:layout_height="70dp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/button_backgrund_green">
+
+            <TextView
+                android:id="@+id/tctCreateReport"
+                style="@style/create_report_text"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:text="Create Report" />
+
+
+            <ImageView
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerInParent="true"
+                android:layout_marginRight="10dp"
+                android:src="@drawable/svg_white_arrow" />
+
+        </RelativeLayout>
 
 
         <ListView

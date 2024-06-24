@@ -9,29 +9,31 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="75dp">
+        android:layout_height="78dp">
 
         <LinearLayout
             android:id="@+id/linearView"
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:background="@drawable/list_imge_bg"
             android:gravity="center">
+
+            <!-- android:background="@drawable/list_imge_bg"-->
 
             <ImageView
                 android:id="@+id/ivCategoryLogo"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:src="@drawable/svg_notes" />
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/iv_default_img" />
 
         </LinearLayout>
 
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="75dp"
+            android:layout_height="match_parent"
             android:layout_toRightOf="@+id/linearView"
-            android:background="#FAF6F6"
+            android:background="@color/list_color"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -53,16 +55,16 @@
                 android:layout_marginLeft="15dp"
                 android:layout_toLeftOf="@id/ivRightArrow"
                 android:text="Combining peas"
-                android:visibility="gone"
                 android:textColor="@color/blue_light"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/ivRightArrow"
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:layout_marginRight="10dp"
                 android:layout_alignParentRight="true"
+                android:layout_marginRight="10dp"
                 android:src="@drawable/svg_blue_arrow" />
 
         </RelativeLayout>

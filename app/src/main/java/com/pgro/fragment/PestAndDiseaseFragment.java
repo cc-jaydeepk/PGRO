@@ -2,6 +2,7 @@ package com.pgro.fragment;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -14,6 +15,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -32,9 +34,13 @@ import java.util.ArrayList;
 
 
 public class PestAndDiseaseFragment extends Fragment {
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
 
     public ListView mLvVarieties;
-    public TextView mTxtCategoryName;
+    public TextView mTxtCategoryName, mTxtMonitor, mTctCreateReport;
+    public RelativeLayout mRlCreateReport;
 
     int categoryId;
     String categoryName;
@@ -60,6 +66,10 @@ public class PestAndDiseaseFragment extends Fragment {
                              Bundle savedInstanceState) {
         View rootView = inflater.inflate(R.layout.fragment_peas_category, container, false);
 
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
+
         Bundle bundle = getArguments();
         if (bundle != null) {
             categoryId = bundle.getInt("categoryId", -1); // Default value is -1 if the key doesn't exist
@@ -77,6 +87,13 @@ public class PestAndDiseaseFragment extends Fragment {
     private void initView(View rootView) {
         mLvVarieties = rootView.findViewById(R.id.pda_lvVarieties);
         mTxtCategoryName = rootView.findViewById(R.id.txtCategoryName);
+        mTxtMonitor = rootView.findViewById(R.id.txtMonitor);
+        mRlCreateReport = rootView.findViewById(R.id.rlCreateReport);
+        mTctCreateReport = rootView.findViewById(R.id.tctCreateReport);
+
+        mTxtMonitor.setTypeface(face);
+        mTxtCategoryName.setTypeface(face);
+        mTctCreateReport.setTypeface(faceRegular);
 
         mTxtCategoryName.setText(categoryName);
 
@@ -93,6 +110,16 @@ public class PestAndDiseaseFragment extends Fragment {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
                 openScreen(position);
+            }
+        });
+
+        mRlCreateReport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Fragment fragment = new CreateReportFragment();
+                //fragment.setArguments(bundle);
+                changeFragment(fragment);
             }
         });
     }
@@ -162,7 +189,7 @@ public class PestAndDiseaseFragment extends Fragment {
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
             fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
             fragmentTransaction.replace(R.id.container_body, fragment);
-            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            fragmentTransaction.addToBackStack("PEST" + fragmentManager.getBackStackEntryCount());
             fragmentTransaction.commit();
 
         }

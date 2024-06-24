@@ -24,12 +24,15 @@ public class Constants {
     public static final String KEY_USER_EMAIL = "KEY_USER_EMAIL";
     public static final String KEY_TIMESTAMP = "KEY_TIMESTAMP";
     public static final String KEY_INSTANCE_ID = "KEY_INSTANCE_ID";
+    public static final String KEY_CATEGORY_NAME = "KEY_CATEGORY_NAME";
 
     // alert dialog actions
     public static final int DLG_NO_ACTION = 0;
 
     public static final int DLG_ACTION_REGISTRATION_SUCCESS = 1;
     public static final int DLG_ACTION_QUIT_APP = 2;
+    public static final int DLG_ACTION_LOGOUT_APP = 13;
+    public static final int DLG_ACTION_CLOSE_APP = 14;
     public static final int DLG_ACTION_REPORT_SUBMIT_SUCCESS = 3;
     public static final int DLG_ACTION_LOGIN_SUCCESS = 4;
     public static final int DLG_ALREADY_REGISTRATION = 5;
@@ -39,6 +42,7 @@ public class Constants {
     public static final int DLG_ACTION_RESET_PASS = 8;
     public static final int DLG_ACTION_UPDATE_PROFILE = 10;
     public static final int DLG_ACTION_LOGOUT_USER = 11;
+    public static final int DLG_ACTION_CHANGE_PASSWORD = 12;
 
 
 

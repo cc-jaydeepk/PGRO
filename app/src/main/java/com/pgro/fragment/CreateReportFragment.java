@@ -1,0 +1,1103 @@
+package com.pgro.fragment;
+
+import static android.app.Activity.RESULT_CANCELED;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.DatePickerDialog;
+import android.app.ProgressDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Typeface;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+import androidx.fragment.app.Fragment;
+
+import android.os.Environment;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.AnalyticsListener;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.androidnetworking.interfaces.UploadProgressListener;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationServices;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.gson.Gson;
+import com.pgro.R;
+import com.pgro.app.BaseActivity;
+import com.pgro.app.Constants;
+import com.pgro.customview.CustomTextView;
+import com.pgro.network.ApiConstants;
+import com.pgro.requestVo.CreateReportRequestVo;
+import com.pgro.responseVo.BaseResponseVo;
+import com.pgro.util.Utils;
+import com.pgro.view.CreateReportActivity;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Random;
+
+
+public class CreateReportFragment extends Fragment implements View.OnClickListener, GoogleApiClient.ConnectionCallbacks,
+        GoogleApiClient.OnConnectionFailedListener, LocationListener {
+    private static final String TAG = CreateReportFragment.class.getSimpleName();
+
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
+
+    //Define a request code to send to Google Play services
+    private final static int CONNECTION_FAILURE_RESOLUTION_REQUEST = 9000;
+    private boolean isGpsEnabled = false;
+    private final int MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION = 112;
+    private final int MY_PERMISSIONS_REQUEST_CAMERA_ACCESS = 113;
+    private GoogleApiClient mGoogleApiClient;
+    private LocationRequest mLocationRequest;
+    private double currentLatitude = 0.0;
+    private double currentLongitude = 0.0;
+    private int mLatLongRoundPrecision = 7;
+
+    private String locality = "";
+    private final int SELECT_FILE = 2;
+    protected static final int CAMERA_REQUEST = 0;
+    private Uri capturedImageUri;
+    private File imageFile;
+    private String imageDirectory = "ReportImages";
+    private ProgressDialog mProgressDialog;
+    public static boolean isTab = false;
+    private String pestDiseaseName = "";
+    private String cropType = "";
+    private String pestOrDisease = "";
+
+    public TextView mTxtSubmitReport, mTxtDesc, mTxtAboutCrop;
+    public EditText mEdtDrillDate, etFarmName, etFieldName, etEmail, etNotes, mEdtSpoilDetail, mEdtSpray, mEdtOtherInfo, etPostCode;
+    public TextView mTxtDate, mTxtLocation, tvPictureName;
+    public CustomTextView mCtvGPSLocation, mCtvEnterPostCode, mCtvTakePhoto, mCtvAddPhoto;
+    public Button mBtnSubmit;
+    private ImageView ivGps, ivPostLocation, ivCamera, ivGallery, ivPostCodeSubmit, ivPostCodeCancel;
+    private RelativeLayout rlPostCodeDataContainer, rlGpsDataContainer, rlPictureDataContainer, rlPostCodeInputContainer;
+    private TextView tvLatLong, tvLocationName, tvPostCode;
+    public Spinner spinner;
+    private ScrollView scrollView;
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        View rootView = inflater.inflate(R.layout.fragment_create_report, container, false);
+        //View rootView = inflater.inflate(R.layout.activity_create_report, container, false);
+
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
+
+        Bundle bundle = getArguments();
+        if (bundle != null) {
+            pestDiseaseName = bundle.getString("title");
+            cropType = bundle.getString("cropType");
+            pestOrDisease = bundle.getString("pestOrDisease");
+        }
+
+        mGoogleApiClient = new GoogleApiClient.Builder(getActivity())
+                // The next two lines tell the new client that “this” current class will handle connection stuff
+                .addConnectionCallbacks((GoogleApiClient.ConnectionCallbacks) this)
+                .addOnConnectionFailedListener((GoogleApiClient.OnConnectionFailedListener) this)
+                //fourth line adds the LocationServices API endpoint from GooglePlayServices
+                .addApi(LocationServices.API)
+                .build();
+
+        // Create the LocationRequest object
+        mLocationRequest = LocationRequest.create()
+                .setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
+                .setInterval(10 * 1000)        // 10 seconds, in milliseconds
+                .setFastestInterval(1 * 1000); // 1 second, in milliseconds
+
+        isTab = getResources().getBoolean(R.bool.isTablet);
+
+        if (isTab)
+        {
+            getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        }
+        else
+        {
+            getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+        }
+
+        initView(rootView);
+        return rootView;
+    }
+
+    private void initView(View rootView) {
+        scrollView = (ScrollView) rootView.findViewById(R.id.cra_svScroll);
+        mTxtSubmitReport = rootView.findViewById(R.id.txtSubmitReport);
+        mTxtDesc = rootView.findViewById(R.id.txtDesc);
+        mEdtDrillDate = rootView.findViewById(R.id.edtDrillDate);
+        mTxtDate = rootView.findViewById(R.id.txtDrillDate);
+        etFarmName = rootView.findViewById(R.id.cra_etFarmName);
+        etFieldName = rootView.findViewById(R.id.cra_etFieldName);
+        etEmail = rootView.findViewById(R.id.cra_etEmail);
+        etNotes = (EditText) rootView.findViewById(R.id.cra_etNotes);
+        mTxtLocation = rootView.findViewById(R.id.txtLocation);
+        mTxtAboutCrop = rootView.findViewById(R.id.txtAboutCrop);
+        mEdtSpoilDetail = rootView.findViewById(R.id.edtSpoilDetail);
+        mEdtSpray = rootView.findViewById(R.id.edtSpray);
+        mEdtOtherInfo = rootView.findViewById(R.id.edtOtherInfo);
+        mBtnSubmit = rootView.findViewById(R.id.btnSubmit);
+        rlGpsDataContainer = (RelativeLayout) rootView.findViewById(R.id.cra_rlGpsDataContainer);
+        rlPostCodeDataContainer = (RelativeLayout) rootView.findViewById(R.id.cra_rlPostCodeDataContainer);
+        rlPostCodeInputContainer = (RelativeLayout) rootView.findViewById(R.id.cra_rlPostCodeInputContainer);
+        rlPictureDataContainer = (RelativeLayout) rootView.findViewById(R.id.cra_rlImageDataContainer);
+        tvLatLong = (TextView) rootView.findViewById(R.id.cra_tvGpsDataLatLong);
+        tvLocationName = (TextView) rootView.findViewById(R.id.cra_tvGpsDataLocationName);
+        etPostCode = (EditText) rootView.findViewById(R.id.cra_etPostCode);
+        tvPostCode = (TextView) rootView.findViewById(R.id.cra_tvPostCode);
+        tvPictureName = (TextView) rootView.findViewById(R.id.cra_tvPictureName);
+
+        mCtvEnterPostCode = rootView.findViewById(R.id.ctvEnterPostCode);
+        mCtvGPSLocation = rootView.findViewById(R.id.ctvGPSLocation);
+        mCtvTakePhoto = rootView.findViewById(R.id.ctvTakePhoto);
+        mCtvAddPhoto = rootView.findViewById(R.id.ctvAddPhoto);
+
+        ivGps = (ImageView) rootView.findViewById(R.id.cra_ivGps);
+        ivPostLocation = (ImageView) rootView.findViewById(R.id.cra_ivPostCode);
+        ivCamera = (ImageView) rootView.findViewById(R.id.cra_ivCamera);
+        ivGallery = (ImageView) rootView.findViewById(R.id.cra_ivGallery);
+        ivPostCodeSubmit = (ImageView) rootView.findViewById(R.id.cra_ivPostCodeSubmit);
+        ivPostCodeCancel = (ImageView) rootView.findViewById(R.id.cra_ivPostCodeCancel);
+
+        spinner = rootView.findViewById(R.id.spinner);
+
+        etPostCode.setHintTextColor(getResources().getColor(R.color.grey_text));
+
+        mTxtSubmitReport.setTypeface(face);
+        mTxtDesc.setTypeface(face);
+        etFarmName.setTypeface(face);
+        etFieldName.setTypeface(face);
+        etEmail.setTypeface(face);
+        etNotes.setTypeface(face);
+        mTxtLocation.setTypeface(face);
+        mTxtAboutCrop.setTypeface(face);
+        mEdtSpoilDetail.setTypeface(face);
+        mTxtDate.setTypeface(face);
+        mEdtSpray.setTypeface(face);
+        mEdtOtherInfo.setTypeface(face);
+        etPostCode.setTypeface(face);
+
+
+        mCtvGPSLocation.setTypeface(face);
+        mCtvEnterPostCode.setTypeface(face);
+        mCtvTakePhoto.setTypeface(face);
+        mCtvAddPhoto.setTypeface(face);
+
+
+
+        rlGpsDataContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                return true;
+            }
+        });
+
+        rlPostCodeDataContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                return true;
+            }
+        });
+
+        rlPictureDataContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                return true;
+            }
+        });
+
+        rlPostCodeInputContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                return true;
+            }
+        });
+
+        scrollView.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
+        scrollView.setFocusable(true);
+        scrollView.setFocusableInTouchMode(true);
+        scrollView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                v.requestFocusFromTouch();
+                return false;
+            }
+        });
+
+        etNotes.setOnTouchListener(new View.OnTouchListener() {
+
+            public boolean onTouch(View view, MotionEvent event) {
+
+                if (view.getId() == R.id.cra_etNotes) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    switch (event.getAction() & MotionEvent.ACTION_MASK) {
+                        case MotionEvent.ACTION_UP:
+                            view.getParent().requestDisallowInterceptTouchEvent(false);
+                            break;
+
+                    }
+                }
+                return false;
+            }
+        });
+
+        etNotes.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start,
+                                      int before, int count) {
+                scrollView.scrollTo(0, etNotes.getTop());
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start,
+                                          int count, int after) {
+                scrollView.scrollTo(0, etNotes.getTop());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                scrollView.scrollTo(0, etNotes.getTop());
+            }
+        });
+
+        List<String> items = new ArrayList<>();
+        items.add("Select an item"); // Hint or first item
+        items.add("Pest");
+        items.add("Disease");
+
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(),
+                R.array.dropdown_items, R.layout.drop_down_item);
+        adapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+        spinner.setSelection(0);
+
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedItem = parent.getItemAtPosition(position).toString();
+                Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Another interface callback
+            }
+        });
+
+//jkooikmnhhyjyjuhjngbvtghgyukj
+
+        mTxtDate.setOnClickListener(this);
+        mBtnSubmit.setOnClickListener(this);
+        ivGps.setOnClickListener(this);
+        ivPostLocation.setOnClickListener(this);
+        ivCamera.setOnClickListener(this);
+        ivGallery.setOnClickListener(this);
+        ivPostCodeSubmit.setOnClickListener(this);
+        ivPostCodeCancel.setOnClickListener(this);
+
+
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.cra_ivGps:
+                LocationManager manager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+                isGpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+                if (isGpsEnabled) {
+                    getGpsData();
+                } else {
+                    Utils.showDialog(getActivity(), getActivity().getString(R.string.app_name), "Please enable the GPS provider from Settings.", false, Constants.DLG_NO_ACTION, true);
+                }
+                break;
+            case R.id.cra_ivPostCode:
+
+                showPostCodeInput();
+                break;
+
+            case R.id.cra_ivCamera:
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    checkCameraPermission();
+                } else {
+                    openCamera();
+                }
+                break;
+
+            case R.id.cra_ivGallery:
+                galleryIntent();
+                break;
+
+            case R.id.cra_ivPostCodeSubmit:
+                addPostCode();
+                break;
+
+            case R.id.cra_ivPostCodeCancel:
+                rlPostCodeInputContainer.setVisibility(View.GONE);
+                break;
+            case R.id.txtDrillDate:
+                showDatePickerDialog();
+                break;
+            case R.id.btnSubmit:
+                validateInputs();
+                break;
+        }
+    }
+
+    private void getGpsData() {
+
+        rlGpsDataContainer.setVisibility(View.VISIBLE);
+        rlPostCodeDataContainer.setVisibility(View.GONE);
+        rlPostCodeInputContainer.setVisibility(View.GONE);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            checkPermission();
+        }
+
+
+        currentLatitude = Utils.roundDouble(currentLatitude, mLatLongRoundPrecision);
+        currentLongitude = Utils.roundDouble(currentLongitude, mLatLongRoundPrecision);
+
+        tvLatLong.setText(currentLatitude + ", " + currentLongitude);
+        tvLocationName.setText(locality);
+
+    }
+
+    private void showPostCodeInput() {
+        rlGpsDataContainer.setVisibility(View.GONE);
+        rlPostCodeDataContainer.setVisibility(View.GONE);
+        rlPostCodeInputContainer.setVisibility(View.VISIBLE);
+    }
+
+    private void addPostCode() {
+
+        if (etPostCode.getText().toString().trim().equalsIgnoreCase("")) {
+            etPostCode.setError(getString(R.string.enter_postcode));
+            etPostCode.requestFocus();
+        } else {
+
+            tvPostCode.setText(etPostCode.getText().toString().trim());
+            rlPostCodeInputContainer.setVisibility(View.GONE);
+            rlPostCodeDataContainer.setVisibility(View.VISIBLE);
+
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        mGoogleApiClient.connect();
+
+        FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+        mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_CREATE_REPORT, null);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+
+        Log.v(this.getClass().getSimpleName(), "onPause()");
+
+        //Disconnect from API onPause()
+        if (mGoogleApiClient.isConnected()) {
+            LocationServices.FusedLocationApi.removeLocationUpdates(mGoogleApiClient, new com.google.android.gms.location.LocationListener() {
+                @Override
+                public void onLocationChanged(Location location) {
+                    currentLatitude = location.getLatitude();
+                    currentLongitude = location.getLongitude();
+                }
+            });
+            mGoogleApiClient.disconnect();
+        }
+    }
+
+
+    private void showDatePickerDialog() {
+        // Get current date
+        final Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        // Create DatePickerDialog
+        DatePickerDialog datePickerDialog = new DatePickerDialog(getActivity(),
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    // Display selected date in TextView
+                    String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
+                    mTxtDate.setText(selectedDate);
+                }, year, month, day);
+
+        // Show DatePickerDialog
+        datePickerDialog.show();
+    }
+
+    private void validateInputs() {
+        try {
+            if (etFarmName.getText().toString().trim().equalsIgnoreCase("")) {
+                etFarmName.setError(getString(R.string.enter_farm_name));
+                etFarmName.requestFocus();
+            } else if (etFieldName.getText().toString().trim().equalsIgnoreCase("")) {
+                etFieldName.setError(getString(R.string.enter_field_name));
+                etFieldName.requestFocus();
+            } else if (etEmail.getText().toString().trim().length() < 6) {
+                etEmail.setError(getString(R.string.enter_email_id));
+                etEmail.requestFocus();
+            } else if (!Utils.isValidEmail(etEmail.getText().toString().trim())) {
+                etEmail.setError(getString(R.string.enter_valid_email));
+                etEmail.requestFocus();
+            } else if (etNotes.getText().toString().trim().equalsIgnoreCase("")) {
+                etNotes.setError(getString(R.string.enter_notes));
+                etNotes.requestFocus();
+            }else if (rlGpsDataContainer.getVisibility() != View.VISIBLE && rlPostCodeDataContainer.getVisibility() != View.VISIBLE) {
+                Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.provide_gps_or_postcode), false, Constants.DLG_NO_ACTION, true);
+            } else if (rlPictureDataContainer.getVisibility() != View.VISIBLE) {
+                Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.capture_or_add_picture), false, Constants.DLG_NO_ACTION, true);
+            } else {
+                uploadData();
+            }
+
+            /*if (!password.equals(confirmPassword)) {
+                etConfirmPassword.setError("Passwords do not match");
+                return false;
+            }*/
+
+        } catch (Exception e) {
+            // Log.d(TAG, "validation = " + e.getMessage());
+        }
+    }
+
+    private void uploadData() {
+
+        if (Utils.isNetworkAvailable(getActivity())) {
+
+            mProgressDialog = Utils.showProgressDialog(getActivity(), getString(R.string.app_name), getString(R.string.please_wait));
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+
+            uploadReportToServer();
+
+        } else {
+            Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
+
+        }
+
+
+    }
+
+    private void uploadReportToServer() {
+
+        DateFormat formatter = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
+        String now = formatter.format(new Date(System.currentTimeMillis()));
+
+        CreateReportRequestVo createReportRequestVo = new CreateReportRequestVo();
+
+        int userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
+        String authToken = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_AUTH_TOKEN, "");
+
+        createReportRequestVo.setUserId(userId);
+
+        if (isTab) {
+            createReportRequestVo.setDeviceType(Constants.IS_TABLET);
+        } else {
+            createReportRequestVo.setDeviceType(Constants.IS_PHONE);
+        }
+
+        createReportRequestVo.setFarmName(etFarmName.getText().toString().trim());
+        createReportRequestVo.setFieldName(etFieldName.getText().toString().trim());
+        createReportRequestVo.setEmail(etEmail.getText().toString().trim());
+        createReportRequestVo.setNotes(etNotes.getText().toString().trim());
+        createReportRequestVo.setPestOrDisease(pestOrDisease);
+        createReportRequestVo.setPest_disease(pestDiseaseName);
+        createReportRequestVo.setCropType(cropType);
+
+        if (rlPostCodeDataContainer.getVisibility() == View.VISIBLE) {
+            createReportRequestVo.setPostcode(etPostCode.getText().toString().trim());
+        } else {
+            createReportRequestVo.setLatitude(currentLatitude);
+            createReportRequestVo.setLongitude(currentLongitude);
+            createReportRequestVo.setPostcode(etPostCode.getText().toString().trim());
+        }
+
+
+        Log.d(TAG, "createReportVo" + createReportRequestVo.toString());
+
+        AndroidNetworking.upload(ApiConstants.WS_BASE_URL + ApiConstants.API_CREATE_REPORT)
+                .setPriority(Priority.HIGH)
+                .addHeaders(ApiConstants.KEY_AUH_TOKEN, authToken)
+                .addMultipartFile("image", imageFile.getAbsoluteFile())
+                .addMultipartParameter("userId", String.valueOf(createReportRequestVo.getUserId()))
+                .addMultipartParameter("deviceType", String.valueOf(createReportRequestVo.getDeviceType()))
+                .addMultipartParameter("farmName", createReportRequestVo.getFarmName())
+                .addMultipartParameter("fieldName", createReportRequestVo.getFieldName())
+                .addMultipartParameter("pestOrDisease", createReportRequestVo.getPestOrDisease())
+                .addMultipartParameter("pest_disease", createReportRequestVo.getPest_disease())
+                .addMultipartParameter("cropType", createReportRequestVo.getCropType())
+                .addMultipartParameter("email", createReportRequestVo.getEmail())
+                .addMultipartParameter("notes", createReportRequestVo.getNotes())
+                .addMultipartParameter("postcode", createReportRequestVo.getPostcode())
+                .addMultipartParameter("latitude", String.valueOf(createReportRequestVo.getLatitude()))
+                .addMultipartParameter("longitude", String.valueOf(createReportRequestVo.getLongitude()))
+                .addMultipartParameter("datetime", now)
+                .setTag(this)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .setUploadProgressListener(new UploadProgressListener() {
+                    @Override
+                    public void onProgress(long bytesUploaded, long totalBytes) {
+                        Log.d(TAG, "bytesUploaded : " + bytesUploaded + " totalBytes : " + totalBytes);
+                        Log.d(TAG, "setUploadProgressListener isMainThread : " + String.valueOf(Looper.myLooper() == Looper.getMainLooper()));
+                    }
+                })
+
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d(TAG, "onResponse object : " + response.toString());
+
+                        if (getActivity() != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        showRepsonse(response);
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            mProgressDialog.dismiss();
+                        }
+
+                        Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+                            // received ANError from server
+                            // error.getErrorCode() - the ANError code from server
+                            // error.getErrorBody() - the ANError body from server
+                            // error.getErrorDetail() - just a ANError detail
+
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            // error.getErrorDetail() : connectionError, parseError, requestCancelledError
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }
+                    }
+                });
+
+    }
+
+    private void showRepsonse(JSONObject response) {
+
+        Log.d(TAG, " createreport response = " + response.toString());
+
+        Gson gson = new Gson();
+        BaseResponseVo baseResponseVo;
+
+        try {
+            baseResponseVo = gson.fromJson(response.toString(), BaseResponseVo.class);
+
+            if (baseResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+                Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS, true);
+            } else {
+                Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+            }
+        } catch (Exception ex) {
+            Log.d(TAG, " createreport response ex = " + ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public void onConnected(@Nullable Bundle bundle) {
+        if (ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            // here to request the missing permissions, and then overriding
+            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            //                                          int[] grantResults)
+            // to handle the case where the user grants the permission. See the documentation
+            // for ActivityCompat#requestPermissions for more details.
+            return;
+        }
+        Location location = LocationServices.FusedLocationApi.getLastLocation(mGoogleApiClient);
+
+        if (location == null) {
+            if (mGoogleApiClient.isConnected()) {
+                LocationServices.FusedLocationApi.requestLocationUpdates(mGoogleApiClient, mLocationRequest, new com.google.android.gms.location.LocationListener() {
+                    @Override
+                    public void onLocationChanged(Location location) {
+                        currentLatitude = location.getLatitude();
+                        currentLongitude = location.getLongitude();
+                    }
+                });
+            }
+
+        } else {
+            //If everything went fine lets get latitude and longitude
+            currentLatitude = location.getLatitude();
+            currentLongitude = location.getLongitude();
+
+        }
+
+        currentLatitude = Utils.roundDouble(currentLatitude, mLatLongRoundPrecision);
+        currentLongitude = Utils.roundDouble(currentLongitude, mLatLongRoundPrecision);
+        tvLatLong.setText(currentLatitude + ", " + currentLongitude);
+
+        locality = Utils.getLocality(getActivity(), location, currentLatitude, currentLongitude);
+        tvLocationName.setText(locality);
+    }
+
+    @Override
+    public void onConnectionSuspended(int i) {
+
+    }
+
+    @Override
+    public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
+        /*
+         * Google Play services can resolve some errors it detects.
+         * If the error has a resolution, try sending an Intent to
+         * start a Google Play services activity that can resolve
+         * error.
+         */
+        if (connectionResult.hasResolution()) {
+            try {
+                // Start an Activity that tries to resolve the error
+                connectionResult.startResolutionForResult(getActivity(), CONNECTION_FAILURE_RESOLUTION_REQUEST);
+                /*
+                 * Thrown if Google Play services canceled the original
+                 * PendingIntent
+                 */
+            } catch (IntentSender.SendIntentException e) {
+                // Log the error
+                e.printStackTrace();
+            }
+        } else {
+            /*
+             * If no resolution is available, display a dialog to the
+             * user with the error.
+             */
+            Log.e("Error", "Location services connection failed with code " + connectionResult.getErrorCode());
+        }
+    }
+
+    @Override
+    public void onLocationChanged(@NonNull Location location) {
+        currentLatitude = location.getLatitude();
+        currentLongitude = location.getLongitude();
+    }
+
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) {
+        LocationListener.super.onStatusChanged(provider, status, extras);
+    }
+
+    @Override
+    public void onProviderEnabled(@NonNull String provider) {
+        isGpsEnabled = true;
+    }
+
+    @Override
+    public void onProviderDisabled(@NonNull String provider) {
+        isGpsEnabled = false;
+    }
+
+    @Override
+    public void onLocationChanged(@NonNull List<Location> locations) {
+        LocationListener.super.onLocationChanged(locations);
+    }
+
+    @Override
+    public void onFlushComplete(int requestCode) {
+        LocationListener.super.onFlushComplete(requestCode);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private void checkPermission() {
+        if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(getActivity(),
+                    Manifest.permission.ACCESS_FINE_LOCATION) && ActivityCompat.shouldShowRequestPermissionRationale(getActivity(),
+                    Manifest.permission.ACCESS_COARSE_LOCATION)) {
+
+                // Show an explanation to the user *asynchronously* -- don't block
+                // this thread waiting for the user's response! After the user
+                // sees the explanation, try again to request the permission.
+
+                // Toast.makeText(this, "This permission is required to get your location to submit with report.", Toast.LENGTH_LONG).show();
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
+                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+
+            } else {
+
+                // No explanation needed, we can request the permission.
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
+                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+
+                // MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE is an
+                // app-defined int constant. The callback method gets the
+                // result of the request.
+            }
+
+        } else {
+
+            Log.d("CreateReport", " checkpermission else");
+            Location location = LocationServices.FusedLocationApi.getLastLocation(mGoogleApiClient);
+
+            if (location == null) {
+                if (mGoogleApiClient.isConnected()) {
+                    LocationServices.FusedLocationApi.requestLocationUpdates(mGoogleApiClient, mLocationRequest, new com.google.android.gms.location.LocationListener() {
+                        @Override
+                        public void onLocationChanged(Location location) {
+                            currentLatitude = location.getLatitude();
+                            currentLongitude = location.getLongitude();
+                        }
+                    });
+                }
+
+            } else {
+                //If everything went fine lets get latitude and longitude
+                currentLatitude = location.getLatitude();
+                currentLongitude = location.getLongitude();
+
+            }
+
+            currentLatitude = Utils.roundDouble(currentLatitude, mLatLongRoundPrecision);
+            currentLongitude = Utils.roundDouble(currentLongitude, mLatLongRoundPrecision);
+            tvLatLong.setText(currentLatitude + ", " + currentLongitude);
+
+            locality = Utils.getLocality(getActivity(), location, currentLatitude, currentLongitude);
+            tvLocationName.setText(locality);
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private void checkCameraPermission() {
+        if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(getActivity(),
+                    Manifest.permission.CAMERA)) {
+
+                // Show an explanation to the user *asynchronously* -- don't block
+                // this thread waiting for the user's response! After the user
+                // sees the explanation, try again to request the permission.
+
+                // Toast.makeText(this, "This permission is required to capture the picture from camera.", Toast.LENGTH_LONG).show();
+                requestPermissions(new String[]{Manifest.permission.CAMERA},
+                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+
+            } else {
+
+                // No explanation needed, we can request the permission.
+                requestPermissions(new String[]{Manifest.permission.CAMERA},
+                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+
+                // MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE is an
+                // app-defined int constant. The callback method gets the
+                // result of the request.
+            }
+
+        } else {
+
+            Log.d("CreateReport", " checkCameraPermission else");
+            openCamera();
+
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           String permissions[], int[] grantResults) {
+
+
+        switch (requestCode) {
+            case MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    // permission was granted, yay! Do the
+                    if (ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                        // TODO: Consider calling
+                        //    ActivityCompat#requestPermissions
+                        // here to request the missing permissions, and then overriding
+                        //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                        //                                          int[] grantResults)
+                        // to handle the case where the user grants the permission. See the documentation
+                        // for ActivityCompat#requestPermissions for more details.
+                        return;
+                    }
+                    Location location = LocationServices.FusedLocationApi.getLastLocation(mGoogleApiClient);
+
+                    if (location == null) {
+                        if (mGoogleApiClient.isConnected()) {
+                            LocationServices.FusedLocationApi.requestLocationUpdates(mGoogleApiClient, mLocationRequest, new com.google.android.gms.location.LocationListener() {
+                                @Override
+                                public void onLocationChanged(Location location) {
+                                    currentLatitude = location.getLatitude();
+                                    currentLongitude = location.getLongitude();
+                                }
+                            });
+                        }
+
+                    } else {
+                        //If everything went fine lets get latitude and longitude
+                        currentLatitude = location.getLatitude();
+                        currentLongitude = location.getLongitude();
+
+                    }
+
+                    tvLatLong.setText(currentLatitude + ", " + currentLongitude);
+
+                    locality = Utils.getLocality(getActivity(), location, currentLatitude, currentLongitude);
+                    tvLocationName.setText(locality);
+
+                } else {
+
+                    // permission denied, boo! Disable the
+                    // functionality that depends on this permission.
+                    // Toast.makeText(getActivity(), "You did not granted the permission for this feature.", Toast.LENGTH_LONG).show();
+
+
+                }
+                return;
+            }
+            case MY_PERMISSIONS_REQUEST_CAMERA_ACCESS: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    // permission was granted, yay! Do the
+
+                    openCamera();
+
+                } else {
+
+                    // permission denied, boo! Disable the
+                    // functionality that depends on this permission.
+                    // Toast.makeText(getActivity(), "You did not granted the permission for this feature.", Toast.LENGTH_LONG).show();
+
+
+                }
+                return;
+            }
+
+            // other 'case' lines to check for other
+            // permissions this app might request
+        }
+    }
+
+    private void galleryIntent() {
+        Intent intent = new Intent();
+        intent.setType("image/*");
+        intent.setAction(Intent.ACTION_GET_CONTENT);//
+        startActivityForResult(Intent.createChooser(intent, "Select picture"), SELECT_FILE);
+    }
+
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == SELECT_FILE) {
+            if (data != null)
+                onSelectFromGalleryResult(data.getData());
+        } else if (requestCode == CAMERA_REQUEST && resultCode == Activity.RESULT_OK) {
+            //if (data != null)
+            //saveCapturedImage(data);
+            saveCapturedImage(capturedImageUri);
+        } else if (resultCode == RESULT_CANCELED) {
+            // user cancelled Image capture
+            //  Toast.makeText(getApplicationContext(),
+            //"cancelled image capture", Toast.LENGTH_SHORT)
+            //.show();
+        } else {
+            // failed to capture image
+            Toast.makeText(getActivity(),
+                            "Could not capture image", Toast.LENGTH_SHORT)
+                    .show();
+        }
+    }
+
+    private void onSelectFromGalleryResult(Uri fileUri) {
+        Bitmap bm = null;
+        if (fileUri != null) {
+            try {
+                bm = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), fileUri);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        if (null != bm) {
+
+            try {
+                File myDir = new File(Environment.getExternalStorageDirectory().toString() + File.separator + "Android" + File.separator + "data" + File.separator + getActivity().getPackageName() + File.separator + imageDirectory);
+
+                if (!myDir.exists())
+                    myDir.mkdirs();
+
+                Random generator = new Random();
+                int n = 10000;
+                n = generator.nextInt(n);
+
+                String fname = "IMG" + n + ".jpg";
+                File file = new File(myDir, fname);
+
+                rlPictureDataContainer.setVisibility(View.VISIBLE);
+                tvPictureName.setText(fname);
+
+                saveGalleyImage(bm, file);
+
+                imageFile = file;
+                Log.d("TAG", "gallery image file len=" + imageFile.length());
+
+            } catch (Exception e) {
+                Log.e("TAG", "gallery image exce =" + e.getMessage());
+            }
+        }
+    }
+
+    private void saveGalleyImage(Bitmap sourceUri, File destination) {
+        if (destination.exists()) destination.delete();
+
+        try {
+
+            FileOutputStream out = new FileOutputStream(destination);
+            sourceUri.compress(Bitmap.CompressFormat.JPEG, 80, out);
+            out.flush();
+            out.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    private void saveCapturedImage(Uri capturedImageUri) {
+        try {
+
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+
+            if (capturedImageUri != null) {
+                Bitmap bitmap = BitmapFactory.decodeFile(capturedImageUri.getPath(), options);
+
+                if (bitmap != null) {
+                    File file = new File(capturedImageUri.getPath());
+
+                    rlPictureDataContainer.setVisibility(View.VISIBLE);
+                    tvPictureName.setText(file.getName());
+
+                    saveGalleyImage(bitmap, file);
+
+                    imageFile = file;
+
+                    Log.d(TAG, "camera image file len=" + imageFile.length());
+                }
+            }
+
+        } catch (NullPointerException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void openCamera() {
+
+        File myDir = new File(Environment.getExternalStorageDirectory().toString() + File.separator + "Android" + File.separator + "data" + File.separator + getActivity().getPackageName() + File.separator + imageDirectory);
+
+        if (!myDir.exists())
+            myDir.mkdirs();
+
+        Random generator = new Random();
+        int n = 10000;
+        n = generator.nextInt(n);
+
+        String fname = "IMG" + n + ".jpg";
+        File file = new File(myDir, fname);
+
+        capturedImageUri = Uri.fromFile(file);
+        Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, capturedImageUri);
+        } else {
+            File file1 = new File(capturedImageUri.getPath());
+            Uri photoUri = FileProvider.getUriForFile(getActivity(), getActivity().getPackageName() + ".provider", file1);
+            cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+        }
+        cameraIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivityForResult(cameraIntent, CAMERA_REQUEST);
+    }
+
+}

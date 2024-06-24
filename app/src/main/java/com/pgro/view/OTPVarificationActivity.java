@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -74,7 +75,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
         mTxtVerifyOTP = findViewById(R.id.txtVerifyOTP);
         mBtnCancel = findViewById(R.id.btnCancel);
 
-        mTxtVerifyOTP.setTypeface(faceRegular);
+        mTxtVerifyOTP.setTypeface(face);
         mEdtCode.setTypeface(face);
         codeSubmitButton.setTypeface(face);
         mBtnCancel.setTypeface(face);
@@ -116,6 +117,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
 
             mProgressDialog = Utils.showProgressDialog(this, getString(R.string.otp_title), getString(R.string.submitting));
             mProgressDialog.setCancelable(false);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
             mProgressDialog.show();
 
             verifyOTPWS();
@@ -165,6 +167,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                     @Override
                     public void onResponse(JSONObject response) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         //Toast.makeText(mContext, "Success", Toast.LENGTH_SHORT).show();
@@ -184,6 +187,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                             } else if (verifyOTPResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 Utils.showDialog(mContext, getString(R.string.otp_title), verifyOTPResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             } else if (verifyOTPResponseVo.getStatusCode() == 2) {
+                                //Utils.showDialog(mContext, getString(R.string.otp_title), verifyOTPResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                                 Utils.showDialog(mContext, getString(R.string.otp_title), verifyOTPResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
@@ -198,6 +202,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                         Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                         Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(mContext, getString(R.string.otp_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);

@@ -76,6 +76,11 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         PestAndDiseasCategoryAdapter.ViewHolder viewHolder;
+
+        face = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Bold.ttf");
+
         if (convertView == null) {
             convertView = layoutInflater.inflate(R.layout.raw_pest_dieases_list, parent, false);
             viewHolder = new PestAndDiseasCategoryAdapter.ViewHolder(convertView);
@@ -88,20 +93,26 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
             Log.d("PestAdapter", " isHeader = " + categoryList.get(position).getmCategoryName() + " position = " + position);
             //viewHolder.greenView.setVisibility(View.GONE);
             viewHolder.ivArrow.setVisibility(View.GONE);
-            viewHolder.tvCategoryTitle.setTypeface(faceLight);
+            viewHolder.tvCategoryTitle.setTypeface(face);
             viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
-            //viewHolder.tvCategoryTitle.setGravity(Gravity.RIGHT);
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName());
             viewHolder.tvCategoryTitle.setPadding(0, 0, 0, 0);
 
+            /*viewHolder.ivArrow.setVisibility(View.GONE);
+            viewHolder.tvHeaderTitle.setTypeface(face);
+            viewHolder.tvHeaderTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
+            viewHolder.tvHeaderTitle.setText(getItem(position).getmCategoryName());
+            viewHolder.tvHeaderTitle.setPadding(0, 0, 0, 0);*/
+
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
             viewHolder.mIvPeaseImage.setVisibility(View.GONE);
+            viewHolder.tvHeaderTitle.setVisibility(View.GONE);
 
         } else {
 
             Log.d("PestAdapter", " else part");
             //viewHolder.greenView.setVisibility(View.VISIBLE);
-           // viewHolder.ivArrow.setVisibility(View.VISIBLE);
+            // viewHolder.ivArrow.setVisibility(View.VISIBLE);
             viewHolder.ivArrow.setVisibility(View.GONE);
             //viewHolder.mIvPeaseImage.
             String imageurl = "";
@@ -115,9 +126,12 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
 
             // ImageView imageView = (ImageView) findViewById(R.id.imageView);
             viewHolder.mIvPeaseImage.setVisibility(View.VISIBLE);
+            viewHolder.tvHeaderTitle.setVisibility(View.GONE);
+
 
             Glide.with(mContext)
                     .load(imageurl)
+                    .error(R.drawable.svg_notes)
                     .into(viewHolder.mIvPeaseImage);
 
 
@@ -160,8 +174,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
             viewHolder.tvCategoryTitle.setPadding((int) mContext.getResources().getDimension(R.dimen.category_list_item_padding_left), 0, 0, 0);
             viewHolder.tvCategoryTitle.setGravity(Gravity.LEFT);
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName().toUpperCase());
-
-
+            viewHolder.tvHeaderTitle.setVisibility(View.GONE);
 
         }
 
@@ -175,10 +188,12 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
         LinearLayout llContainer;
         ImageView ivArrow;
         ImageView mIvPeaseImage;
+        TextView tvHeaderTitle;
 
         public ViewHolder(View view) {
             llContainer = (LinearLayout) view.findViewById(R.id.pcil_llContainer);
             tvCategoryTitle = (CustomTextView) view.findViewById(R.id.pcil_tvCategoryTitle);
+            tvHeaderTitle = (TextView) view.findViewById(R.id.txtHeader);
             //  greenView = view.findViewById(R.id.clf_greenView);
             ivArrow = (ImageView) view.findViewById(R.id.pcil_ivArrow);
             mIvPeaseImage = (ImageView) view.findViewById(R.id.ivPeaseImage);

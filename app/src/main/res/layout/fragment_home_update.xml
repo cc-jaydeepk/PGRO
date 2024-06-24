@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/frame_home_container_body"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:id="@+id/frame_home_container_body"
     tools:context=".fragment.HomeUpdateFragment">
 
     <LinearLayout
@@ -17,15 +17,12 @@
 
         <TextView
             android:id="@+id/txtPgroMonitor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/crop_monitor_text"
             android:gravity="center"
-            android:text="Pgro crop monitor"
-            android:textAllCaps="true"
-            android:textColor="@color/blue_light"
-            android:textSize="20sp" />
+            android:text="Pgro crop monitor" />
 
         <RelativeLayout
+            android:id="@+id/rlCreateReport"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_marginLeft="5dp"
@@ -35,14 +32,10 @@
 
             <TextView
                 android:id="@+id/tctCreateReport"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/create_report_text"
                 android:layout_centerInParent="true"
                 android:gravity="center"
-                android:text="Create Report"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:text="Create Report" />
 
 
             <ImageView

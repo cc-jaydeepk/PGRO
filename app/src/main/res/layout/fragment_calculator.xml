@@ -19,17 +19,19 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/footer_height"
         android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:layout_marginBottom="@dimen/footer_height"
         android:scrollbars="none">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="17dp"
+            android:layout_marginRight="17dp">
 
             <LinearLayout
                 android:id="@+id/fcl_llCalChoiceContainer"
-                android:layout_width="@dimen/calc_choice_section_width"
+                android:layout_width="match_parent"
                 android:layout_height="@dimen/calc_choice_section_height"
                 android:layout_centerHorizontal="true"
                 android:orientation="horizontal"
@@ -65,7 +67,7 @@
 
             <LinearLayout
                 android:id="@+id/fcl_llCalcInputContainer"
-                android:layout_width="@dimen/calc_input_container_width"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/fcl_llCalChoiceContainer"
                 android:layout_centerHorizontal="true"
@@ -80,14 +82,12 @@
 
                     <com.pgro.customview.CustomTextView
                         android:id="@+id/fcl_tvLabel1"
+                        style="@style/text_type_style"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="0.5"
                         android:gravity="center_vertical|left"
-                        android:text="@string/calc_lable_thousand_seed_weight"
-                        android:textColor="@color/calc_params_title_text_color"
-                        android:textSize="@dimen/calc_button_seed_text_size"
-                        custom_textview:fonttype="regular" />
+                        android:text="@string/calc_lable_thousand_seed_weight" />
 
                     <LinearLayout
                         android:id="@+id/fcl_llFirstInputContainer"
@@ -103,7 +103,7 @@
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
-                            android:background="@android:color/transparent"
+                            android:background="@drawable/edittext_background"
                             android:inputType="numberDecimal"
                             android:padding="@dimen/calc_individual_input_edittext_padding"
                             android:textColor="@color/dark_grey" />

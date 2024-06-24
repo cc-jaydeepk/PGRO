@@ -24,6 +24,54 @@
         <item name="android:gravity">center_vertical|left</item>
     </style>
 
+    <style name="create_report_edt_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/my_acc_edittext_bg</item>
+        <item name="android:textSize">@dimen/edittext_text_size</item>
+        <item name="android:textColor">@color/blue_light</item>
+        <item name="android:textColorHint">@color/hintcolor</item>
+        <item name="android:layout_marginLeft">10dp</item>
+        <item name="android:layout_marginRight">10dp</item>
+        <item name="android:layout_marginTop">7dp</item>
+        <item name="android:layout_marginBottom">7dp</item>
+    </style>
+
+    <style name="text_type_style">
+
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/gray_100</item>
+
+    </style>
+
+    <style name="text_type_name_style">
+
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/blue_light</item>
+
+    </style>
+
+    <style name="spinnerItemStyle" parent="android:Widget.TextView.SpinnerItem">
+
+    </style>
+
+    <style name="spinnerDropDownItemStyle" parent="android:TextAppearance.Widget.TextView.SpinnerItem">
+
+    </style>
+
+    <!-- <style name="create_report_note_edt_style">
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+         <item name="android:background">@drawable/my_acc_edittext_bg</item>
+         <item name="android:textSize">@dimen/edittext_text_size</item>
+         <item name="android:textColor">@color/blue_light</item>
+         <item name="android:textColorHint">@color/hintcolor</item>
+         <item name="android:layout_marginLeft">10dp</item>
+         <item name="android:layout_marginRight">10dp</item>
+         <item name="android:layout_marginTop">7dp</item>
+         <item name="android:layout_marginBottom">7dp</item>
+     </style>-->
+
     <style name="EditTextBox_style_update">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -52,7 +100,7 @@
 
     <style name="category_list_text">
         <item name="android:textSize">@dimen/content_text_size</item>
-        <item name="android:textColor">@color/green_register</item>
+        <item name="android:textColor">@color/blue_light</item>
         <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
     </style>
 
@@ -64,8 +112,24 @@
 
     <style name="screen_title_text">
         <item name="android:textSize">@dimen/title_text_size</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/blue_light</item>
         <item name="android:gravity">center</item>
+    </style>
+
+    <style name="crop_monitor_text">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/blue_light</item>
+        <item name="textAllCaps">true</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <style name="create_report_text">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <style name="screen_description">
@@ -78,7 +142,7 @@
 
     <style name="report_list_farm_text">
         <item name="android:textSize">@dimen/content_text_size</item>
-        <item name="android:textColor">@color/grey_text</item>
+        <item name="android:textColor">@color/blue_light</item>
         <item name="android:paddingLeft">@dimen/category_list_item_padding_left</item>
     </style>
 

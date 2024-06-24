@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">PGRO</string>
 
+    <string-array name="dropdown_items">
+        <item>Pest</item>
+        <item>Disease</item>
+    </string-array>
+
+    <string name="spinner_hint">Select an item</string>
 
     <!-- validation messages -->
     <string name="enter_name">Please enter name.</string>
     <string name="enter_email">Please enter email.</string>
     <string name="enter_code">Please enter code.</string>
     <string name="enter_new_psw">Please enter new password.</string>
+    <string name="enter_old_psw">Please enter old password.</string>
     <string name="enter_new_cnf_psw">Please enter new confirm password.</string>
     <string name="enter_phone">Please enter phone no.</string>
     <string name="enter_password">Please enter password.</string>
@@ -28,11 +35,12 @@
 
     <!-- Register screen -->
     <string name="register_title">Register</string>
-    <string name="logout_title">Logout User</string>
+    <string name="logout_title">Logout</string>
     <string name="update_profile_title">Update profile</string>
     <string name="forgot_psw_title">Forgot Password</string>
     <string name="otp_title">OTP Verify</string>
     <string name="forgot_reset_psw">Reset Password</string>
+    <string name="change_psw">Change Password</string>
     <string name="login_title">Login</string>
     <string name="submitting">Submitting…</string>
     <string name="updating_data">Checking for updates, please wait…</string>
@@ -114,7 +122,18 @@
 
     <!--reset password page-->
     <string name="new_psw">New Password<font color="#A19F9F">*</font></string>
+    <string name="old_psw">Old Password<font color="#A19F9F">*</font></string>
     <string name="new_confirm_psw">New confirm Password<font color="#A19F9F">*</font></string>
+
+    <!--Create report page-->
+    <string name="farm_nm">Farm Name<font color="#A19F9F">*</font></string>
+    <string name="field_nm">Field Name<font color="#A19F9F">*</font></string>
+    <string name="email_to">Email To:<font color="#A19F9F">*</font></string>
+    <string name="note">Note</string>
+    <string name="drilling_date">Drilling date</string>
+    <string name="detail">If your soil type isn\'t listed give detail</string>
+    <string name="dates_if_possible">Sprays/treatments. \n Include dates if possible</string>
+    <string name="other_info">Other useful infomation. \n Cultivations etc</string>
 
     <!--registration page-->
     <string name="rg_name">Name<font color="#A19F9F">*</font></string>

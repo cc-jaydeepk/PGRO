@@ -18,6 +18,7 @@
         android:layout_below="@+id/header_layout" />
 
     <View
+        android:id="@+id/view"
         android:layout_width="match_parent"
         android:layout_height="@dimen/footer_height"
         android:layout_alignParentBottom="true"
@@ -57,6 +58,16 @@
             android:layout_marginLeft="12dp"
             android:layout_marginRight="10dp"
             android:src="@drawable/svg_profile" />
+
+        <ImageView
+            android:id="@+id/icMenuCalculator"
+            android:layout_width="27dp"
+            android:layout_height="27dp"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="center"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="10dp"
+            android:src="@drawable/svg_calculator" />
 
     </LinearLayout>
 

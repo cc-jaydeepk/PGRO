@@ -2,6 +2,7 @@ package com.pgro.adapter;
 
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +26,10 @@ public class ReportListAdapter extends BaseAdapter {
     private LayoutInflater layoutInflater;
     private List<CreateReportRequestVo> reportList = null;
     private DisplayImageOptions options;
+
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
 
     public ReportListAdapter(Context mContext, List<CreateReportRequestVo> reportList) {
         this.mContext = mContext;
@@ -61,6 +66,13 @@ public class ReportListAdapter extends BaseAdapter {
 
         ViewHolder viewHolder;
 
+        face = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Bold.ttf");
+
+        /*viewHolder.tvFarmName.setTypeface(faceBold);
+        viewHolder.mTxtCategoryId.setTypeface(faceRegular);*/
+
         if (convertView == null) {
             convertView = layoutInflater.inflate(R.layout.report_list_item_layout, parent, false);
             viewHolder = new ViewHolder(convertView);
@@ -69,6 +81,9 @@ public class ReportListAdapter extends BaseAdapter {
             viewHolder = (ViewHolder) convertView.getTag();
         }
 
+
+        viewHolder.tvFarmName.setTypeface(face);
+        viewHolder.tvReportTitle.setTypeface(faceBold);
         viewHolder.tvReportTitle.setText(getItem(position).getPest_disease().toUpperCase());
         viewHolder.tvFarmName.setText(getItem(position).getFarmName());
         viewHolder.tvReportDate.setText(getItem(position).getDatetime());

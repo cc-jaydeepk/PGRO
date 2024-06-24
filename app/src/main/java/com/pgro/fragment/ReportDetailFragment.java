@@ -1,0 +1,169 @@
+package com.pgro.fragment;
+
+import android.graphics.Typeface;
+import android.os.Bundle;
+
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.nostra13.universalimageloader.core.DisplayImageOptions;
+import com.nostra13.universalimageloader.core.ImageLoader;
+import com.nostra13.universalimageloader.core.assist.ImageScaleType;
+import com.pgro.R;
+import com.pgro.app.Constants;
+import com.pgro.customview.CustomTextView;
+import com.pgro.requestVo.CreateReportRequestVo;
+import com.pgro.util.Utils;
+import com.pgro.view.ReportDetailActivity;
+
+
+public class ReportDetailFragment extends Fragment {
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
+
+    private ImageView ivBack, ivPestImage;
+    private TextView mTvDate, tvLocationTag, tvPostCode, tvLatLong, tvLocationName, tvPestDiseaseName, tvFarmName, tvFieldName, tvEmail, tvNotes, tvSoilType, tvSoilDetail,
+            tvDrillDate, tvSprayTreat, tvOtherInfo;
+    private CreateReportRequestVo reportResponseVo;
+    private DisplayImageOptions options;
+
+    public CustomTextView mTxtPestDisease, mTxtDate, mTxtFarmType, mTxtFieldType, mTxtSentTO, mTxtNotesType, mTxtSoilType, mTxtSoilDeatil,
+            mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo;
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        View rootView = inflater.inflate(R.layout.fragment_report_detail, container, false);
+
+        /*if (getIntent().getExtras() != null) {
+            reportResponseVo = (CreateReportRequestVo) getArguments().getSerializable("reportVo");
+        }*/
+
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
+
+        Bundle bundle = getArguments();
+        if (bundle != null) {
+            reportResponseVo = (CreateReportRequestVo) getArguments().getSerializable("reportVo");
+        }
+        initView(rootView);
+
+        return rootView;
+    }
+
+    private void initView(View rootView) {
+        options = new DisplayImageOptions.Builder()
+                .showImageForEmptyUri(R.drawable.ic_pgro_small)
+                .showImageOnFail(R.drawable.ic_pgro_small)
+                .cacheInMemory(true)
+                .cacheOnDisk(true)
+                .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
+                .considerExifParams(true)
+                .build();
+
+        //ivBack = (ImageView) findViewById(R.id.ahl_ivBack);
+        ivPestImage = (ImageView) rootView.findViewById(R.id.rda_ivPestImage);
+        mTvDate = (TextView) rootView.findViewById(R.id.rda_tvDate);
+        tvLatLong = (TextView) rootView.findViewById(R.id.rda_tvLatLong);
+        tvLocationName = (TextView) rootView.findViewById(R.id.rda_tvLocationName);
+        tvLocationTag = (TextView) rootView.findViewById(R.id.rda_tvLocationTag);
+        tvPostCode = (TextView) rootView.findViewById(R.id.rda_tvPostCode);
+        tvPestDiseaseName = (TextView) rootView.findViewById(R.id.rda_tvPestDiseseName);
+        tvFarmName = (TextView) rootView.findViewById(R.id.rda_tvFarmName);
+        tvFieldName = (TextView) rootView.findViewById(R.id.rda_tvFieldName);
+        tvEmail = (TextView) rootView.findViewById(R.id.rda_tvEmail);
+        tvNotes = (TextView) rootView.findViewById(R.id.rda_tvNotes);
+        tvSoilType = (TextView) rootView.findViewById(R.id.rda_tvSoilType);
+        tvSoilDetail = (TextView) rootView.findViewById(R.id.rda_tvSoilDetail);
+        tvDrillDate = (TextView) rootView.findViewById(R.id.rda_tvDrillDate);
+        tvSprayTreat = (TextView) rootView.findViewById(R.id.rda_tvSprayTreat);
+        tvOtherInfo = (TextView) rootView.findViewById(R.id.rda_tvOtherInfo);
+        mTxtPestDisease = (CustomTextView) rootView.findViewById(R.id.txtPestDisease);
+        mTxtDate = (CustomTextView) rootView.findViewById(R.id.txtDate);
+        mTxtFarmType = (CustomTextView) rootView.findViewById(R.id.txtFarmType);
+        mTxtFieldType = (CustomTextView) rootView.findViewById(R.id.txtFieldType);
+        mTxtSentTO = (CustomTextView) rootView.findViewById(R.id.txtSentTO);
+        mTxtNotesType = (CustomTextView) rootView.findViewById(R.id.txtNotesType);
+        mTxtSoilType = (CustomTextView) rootView.findViewById(R.id.txtSoilType);
+        mTxtSoilDeatil = (CustomTextView) rootView.findViewById(R.id.txtSoilDeatil);
+        mTxtDrillDate = (CustomTextView) rootView.findViewById(R.id.txtDrillDate);
+        mTxtSprayTreat = (CustomTextView) rootView.findViewById(R.id.txtSprayTreat);
+        mTxtOtherInfo = (CustomTextView) rootView.findViewById(R.id.txtOtherInfo);
+
+        mTxtPestDisease.setTypeface(face);
+        mTxtDate.setTypeface(face);
+        tvLocationTag.setTypeface(face);
+        tvPostCode.setTypeface(face);
+        tvLocationName.setTypeface(face);
+        mTxtFarmType.setTypeface(face);
+        tvPestDiseaseName.setTypeface(faceBold);
+        mTvDate.setTypeface(faceBold);
+        tvLatLong.setTypeface(faceBold);
+        tvFarmName.setTypeface(face);
+        mTxtFieldType.setTypeface(face);
+        tvFieldName.setTypeface(face);
+        mTxtSentTO.setTypeface(face);
+        tvEmail.setTypeface(face);
+        mTxtNotesType.setTypeface(face);
+        tvNotes.setTypeface(face);
+        mTxtSoilType.setTypeface(face);
+        tvSoilType.setTypeface(face);
+        mTxtSoilDeatil.setTypeface(face);
+        tvSoilDetail.setTypeface(face);
+        mTxtDrillDate.setTypeface(face);
+        tvDrillDate.setTypeface(face);
+        mTxtSprayTreat.setTypeface(face);
+        tvSprayTreat.setTypeface(face);
+        mTxtOtherInfo.setTypeface(face);
+        tvOtherInfo.setTypeface(face);
+
+
+        ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
+
+        if (reportResponseVo != null) {
+
+            mTvDate.setText(reportResponseVo.getDatetime());
+
+            if (!reportResponseVo.getPostcode().trim().equalsIgnoreCase("")) {
+                tvLocationTag.setText("Postcode:");
+                tvLatLong.setVisibility(View.GONE);
+                tvLocationName.setVisibility(View.GONE);
+                tvPostCode.setVisibility(View.VISIBLE);
+                tvPostCode.setText(reportResponseVo.getPostcode());
+            } else {
+                tvLatLong.setText(reportResponseVo.getLatitude() + ", " + reportResponseVo.getLongitude());
+                String locality = Utils.getLocalitFromLatLong(getActivity(), reportResponseVo.getLatitude(), reportResponseVo.getLongitude());
+                tvLocationName.setText(locality);
+            }
+
+            tvPestDiseaseName.setText(reportResponseVo.getPest_disease());
+            tvFarmName.setText(reportResponseVo.getFarmName());
+            tvFieldName.setText(reportResponseVo.getFieldName());
+            tvEmail.setText(reportResponseVo.getEmail());
+            tvNotes.setText(reportResponseVo.getNotes());
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+        mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_REPORT_DETAIL, null);
+    }
+}

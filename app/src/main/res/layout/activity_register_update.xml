@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/btnCancel"
-        android:background="@drawable/ic_registration">
+        android:background="@drawable/ic_registrationn">
 
         <LinearLayout
             android:id="@+id/ra_llCenterDetails"
@@ -109,6 +109,7 @@
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
                         android:hint="@string/rg_password"
+                        android:maxLength="12"
                         android:inputType="textPassword" />
 
                     <EditText
@@ -116,6 +117,7 @@
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
+                        android:maxLength="12"
                         android:hint="@string/rg_cnf_password"
                         android:inputType="textPassword" />
 

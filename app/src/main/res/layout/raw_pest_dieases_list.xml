@@ -5,13 +5,21 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <TextView
+        android:id="@+id/txtHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:textColor="@color/green_1"
+        android:text="mainTextsfjbjfm" />
+
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/drawer_menu_itemsize"
         android:layout_margin="5dp"
-        android:gravity="center_vertical"
         android:layout_marginBottom="15dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:weightSum="1">
 
@@ -33,6 +41,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.75"
+            android:background="@color/list_color"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:weightSum="1">
@@ -50,8 +59,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:text="@string/other_legumes"
-                    custom_textview:fonttype="bold" />
+                    android:maxLines="2"
+                    android:text="@string/other_legumes" />
 
                 <com.pgro.customview.CustomTextView
                     android:id="@+id/pcil_tvCategorySubTitle"

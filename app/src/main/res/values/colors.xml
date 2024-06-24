@@ -3,7 +3,7 @@
     <color name="blue_light">#005e9e</color>
     <color name="blue_dark">#00579e</color>
     <color name="navy_blue_dark">#11355C</color>
-    <color name="green_register">#599541</color>
+    <color name="green_register">#5A9529</color>
     <color name="white">#FFFFFF</color>
     <color name="grey_text">#8c8c8c</color>
     <color name="offwhite">#F1F1F2</color>
@@ -13,8 +13,11 @@
     <color name="dark_grey">#666666</color>
     <color name="description_text_color">#78A7C7</color>
     <color name="calc_params_title_text_color">#90B6D0</color>
-    <color name="report_parms_denom_color">#8194A8</color>
+    <color name="report_parms_denom_color1">#8194A8</color>
+    <color name="report_parms_denom_color">#57687A</color>
     <color name="report_parms_line_color">#0D579F</color>
+    <color name="list_color">#FAF6F6</color>
+    <color name="gray_100">#A19C9C</color>
 
     <!-- green colorband -->
     <color name="green_1">#98B76F</color>
@@ -34,6 +37,7 @@
 
 
     <color name="hintcolor">#A19F9F</color>
+    <color name="viewcolor">#3D455C</color>
 
 
     <array name="green_pallets">

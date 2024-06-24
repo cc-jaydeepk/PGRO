@@ -88,7 +88,7 @@ public class SubCategoryAdapter extends BaseAdapter {
         viewHolder.mTxtCategoryId.setText("" + getItem(position).getmCategoryId());
         Glide.with(mContext)
                 .load(getItem(position).getImageUrls())
-                .error(R.drawable.svg_notes)
+                .error(R.drawable.iv_default_img)
                 .into(viewHolder.mIvCategoryLogo);
 
         return convertView;

@@ -1,9 +1,12 @@
 package com.pgro.fragment;
 
 
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+
 import androidx.fragment.app.Fragment;
+
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,20 +18,27 @@ import android.widget.TextView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.app.Constants;
+import com.pgro.customview.CustomTextView;
 import com.pgro.util.Utils;
+import com.pgro.view.MainActivity;
 
 /**
  * A simple {@link Fragment} subclass.
  */
 public class CalculatorFragment extends Fragment implements View.OnClickListener {
 
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
+
     private View rootView;
+    public CustomTextView tvTitle;
     private TextView mTvSeedRate, mTvLossWeigth;
     private TextView mTvCalculate, mTvClearAll, mTvRestart;
     private TextView mTvLable1, mTvLable2, mTvLable3, mTvLable4, mTvUnit1, mTvUnit2, mTvUnit3;
     private TextView mTvFormulae, mTvResultLabel, mTvResult;
     private EditText mEtInput1, mEtInput2, mEtInput3, mEtInput4;
-    private LinearLayout mLlResultContainer, mLlInputContainer, mLlFirstInputContainer;
+    private LinearLayout mLlResultContainer, mLlInputContainer, mLlFirstInputContainer, mlSeedRate, mllWeightLoss;
     private boolean isResultShow = false;
     private boolean isSeedRate = true;
     private boolean isError = false;
@@ -36,6 +46,7 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
 
     private int calculatorType = 0;
     private String categoryName;
+    //public View view;
 
     public CalculatorFragment() {
         // Required empty public constructor
@@ -53,7 +64,12 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        rootView = inflater.inflate(R.layout.fragment_calculator, container, false);
+        //rootView = inflater.inflate(R.layout.fragment_calculator, container, false);
+        rootView = inflater.inflate(R.layout.fragment_calculator_update, container, false);
+
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
 
         Bundle bundle = getArguments();
         if (bundle != null) {
@@ -64,7 +80,6 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         initView(rootView);
 
 
-
         return rootView;
 
     }
@@ -72,11 +87,21 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
 
     private void initView(View rootView) {
 
+       /* Fragment fragment = new CalculatorFragment();
+        MainActivity mainActivity = (MainActivity) getActivity();
+        mainActivity.bottomMenuFragment(fragment);*/
+        // view = rootView.findViewById(R.id.view);
+        //view.setVisibility(View.GONE);
+
         mTvSeedRate = (TextView) rootView.findViewById(R.id.fcl_tvSeed);
         mTvLossWeigth = (TextView) rootView.findViewById(R.id.fcl_tvLossInRate);
         mTvCalculate = (TextView) rootView.findViewById(R.id.fcl_tvCalculate);
         mTvClearAll = (TextView) rootView.findViewById(R.id.fcl_tvClear);
         mTvRestart = (TextView) rootView.findViewById(R.id.fcl_tvRestart);
+        tvTitle = (CustomTextView) rootView.findViewById(R.id.fcl_tvTitle);
+
+        mlSeedRate = (LinearLayout) rootView.findViewById(R.id.llSeedRate);
+        mllWeightLoss = (LinearLayout) rootView.findViewById(R.id.llWeightLoss);
 
         mTvLable1 = (TextView) rootView.findViewById(R.id.fcl_tvLabel1);
         mTvLable2 = (TextView) rootView.findViewById(R.id.fcl_tvLabel2);
@@ -101,6 +126,22 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mLlResultContainer = (LinearLayout) rootView.findViewById(R.id.fcl_llCalResultContainer);
         mLlFirstInputContainer = (LinearLayout) rootView.findViewById(R.id.fcl_llFirstInputContainer);
 
+        mTvLable1.setTypeface(face);
+        mTvLable2.setTypeface(face);
+        mTvLable3.setTypeface(face);
+        mTvLable4.setTypeface(face);
+
+        mEtInput1.setTypeface(face);
+        mEtInput2.setTypeface(face);
+        mEtInput3.setTypeface(face);
+        mEtInput4.setTypeface(face);
+
+        mTvUnit1.setTypeface(face);
+        mTvUnit2.setTypeface(face);
+        mTvUnit3.setTypeface(face);
+
+        tvTitle.setTypeface(face);
+
         mTvSeedRate.setOnClickListener(this);
         mTvLossWeigth.setOnClickListener(this);
         mTvCalculate.setOnClickListener(this);
@@ -119,16 +160,13 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         bgShape1 = (GradientDrawable) getContext().getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner);
         bgShape2 = (GradientDrawable) getContext().getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner);
 
-        if(calculatorType == Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE)
-        {
+        if (calculatorType == Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE) {
             isSeedRate = false;
             clearAllInput();
             mLlResultContainer.setVisibility(View.GONE);
             mLlInputContainer.setVisibility(View.VISIBLE);
             showLossWeightCalc();
-        }
-        else
-        {
+        } else {
             isSeedRate = true;
             clearAllInput();
             mLlResultContainer.setVisibility(View.GONE);
@@ -185,13 +223,18 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mTvLable1.setVisibility(View.VISIBLE);
         mLlFirstInputContainer.setVisibility(View.VISIBLE);
 
-        bgShape1.mutate();
-        bgShape1.setColor(getContext().getResources().getColor(R.color.green_5));
+        // bgShape1.mutate();
+        //  bgShape1.setColor(getContext().getResources().getColor(R.color.green_5));
         mTvSeedRate.setTextColor(getContext().getResources().getColor(R.color.offwhite));
 
-        bgShape2.mutate();
-        bgShape2.setColor(getContext().getResources().getColor(R.color.offwhite));
-        mTvLossWeigth.setTextColor(getContext().getResources().getColor(R.color.green_5));
+        //bgShape2.mutate();
+        // bgShape2.setColor(getContext().getResources().getColor(R.color.offwhite));
+        mTvLossWeigth.setTextColor(getContext().getResources().getColor(R.color.blue_light));
+
+        //layout.setBackgroundResource(R.drawable.background_image);
+        mlSeedRate.setBackgroundResource(R.drawable.round_square_left_top_bottom_corner);
+        mllWeightLoss.setBackgroundResource(R.drawable.round_square_right_top_bottom_corner);
+
 
         mTvLable1.setText(getContext().getResources().getString(R.string.calc_lable_thousand_seed_weight));
         mTvLable2.setText(getContext().getResources().getString(R.string.calc_lable_target_population));
@@ -210,15 +253,20 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mTvLable1.setVisibility(View.GONE);
         mLlFirstInputContainer.setVisibility(View.GONE);
 
-        bgShape1.mutate();
-        bgShape1.setColor(getContext().getResources().getColor(R.color.offwhite));
-        mTvSeedRate.setBackground(bgShape1);
-        mTvSeedRate.setTextColor(getContext().getResources().getColor(R.color.green_5));
+        //bgShape1.mutate();
+        // bgShape1.setColor(getContext().getResources().getColor(R.color.offwhite));
+        // mTvSeedRate.setBackground(bgShape1);
+        mTvSeedRate.setTextColor(getContext().getResources().getColor(R.color.blue_light));
 
-        bgShape2.mutate();
-        bgShape2.setColor(getContext().getResources().getColor(R.color.green_5));
-        mTvLossWeigth.setBackground(bgShape2);
+        //mTvSeedRate.setBackgroundResource(R.drawable.round_square_right_top_bottom_corner);
+
+        //  bgShape2.mutate();
+        //  bgShape2.setColor(getContext().getResources().getColor(R.color.green_5));
+        // mTvLossWeigth.setBackground(bgShape2);
         mTvLossWeigth.setTextColor(getContext().getResources().getColor(R.color.offwhite));
+
+        mllWeightLoss.setBackgroundResource(R.drawable.round_square_left_top_bottom_corner);
+        mlSeedRate.setBackgroundResource(R.drawable.round_square_right_top_bottom_corner);
 
         mTvLable2.setText(getContext().getResources().getString(R.string.calc_label_initial_weight));
         mTvLable3.setText(getContext().getResources().getString(R.string.calc_label_initial_moisture));

@@ -15,16 +15,35 @@ import android.net.NetworkInfo;
 import android.os.Build;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.util.Log;
+import android.view.WindowManager;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.AnalyticsListener;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.gson.Gson;
 import com.pgro.R;
 import com.pgro.app.Constants;
+import com.pgro.fragment.CalculatorFragment;
+import com.pgro.fragment.ProfileFragment;
+import com.pgro.network.ApiConstants;
+import com.pgro.requestVo.LogoutRequestVo;
+import com.pgro.responseVo.LogoutResponseVo;
 import com.pgro.view.LandingActivity;
 import com.pgro.view.LoginActivity;
 import com.pgro.view.MainActivity;
+import com.pgro.view.MyProfileActivity;
 import com.pgro.view.OTPVarificationActivity;
 import com.pgro.view.ResetPasswordactivity;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -130,21 +149,22 @@ public class Utils {
                                 case Constants.DLG_NO_ACTION:
                                     dialog.dismiss();
                                     break;
+
                                 case Constants.DLG_ACTION_MAX_TRY:
                                     //dialog.dismiss();
 //                                    ((Activity)context).finish();
                                     Intent maxtryIntent = new Intent(context, LandingActivity.class);
                                     maxtryIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(maxtryIntent);
-
                                     break;
+
                                 case Constants.DLG_ALREADY_REGISTRATION:
                                     Intent alredyIntent = new Intent(context, LoginActivity.class);
                                     alredyIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(alredyIntent);
                                     ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-
                                     break;
+
                                 case Constants.DLG_ACTION_REGISTRATION_SUCCESS:
                                     Intent registerIntent = new Intent(context, MainActivity.class);
                                     // registerIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -162,6 +182,7 @@ public class Utils {
                                     ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                                     //((Activity) context).finish();
                                     break;
+
                                 case Constants.DLG_ACTION_FORGOT_PASSWORD:
                                     Intent forgotPswIntent = new Intent(context, OTPVarificationActivity.class);
                                     // forgotPswIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -170,12 +191,14 @@ public class Utils {
 
                                     //((Activity) context).finish();
                                     break;
+
                                 case Constants.DLG_ACTION_VERIFY_OTP:
                                     Intent maxTryIntent = new Intent(context, ResetPasswordactivity.class);
                                     context.startActivity(maxTryIntent);
                                     ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                                     //((Activity) context).finish();
                                     break;
+
                                 case Constants.DLG_ACTION_RESET_PASS:
                                     Intent resetIntent = new Intent(context, LoginActivity.class);
                                     resetIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -184,17 +207,32 @@ public class Utils {
                                     //resetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     ((Activity) context).finish();
                                     break;
+
+
                                 case Constants.DLG_ACTION_LOGOUT_USER:
                                     Intent logoutIntent = new Intent(context, LandingActivity.class);
-                                   // logoutIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                    //logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                                     context.startActivity(logoutIntent);
-                                    //((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                                    //resetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                    ((Activity) context).finish();
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+
+                                    //((Activity) context).finish();
                                     break;
 
+                                case Constants.DLG_ACTION_CHANGE_PASSWORD:
+                                    Intent changepasswordIntent = new Intent(context, LandingActivity.class);
+                                    changepasswordIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    //changepasswordIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    context.startActivity(changepasswordIntent);
+                                    //((Activity) context).finish();
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
 
+                                    //FragmentManager fragmentManager = getSupportFragmentManager();
+                                    //replaceFragment(fragmentManager, R.id.fragment_container, myFragment, "MyFragmentTag", true);
+                                    // ((Activity) context).finish();
+                                    /*Fragment fragment = new ProfileFragment();
+                                    MainActivity mainActivity = (MainActivity) context;
+                                    mainActivity.bottomMenuFragment(fragment);*/
+                                    break;
 
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
                                     ((Activity) context).finish();
@@ -217,6 +255,7 @@ public class Utils {
                                     dialog.dismiss();
                                     break;
                                 case Constants.DLG_ACTION_QUIT_APP:
+                                    dialog.dismiss();
                                     ((Activity) context).finish();
                                     break;
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
@@ -232,6 +271,15 @@ public class Utils {
                     })
                     .show();
         }
+    }
+
+    public static void replaceFragment(FragmentManager fragmentManager, int containerViewId, Fragment fragment, String tag, boolean addToBackStack) {
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+        transaction.replace(containerViewId, fragment, tag);
+        if (addToBackStack) {
+            transaction.addToBackStack(tag);
+        }
+        transaction.commit();
     }
 
 
@@ -288,9 +336,8 @@ public class Utils {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.clear();
         editor.apply();
-       // sharedPreferences.edit().clear().commit();// or editor.commit();
+        // sharedPreferences.edit().clear().commit();// or editor.commit();
     }
-    
 
 
     public static double roundDouble(double value, int places) {

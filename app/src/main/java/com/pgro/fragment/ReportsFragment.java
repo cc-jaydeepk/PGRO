@@ -3,8 +3,13 @@ package com.pgro.fragment;
 
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,6 +28,7 @@ import com.pgro.R;
 import com.pgro.adapter.ReportListAdapter;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
+import com.pgro.customview.CustomTextView;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.CreateReportRequestVo;
 import com.pgro.requestVo.GetReportRequestVo;
@@ -36,6 +42,9 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 public class ReportsFragment extends Fragment {
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
 
 
     private static final String TAG = ReportsFragment.class.getSimpleName();
@@ -44,6 +53,7 @@ public class ReportsFragment extends Fragment {
     private ListView mLvReports;
     private ArrayList<CreateReportRequestVo> mReportVoList;
     private ProgressDialog mProgressDialog;
+    public CustomTextView tvTitle;
 
     public ReportsFragment() {
         // Required empty public constructor
@@ -63,6 +73,10 @@ public class ReportsFragment extends Fragment {
         // Inflate the layout for this fragment
         rootView = inflater.inflate(R.layout.fragment_reports, container, false);
 
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
+
         initView(rootView);
 
         return rootView;
@@ -72,19 +86,27 @@ public class ReportsFragment extends Fragment {
     private void initView(View rootView) {
 
         mLvReports = (ListView) rootView.findViewById(R.id.rf_lvCategories);
+        tvTitle = rootView.findViewById(R.id.rf_tvTitle);
+        tvTitle.setTypeface(face);
 
         getData();
-
 
 
         mLvReports.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
-                Intent intent = new Intent(getActivity(), ReportDetailActivity.class);
+               /* Intent intent = new Intent(getActivity(), ReportDetailActivity.class);
                 intent.putExtra("reportVo", mReportVoList.get(position));
                 getActivity().startActivity(intent);
-                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
+                Bundle bundle = new Bundle();
+                bundle.putSerializable("reportVo", mReportVoList.get(position));
+
+                Fragment fragment = new ReportDetailFragment();
+                fragment.setArguments(bundle);
+                changeFragment(fragment);
             }
         });
 
@@ -106,8 +128,7 @@ public class ReportsFragment extends Fragment {
                 if (mReportVoList != null && mReportVoList.size() > 0) {
 
 
-                    for(int i = 0; i< mReportVoList.size(); i++)
-                    {
+                    for (int i = 0; i < mReportVoList.size(); i++) {
                         String newDate = Utils.formateDate(mReportVoList.get(i).getDatetime());
                         mReportVoList.get(i).setDatetime(newDate);
                     }
@@ -142,6 +163,19 @@ public class ReportsFragment extends Fragment {
         }
 
 
+    }
+
+    private void changeFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            fragmentTransaction.commit();
+
+        }
     }
 
     private void fetchDataFromServer() {

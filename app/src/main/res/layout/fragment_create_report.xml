@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".fragment.CreateReportFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtSubmitReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:gravity="center_horizontal"
+            android:text="submit report"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/txtDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center_horizontal"
+            android:text="@string/lorem_ipsum"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            android:textSize="12sp" />
+
+        <ScrollView
+            android:id="@+id/cra_svScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+
+                <!-- <EditText
+                     android:id="@+id/edtName"
+                     android:layout_width="match_parent"
+                     android:layout_height="wrap_content"
+                     android:layout_marginLeft="10dp"
+                     android:layout_marginTop="10dp"
+                     android:layout_marginRight="10dp"
+                     android:layout_marginBottom="10dp"
+                     android:background="@drawable/my_acc_edittext_bg"
+                     android:hint="@string/rg_name"
+                     android:inputType="textPersonName"
+                     android:padding="10dp"
+                     android:textColor="@color/blue_light"
+                     android:textColorHint="@color/hintcolor" />-->
+
+                <Spinner
+                    android:id="@+id/spinner1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:drawable/btn_dropdown"
+                    android:spinnerMode="dropdown"
+                    android:visibility="gone" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg">
+
+                    <Spinner
+                        android:id="@+id/spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="pest"
+                        android:padding="10dp"
+                        android:prompt="@string/spinner_hint"
+                        android:spinnerMode="dropdown"
+                        android:visibility="visible" />
+
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginRight="15dp"
+                        android:src="@drawable/svg_drop_down" />
+
+                </RelativeLayout>
+
+                <!--<Spinner
+                    android:id="@+id/spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:padding="20dp"
+                    android:spinnerMode="dropdown"
+                    android:visibility="visible" />-->
+
+                <!--<LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:padding="10dp">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/autoCompleteTextView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/blue_light"
+                        android:textColorHint="@color/hintcolor"
+                        android:hint="Select Language" />
+                </LinearLayout>-->
+
+                <EditText
+                    android:id="@+id/cra_etFarmName"
+                    style="@style/create_report_edt_style"
+                    android:hint="@string/farm_nm"
+                    android:inputType="text"
+                    android:padding="10dp" />
+
+                <EditText
+                    android:id="@+id/cra_etFieldName"
+                    style="@style/create_report_edt_style"
+                    android:hint="@string/field_nm"
+                    android:inputType="text"
+                    android:padding="10dp" />
+
+                <EditText
+                    android:id="@+id/cra_etEmail"
+                    style="@style/create_report_edt_style"
+                    android:hint="@string/email_to"
+                    android:inputType="text"
+                    android:padding="10dp" />
+
+                <!--<EditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:hint="@string/note"
+                    android:inputType="textMultiLine"
+                    android:maxLines="4"
+                    android:padding="30dp"
+                    android:textColor="@color/blue_light"
+                    android:textColorHint="@color/hintcolor" />-->
+
+                <EditText
+                    android:id="@+id/cra_etNotes"
+                    style="@style/create_report_edt_style"
+                    android:layout_weight="1"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:gravity="top"
+                    android:hint="Notes"
+                    android:inputType="textMultiLine"
+                    android:lines="4"
+                    android:overScrollMode="always"
+                    android:padding="@dimen/calc_individual_input_edittext_padding"
+                    android:scrollbarStyle="insideInset"
+                    android:scrollbars="vertical" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.5"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtLocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="Location"
+                            android:textAllCaps="true"
+                            android:textColor="@color/blue_light"
+                            android:textSize="14sp" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom">
+
+                            <ImageView
+                                android:id="@+id/cra_ivGps"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                android:src="@drawable/svg_gps" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/ctvGPSLocation"
+                                android:layout_width="60dp"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/cra_ivGps"
+                                android:layout_marginTop="@dimen/create_report_edittext_margin_top"
+                                android:gravity="center"
+                                android:text="GPS LOCATION"
+                                android:textColor="@color/report_parms_denom_color"
+                                android:textSize="@dimen/drawer_subtext_size" />
+
+                            <ImageView
+                                android:id="@+id/cra_ivPostCode"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivGps"
+                                android:src="@drawable/svg_post_code" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/ctvEnterPostCode"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/cra_ivPostCode"
+                                android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
+                                android:layout_marginTop="@dimen/create_report_edittext_margin_top"
+                                android:layout_toRightOf="@+id/cra_ivGps"
+                                android:gravity="center"
+                                android:text="ENTER POSTCODE"
+                                android:textColor="@color/report_parms_denom_color"
+                                android:textSize="@dimen/drawer_subtext_size" />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/cra_rlPostCodeDataContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/cra_ivPostCodeDate"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/location" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/cra_tvPostCode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/create_report_postcode_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivPostCodeDate"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="IP17 3RG"
+                                android:textColor="@color/offwhite"
+                                android:textSize="@dimen/content_text_size"
+                                custom_textview:fonttype="regular" />
+
+                        </RelativeLayout>
+
+
+                        <RelativeLayout
+                            android:id="@+id/cra_rlGpsDataContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
+                            android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/cra_ivGpsData"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/ic_gps_small" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/cra_tvGpsDataLatLong"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/create_report_postcode_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivGpsData"
+                                android:ellipsize="end"
+                                android:text="57.1522556,1.15986685"
+                                android:textColor="@color/offwhite"
+                                android:textSize="@dimen/drawer_subtext_size"
+                                custom_textview:fonttype="regular" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/cra_tvGpsDataLocationName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/cra_tvGpsDataLatLong"
+                                android:layout_marginLeft="@dimen/create_report_postcode_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivGpsData"
+                                android:ellipsize="end"
+                                android:text="SAXMUNDHAM, SUBLOCK"
+                                android:textColor="@color/report_parms_denom_color"
+                                android:textSize="@dimen/drawer_subtext_size"
+                                custom_textview:fonttype="regular" />
+
+                        </RelativeLayout>
+
+
+                        <RelativeLayout
+                            android:id="@+id/cra_rlPostCodeInputContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
+                            android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom"
+                            android:background="@color/blue_light"
+                            android:visibility="gone">
+
+                            <EditText
+                                android:id="@+id/cra_etPostCode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginRight="@dimen/create_report_postcode_margin_right"
+                                android:background="@drawable/my_acc_edittext_bg"
+                                android:hint="Postcode"
+                                android:padding="@dimen/calc_individual_input_edittext_padding"
+                                android:singleLine="true"
+                                android:textColor="@color/grey_text" />
+
+                            <ImageView
+                                android:id="@+id/cra_ivPostCodeSubmit"
+                                android:layout_width="@dimen/create_report_postcode_submit_height_width"
+                                android:layout_height="@dimen/create_report_postcode_submit_height_width"
+                                android:layout_below="@+id/cra_etPostCode"
+                                android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
+                                android:layout_marginRight="@dimen/create_report_postcode_submit_margin_right"
+                                android:layout_toLeftOf="@+id/cra_ivPostCodeCancel"
+                                android:src="@drawable/ic_ok" />
+
+                            <ImageView
+                                android:id="@+id/cra_ivPostCodeCancel"
+                                android:layout_width="@dimen/create_report_postcode_submit_height_width"
+                                android:layout_height="@dimen/create_report_postcode_submit_height_width"
+                                android:layout_below="@+id/cra_etPostCode"
+                                android:layout_alignRight="@+id/cra_etPostCode"
+                                android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
+                                android:src="@drawable/ic_cancel" />
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/viewcolor" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.5"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="17dp"
+                            android:text="Add photo"
+                            android:textAllCaps="true"
+                            android:textColor="@color/blue_light"
+                            android:textSize="14sp" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="right">
+
+                            <ImageView
+                                android:id="@+id/cra_ivCamera"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                android:src="@drawable/svg_take_photo" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/ctvTakePhoto"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/cra_ivCamera"
+                                android:layout_marginTop="@dimen/create_report_edittext_margin_top"
+                                android:gravity="center"
+                                android:text="TAKE A PHOTO"
+                                android:textColor="@color/report_parms_denom_color"
+                                android:textSize="@dimen/drawer_subtext_size" />
+
+                            <ImageView
+                                android:id="@+id/cra_ivGallery"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivCamera"
+                                android:src="@drawable/svg_add_photo" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/ctvAddPhoto"
+                                android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/cra_ivGallery"
+                                android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
+                                android:layout_marginTop="@dimen/create_report_edittext_margin_top"
+                                android:layout_toRightOf="@+id/cra_ivCamera"
+                                android:gravity="center"
+                                android:text="ADD A PHOTO"
+                                android:textColor="@color/report_parms_denom_color"
+                                android:textSize="@dimen/drawer_subtext_size" />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/cra_rlImageDataContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/cra_ivPicture"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/create_report_pic_icon_margin_left"
+                                android:src="@drawable/image_slice" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/cra_tvPictureName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/create_report_postcode_margin_left"
+                                android:layout_toRightOf="@+id/cra_ivPicture"
+                                android:ellipsize="end"
+                                android:text="IP17 3RG"
+                                android:textColor="@color/offwhite"
+                                android:textSize="@dimen/content_text_size"
+                                custom_textview:fonttype="regular" />
+
+                        </RelativeLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/viewcolor" />
+
+                <!--<RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp">
+
+                    <EditText
+                        android:id="@+id/edtEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:hint="@string/note"
+                        android:inputType="textEmailAddress"
+                        android:padding="30dp"
+                        android:textColor="@color/blue_light"
+                        android:textColorHint="@color/hintcolor" />
+
+                </RelativeLayout>-->
+
+                <TextView
+                    android:id="@+id/txtAboutCrop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:gravity="center_horizontal"
+                    android:text="Tell us more about the crop"
+                    android:textAllCaps="true"
+                    android:textColor="@color/blue_light"
+                    android:textSize="14sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg">
+
+                    <Spinner
+                        android:id="@+id/soilTypespinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="pest"
+                        android:padding="20dp"
+                        android:prompt="@string/spinner_hint"
+                        android:spinnerMode="dropdown"
+                        android:visibility="visible" />
+
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginRight="15dp"
+                        android:src="@drawable/svg_drop_down" />
+
+                </RelativeLayout>
+
+                <EditText
+                    android:id="@+id/edtSpoilDetail"
+                    style="@style/create_report_edt_style"
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:hint="@string/detail"
+                    android:inputType="textPersonName"
+                    android:padding="10dp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg">
+
+                    <TextView
+                        android:id="@+id/txtDrillDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/drilling_date"
+                        android:padding="10dp"
+                        android:textColor="@color/dark_grey"
+                        android:textColorHint="@color/hintcolor"
+                        android:textSize="@dimen/edittext_text_size" />
+
+                </RelativeLayout>
+
+                <EditText
+                    android:id="@+id/edtDrillDate"
+                    style="@style/create_report_edt_style"
+                    android:hint="@string/drilling_date"
+                    android:inputType="text"
+                    android:padding="10dp"
+                    android:visibility="gone" />
+
+                <EditText
+                    android:id="@+id/edtSpray"
+                    style="@style/create_report_edt_style"
+                    android:layout_weight="1"
+                    android:gravity="top"
+                    android:hint="@string/dates_if_possible"
+                    android:inputType="textMultiLine"
+                    android:lines="4"
+                    android:overScrollMode="always"
+                    android:padding="@dimen/calc_individual_input_edittext_padding"
+                    android:scrollbarStyle="insideInset"
+                    android:scrollbars="vertical" />
+
+                <EditText
+                    android:id="@+id/edtOtherInfo"
+                    style="@style/create_report_edt_style"
+                    android:layout_weight="1"
+                    android:gravity="top"
+                    android:hint="@string/other_info"
+                    android:inputType="textMultiLine"
+                    android:lines="4"
+                    android:overScrollMode="always"
+                    android:padding="@dimen/calc_individual_input_edittext_padding"
+                    android:scrollbarStyle="insideInset"
+                    android:scrollbars="vertical" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/btnCancel"
+                        android:layout_width="@dimen/submit_btn_width"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/register_btn_margin_top"
+                        android:background="@drawable/button_bg_blue"
+                        android:text="Cancel"
+                        android:textAllCaps="true"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/register_btn_text_size" />
+
+                    <Button
+                        android:id="@+id/btnSubmit"
+                        android:layout_width="@dimen/submit_btn_width"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/register_btn_margin_top"
+                        android:background="@drawable/button_backgrund_green"
+                        android:text="Submit"
+                        android:textAllCaps="true"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/register_btn_text_size" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+
+    </LinearLayout>
+
+</RelativeLayout>

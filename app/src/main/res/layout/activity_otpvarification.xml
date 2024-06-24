@@ -16,13 +16,20 @@
             android:id="@+id/relative"
             android:layout_width="match_parent"
             android:layout_height="@dimen/lending_top_image"
-            android:background="@drawable/ic_welcome">
+            android:background="@drawable/ic_logo_image">
 
             <!--<View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/footer_height"
                 android:layout_alignParentBottom="true"
                 android:background="@color/blue_dark" />-->
+
+            <ImageView
+                android:layout_width="@dimen/register_pgro_icon_width"
+                android:layout_height="@dimen/register_pgro_icon_height"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="35dp"
+                android:background="@drawable/ic_pgro" />
 
             <LinearLayout
                 android:layout_width="match_parent"

@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent"
+    android:background="@color/white"
     tools:context="com.pgro.fragment.PeasFragment">
 
     <RelativeLayout
@@ -16,8 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/screen_title_margin_top"
-            android:text="@string/my_reports"
-            custom_textview:fonttype="light" />
+            android:text="@string/my_reports" />
 
         <com.pgro.customview.CustomTextView
             android:id="@+id/rf_tvTitleDescription"
@@ -32,17 +31,20 @@
             android:text="@string/report_list_title_desc"
             android:textColor="@color/description_text_color"
             android:textSize="@dimen/drawer_subtext_size"
+            android:visibility="gone"
             custom_textview:fonttype="regular" />
 
         <ListView
             android:id="@+id/rf_lvCategories"
-            android:layout_width="@dimen/screen_content_width"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/rf_tvTitleDescription"
             android:layout_centerHorizontal="true"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="@dimen/footer_height"
+            android:layout_marginLeft="20dp"
             android:layout_marginTop="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="@dimen/footer_height"
             android:divider="@null"
             android:scrollbars="none" />
     </RelativeLayout>

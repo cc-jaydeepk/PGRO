@@ -14,6 +14,7 @@ import android.preference.PreferenceManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -74,7 +75,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
         mBtnLogin.setTypeface(face);
         mBtnCancel.setTypeface(face);
-        mTxtLogin.setTypeface(faceRegular);
+        mTxtLogin.setTypeface(face);
         mEdtEMail.setTypeface(face);
         mEdtPassword.setTypeface(face);
         textForgotPassword.setTypeface(face);
@@ -117,6 +118,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                 mEdtPassword.setError(getString(R.string.password_length));
                 mEdtPassword.requestFocus();
             } else {
+                mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
+                mProgressDialog.setCancelable(false);
+                getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                mProgressDialog.show();
                 loginUser();
             }
 
@@ -133,9 +138,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     private void loginUser() {
         if (Utils.isNetworkAvailable(LoginActivity.this)) {
 
-            //mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
-            // mProgressDialog.setCancelable(false);
-            // mProgressDialog.show();
+            mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
+            mProgressDialog.setCancelable(false);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+            mProgressDialog.show();
 
             loginUserWS();
 
@@ -196,6 +202,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                     @Override
                     public void onResponse(JSONObject response) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
@@ -236,6 +243,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                         Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                         Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(mContext, getString(R.string.login_title), error.getMessage(), false, Constants.DLG_NO_ACTION, true);

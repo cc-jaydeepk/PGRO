@@ -1,19 +1,25 @@
 package com.pgro.view;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import android.provider.Settings;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -71,12 +77,12 @@ import java.util.ArrayList;
 public class MainActivity extends BaseActivity implements View.OnClickListener {
 
     private static final String TAG = RegistrationActivity.class.getSimpleName();
-    private Context mContext;
+    private static Context mContext;
     private SlidingMenu slidingmenu;
     private ImageView ivDrawer, ivSettings, ivSearch, mIvHelp;
     private boolean isSecondaryMenuOpen = false;
     private LinearLayout mllPeas, mllIntroduction, mllFieldBeans, mllVining, mllPulses, mllLegumes, mllBeanSeedFly, mllPests, mllGrowhtStage, mllCalculator, mllReports, mllLogout, mllCheckUpdate;
-    private ProgressDialog mProgressDialog;
+    public static ProgressDialog mProgressDialog;
     private CategoryDao categoryDao;
     private CombiningPeasDao combiningPeasDao;
     private FieldBeansDao fieldBeansDao;
@@ -87,8 +93,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
     public String deviceId;
 
-    public ImageView mIcMenuProfile, mIcMenuNotes, mIcMenuHome;
+    public ImageView mIcMenuProfile, mIcMenuNotes, mIcMenuHome, mIcMenuCalculator;
     public TextView mLlMenuTxtLogout;
+    public static ProgressDialog progressDialog;
 
 
     @Override
@@ -120,6 +127,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
 
         mIcMenuProfile = findViewById(R.id.icMenuProfile);
+        mIcMenuCalculator = findViewById(R.id.icMenuCalculator);
         mIcMenuNotes = findViewById(R.id.icMenuNotes);
         mIcMenuHome = findViewById(R.id.icMenuHome);
 
@@ -274,12 +282,34 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                     Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
                 } else {
-                    Fragment fragment = new ProfileFragment();
-                    bottomMenuFragment(fragment);
+                    /*Fragment fragment = new ProfileFragment();
+                    bottomMenuFragment(fragment);*/
+                    Intent intent = new Intent(MainActivity.this, MyProfileActivity.class);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                 }
 
             }
         });
+
+        mIcMenuCalculator.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(mContext, "Work in progress", Toast.LENGTH_LONG).show();
+                /*if (userId == 0) {
+                    //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                    Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    *//*Fragment fragment = new ProfileFragment();
+                    bottomMenuFragment(fragment);*//*
+                    Intent intent = new Intent(MainActivity.this, MyProfileActivity.class);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                }*/
+
+            }
+        });
+
 
         mIcMenuNotes.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -304,7 +334,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
     }
 
-    private void bottomMenuFragment(Fragment fragment) {
+    public void bottomMenuFragment(Fragment fragment) {
         if (fragment != null) {
 
             FragmentManager fragmentManager = getSupportFragmentManager();
@@ -326,11 +356,14 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 FragmentManager fragmentManager = getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
-                fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+//                fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+                /*for(int i = 0; i < fragmentManager.getBackStackEntryCount(); ++i) {
+                    fragmentManager.popBackStack();
+                }*/
 
                 fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, 0, 0);
                 fragmentTransaction.replace(R.id.container_body, fragment);
-                fragmentTransaction.addToBackStack("Home");
+                //fragmentTransaction.addToBackStack("Home");
                 fragmentTransaction.commit();
             } else {
                 FragmentManager fragmentManager = getSupportFragmentManager();
@@ -384,7 +417,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 }
             } else {
 
-                Fragment fragment = new HomeUpdateFragment();
+                /*Fragment fragment = new HomeUpdateFragment();
                 FragmentManager fragmentManager = getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
@@ -393,7 +426,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, 0, 0);
                 fragmentTransaction.replace(R.id.container_body, fragment);
                 fragmentTransaction.addToBackStack("Home");
-                fragmentTransaction.commit();
+                fragmentTransaction.commit();*/
+                getSupportFragmentManager().popBackStack();
             }
         }
 
@@ -475,7 +509,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             case R.id.llmenuItemLogout:
                 String textStatus = mLlMenuTxtLogout.getText().toString();
                 if (textStatus.equalsIgnoreCase("Logout")) {
-                    logoutWS();
+
+                    showProgressDialog();
+
                 } else {
                     Intent searchIntent = new Intent(MainActivity.this, LandingActivity.class);
                     startActivity(searchIntent);
@@ -483,7 +519,6 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                 }
 
-                //logoutWS();
                 // Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                 break;
 
@@ -508,7 +543,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
         LogoutRequestVo logoutVo = new LogoutRequestVo();
 
-        String storedAuthToken = Utils.readStringFromSharedPref(MainActivity.this, Constants.KEY_AUTH_TOKEN, "");
+        String storedAuthToken = Utils.readStringFromSharedPref((Activity) mContext, Constants.KEY_AUTH_TOKEN, "");
 
         //logoutVo.setName(mEdtName.getText().toString().trim());
         logoutVo.setAuthToken(storedAuthToken);
@@ -527,7 +562,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_LOGOUT_USER)
                 .addJSONObjectBody(logoutUserJson)
                 .addHeaders(ApiConstants.KEY_AUH_TOKEN, storedAuthToken)
-                .setTag(this)
+                .setTag(mContext)
                 .setPriority(Priority.MEDIUM)
                 .build()
                 .setAnalyticsListener(new AnalyticsListener() {
@@ -545,12 +580,10 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         Log.d(TAG, "onResponse object : " + response.toString());
 
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
-                        /*Gson gson = new Gson();
-                        RegisterResponseVo registerResponseVo;
-                        registerResponseVo = gson.fromJson(response.toString(), RegisterResponseVo.class);*/
 
                         Gson gson = new Gson();
                         LogoutResponseVo logoutResponseVo;
@@ -559,37 +592,32 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         try {
                             if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
 
-                                /*Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_ID, registerResponseVo.getUser().getId());
+                                Utils.clearAllPreferences(mContext);
+                                //showProgressDialog(MainActivity.this, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_CLOSE_APP, true);
 
-                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAILME, registerResponseVo.getUser().getEmail_me());
-                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_CALLME, registerResponseVo.getUser().getCall_me());
-                                Utils.writeIntToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_TEXTME, registerResponseVo.getUser().getText_me());
-
-                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_AUTH_TOKEN, registerResponseVo.getAuthToken());
-                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_NAME, registerResponseVo.getUser().getName());
-                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_USER_EMAIL, registerResponseVo.getUser().getEmail());
-                                Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_PHONE_NO, registerResponseVo.getUser().getPhone());
-                                Utils.writeBoolToSharedPref(RegisterUpdateActivity.this, Constants.KEY_IS_REGISTERD, true);*/
-
-                                Utils.clearAllPreferences(MainActivity.this);
+                                // Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
                                 Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
                             } else if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
 
-                                Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                                Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
                         }
-
 
                     }
 
                     @Override
                     public void onError(ANError error) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
-                        Utils.showDialog(mContext, getString(R.string.logout_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (progressDialog != null && progressDialog.isShowing()) {
+                            progressDialog.dismiss();
+                        }
+                        Utils.showDialog(mContext, mContext.getString(R.string.logout_title), mContext.getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
 
                         if (error.getErrorCode() != 0) {
                             // received ANError from server
@@ -610,6 +638,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             mProgressDialog = Utils.showProgressDialog(MainActivity.this, getString(R.string.app_name), getString(R.string.updating_data));
 
             mProgressDialog.setCancelable(false);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
             mProgressDialog.show();
 
             fetchDataFromServer();
@@ -681,6 +710,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         Log.d(TAG, "onResponse object : " + response.toString());
 
                         if (mContext != null && mProgressDialog != null && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
@@ -691,6 +721,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     @Override
                     public void onError(ANError error) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
@@ -878,6 +909,37 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             values[0] = pValues[0];
             values[1] = pValues[1];
         }
+    }
+
+    private void showProgressDialog() {
+        // Inflate the custom layout/view
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.progress_dialog, null);
+
+        // Build the dialog
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(dialogView)
+                .setCancelable(false)
+                .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        // Handle the Yes button action
+                        mProgressDialog = Utils.showProgressDialog(mContext, getString(R.string.app_name), getString(R.string.submitting));
+                        mProgressDialog.setCancelable(false);
+                        getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                        mProgressDialog.show();
+                        logoutWS();
+                    }
+                })
+                .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        // Handle the No button action
+                        dialog.dismiss();
+                    }
+                });
+
+        // Create and show the dialog
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
 

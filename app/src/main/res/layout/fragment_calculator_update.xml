@@ -1,0 +1,369 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context="com.pgro.fragment.CalculatorFragment">
+
+    <com.pgro.customview.CustomTextView
+        android:id="@+id/fcl_tvTitle"
+        style="@style/crop_monitor_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/screen_title_margin_top"
+        android:gravity="center_horizontal"
+        android:text="@string/calculator" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/screen_content_margin_top"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:scrollbars="none">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="17dp"
+            android:layout_marginRight="17dp">
+
+            <LinearLayout
+                android:id="@+id/fcl_llCalChoiceContainer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/calc_choice_section_height"
+                android:layout_centerHorizontal="true"
+                android:orientation="horizontal"
+                android:weightSum="1">
+
+                <LinearLayout
+                    android:id="@+id/llSeedRate"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:background="@drawable/round_square_left_top_bottom_corner">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvSeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingLeft="@dimen/screen_padding_left_right"
+                        android:text="@string/calc_seed_rate"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/calc_button_seed_text_size"
+                        custom_textview:fonttype="bold" />
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/llWeightLoss"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:background="@drawable/round_square_right_top_bottom_corner">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvLossInRate"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/calc_loss_weigth"
+                        android:textColor="@color/blue_light"
+                        android:textSize="@dimen/calc_button_seed_text_size"
+                        custom_textview:fonttype="bold" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/fcl_llCalcInputContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/fcl_llCalChoiceContainer"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/calc_input_container_margin_top"
+                android:orientation="vertical">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvLabel1"
+                        style="@style/text_type_style"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="center_vertical|left"
+                        android:text="@string/calc_lable_thousand_seed_weight" />
+
+                    <LinearLayout
+                        android:id="@+id/fcl_llFirstInputContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/calc_individual_input_height"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <EditText
+                            android:id="@+id/fcl_etInput1"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/my_acc_edittext_bg"
+                            android:inputType="numberDecimal"
+                            android:padding="@dimen/calc_individual_input_edittext_padding"
+                            android:textColor="@color/dark_grey" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.2"
+                            android:gravity="center"
+                            android:text="Sq/m"
+                            android:textColor="@color/grey_text"
+                            android:textSize="@dimen/calc_button_seed_text_size"
+                            android:visibility="gone"
+                            custom_textview:fonttype="regular" />
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/calc_individual_input_margin_top"
+                    android:orientation="horizontal">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvLabel2"
+                        style="@style/text_type_style"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="center_vertical|left"
+                        android:text="@string/calc_lable_target_population" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/calc_individual_input_height"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <EditText
+                            android:id="@+id/fcl_etInput2"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:background="@android:color/transparent"
+                            android:inputType="numberDecimal"
+                            android:padding="@dimen/calc_individual_input_edittext_padding"
+                            android:textColor="@color/dark_grey" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/fcl_tvUnit1"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.3"
+                            android:gravity="center"
+                            android:text="Sq/m"
+                            android:textColor="@color/gray_100"
+                            android:textSize="@dimen/calc_input_unit_text_size"
+                            custom_textview:fonttype="regular" />
+
+
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/calc_individual_input_margin_top"
+                    android:orientation="horizontal">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvLabel3"
+                        style="@style/text_type_style"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="center_vertical|left"
+                        android:text="@string/calc_lable_germination" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/calc_individual_input_height"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <EditText
+                            android:id="@+id/fcl_etInput3"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.8"
+                            android:background="@android:color/transparent"
+                            android:inputType="numberDecimal"
+                            android:padding="@dimen/calc_individual_input_edittext_padding"
+                            android:textColor="@color/dark_grey" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/fcl_tvUnit2"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.2"
+                            android:gravity="center"
+                            android:text="%"
+                            android:textColor="@color/gray_100"
+                            android:textSize="@dimen/calc_input_unit_text_size"
+                            custom_textview:fonttype="regular" />
+
+
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/fcl_llForthParamContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/calc_individual_input_margin_top"
+                    android:orientation="horizontal">
+
+                    <com.pgro.customview.CustomTextView
+                        android:id="@+id/fcl_tvLabel4"
+                        style="@style/text_type_style"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="center_vertical|left"
+                        android:text="@string/calc_label_field_losses" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/calc_individual_input_height"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <EditText
+                            android:id="@+id/fcl_etInput4"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.8"
+                            android:background="@android:color/transparent"
+                            android:inputType="numberDecimal"
+                            android:padding="@dimen/calc_individual_input_edittext_padding"
+                            android:textColor="@color/dark_grey" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/fcl_tvUnit3"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.2"
+                            android:gravity="center"
+                            android:text="%"
+                            android:textColor="@color/gray_100"
+                            android:textSize="@dimen/calc_input_unit_text_size"
+                            custom_textview:fonttype="regular" />
+
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvCalculate"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/calc_button_calculate_height"
+                    android:layout_marginTop="@dimen/calc_button_calculate_margin_top"
+                    android:background="@drawable/button_backgrund_green"
+                    android:gravity="center"
+                    android:text="@string/calculate_btn"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/calc_button_calculate_text_size"
+                    custom_textview:fonttype="regular" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvClear"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/calc_button_calculate_height"
+                    android:layout_marginTop="@dimen/calc_button_clear_margin_top"
+                    android:gravity="center"
+                    android:text="@string/calc_clear_all_btn"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/calc_button_calculate_text_size"
+                    custom_textview:fonttype="regular" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/fcl_llCalResultContainer"
+                android:layout_width="@dimen/calc_choice_section_width"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/fcl_llCalChoiceContainer"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/calc_input_container_margin_top"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:weightSum="1">
+
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvFormulaeLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="10,000 x 20 sqm / 300%"
+                    android:textColor="@color/calc_params_title_text_color"
+                    android:textSize="@dimen/calc_button_seed_text_size"
+                    custom_textview:fonttype="regular" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvResultLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/calc_button_calculate_margin_top"
+                    android:gravity="center"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/calc_button_seed_text_size"
+                    custom_textview:fonttype="regular" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvResult"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/calc_button_clear_margin_top"
+                    android:gravity="center"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/calc_result_text_size"
+                    custom_textview:fonttype="light" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/fcl_tvRestart"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/calc_button_calculate_height"
+                    android:layout_marginTop="@dimen/calc_button_calculate_margin_top"
+                    android:background="@drawable/button_backgrund_green"
+                    android:gravity="center"
+                    android:text="@string/calc_btn_restart"
+                    android:textColor="@color/offwhite"
+                    android:textSize="@dimen/calc_button_calculate_text_size"
+                    custom_textview:fonttype="regular" />
+            </LinearLayout>
+
+        </RelativeLayout>
+    </ScrollView>
+</FrameLayout>

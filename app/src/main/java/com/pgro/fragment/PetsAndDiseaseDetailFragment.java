@@ -1,9 +1,13 @@
 package com.pgro.fragment;
 
 import android.content.Intent;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -11,7 +15,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
@@ -27,13 +33,19 @@ import com.pgro.view.PestsAndDiseaseDetailActivity;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Locale;
 
 
 public class PetsAndDiseaseDetailFragment extends Fragment {
+    private Typeface face = null;
+    private Typeface faceRegular = null;
+    private Typeface faceBold = null;
+
 
     private WebView mWvCmsDisplay;
     private ImageView ivBack, ivPestImage, ivGallery, ivHelp;
-    private TextView mTvTitle, mTvCreateReport;
+    private TextView mTvTitle, mtvCategoryName, mtvCreateReport;
+    public RelativeLayout mTvCreateReport;
     private String mTitle = "";
     private String description = "";
     private String imageUrls = "";
@@ -43,6 +55,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
     private String cropType = "";
     private String pestOrDisease = "";
     private String mAnalyticsTitle = "";
+    String storedCategoryNam;
 
 
     @Override
@@ -68,6 +81,12 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         }*/
 
+        face = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
+
+        storedCategoryNam = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, "");
+
         Bundle bundle = getArguments();
         if (bundle != null) {
             /*categoryId = bundle.getInt("categoryId", -1); // Default value is -1 if the key doesn't exist
@@ -79,9 +98,10 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
             cropType = bundle.getString("cropType");
             pestOrDisease = bundle.getString("pestOrDisease");
             mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
+
         }
 
-        //Log.e(TAG, "onCreateView: "+ mTitle );
+        Log.e("cropType", "onCreateView: " + cropType);
 
         initView(rootView);
 
@@ -90,11 +110,11 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
     private void initView(View rootView) {
         options = new DisplayImageOptions.Builder()
-                .showImageForEmptyUri(R.drawable.ic_pgro_small)
-                .showImageOnFail(R.drawable.ic_pgro_small)
+                .showImageForEmptyUri(R.drawable.iv_default_img)
+                .showImageOnFail(R.drawable.iv_default_img)
                 .cacheInMemory(true)
                 .cacheOnDisk(true)
-                .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
+                .imageScaleType(ImageScaleType.IN_SAMPLE_INT)
                 .considerExifParams(true)
                 .build();
 
@@ -102,13 +122,20 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         ivBack = (ImageView) rootView.findViewById(R.id.ahl_ivBack);
         ivHelp = (ImageView) rootView.findViewById(R.id.pdda_ivHelp);
-        mTvTitle = (TextView) rootView.findViewById(R.id.pdda_tvTitle);
+        mTvTitle = (TextView) rootView.findViewById(R.id.pdda_tvTitle1);
+        mtvCategoryName = (TextView) rootView.findViewById(R.id.pdda_tvCategoryName);
         mWvCmsDisplay = (WebView) rootView.findViewById(R.id.pdda_wvContent);
         ivPestImage = (ImageView) rootView.findViewById(R.id.pdda_ivPestImage);
         ivGallery = (ImageView) rootView.findViewById(R.id.pdda_ivGallery);
-        mTvCreateReport = (TextView) rootView.findViewById(R.id.pdda_tvCreateReport);
+        mTvCreateReport = (RelativeLayout) rootView.findViewById(R.id.pdda_tvCreateReport);
+        mtvCreateReport = rootView.findViewById(R.id.tctCreateReport);
+
+        mTvTitle.setTypeface(face);
+        mtvCategoryName.setTypeface(face);
+        mtvCreateReport.setTypeface(face);
 
         mTvTitle.setText(mTitle.toUpperCase());
+        mtvCategoryName.setText(storedCategoryNam.toUpperCase());
        /* ivBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -145,17 +172,28 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
         mTvCreateReport.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), CreateReportActivity.class);
+               /* Intent intent = new Intent(getActivity(), CreateReportActivity.class);
                 intent.putExtra("title", mTitle);
                 intent.putExtra("cropType", cropType);
                 intent.putExtra("pestOrDisease", pestOrDisease);
                 startActivity(intent);
-                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
+
+                Bundle bundle = new Bundle();
+                bundle.putString("title", mTitle);
+                bundle.putString("cropType", cropType);
+                bundle.putString("pestOrDisease", pestOrDisease);
+
+                Fragment fragment = new CreateReportFragment();
+                fragment.setArguments(bundle);
+                changeFragment(fragment);
             }
         });
 
         final WebSettings webSettings = mWvCmsDisplay.getSettings();
         float fontSize = getResources().getDimension(R.dimen.drawer_subtext_size);
+        // String color = String.valueOf(getResources().getColor(R.color.blue_light));
         webSettings.setDefaultFontSize((int) fontSize);
 
         webSettings.setRenderPriority(WebSettings.RenderPriority.HIGH);
@@ -170,11 +208,38 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
         mWvCmsDisplay.getSettings().setLoadsImagesAutomatically(true);
         mWvCmsDisplay.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
 
+        mWvCmsDisplay.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Inject JavaScript to change text color
+                /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                    mWvCmsDisplay.evaluateJavascript("document.getElementById('text').style.color = 'blue';", null);
+                }*/
+                view.loadUrl(
+                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\");"
+                );
+            }
+        });
+
 
         mWvCmsDisplay.loadDataWithBaseURL(null, description, "text/html", "UTF-8", null);
 
         if (imageList != null && imageList.size() > 0)
             ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+    }
+
+    private void changeFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            // getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            fragmentTransaction.commit();
+
+        }
     }
 
     private void setData() {

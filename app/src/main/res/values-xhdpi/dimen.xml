@@ -79,7 +79,7 @@
     <dimen name="calc_individual_input_edittext_padding">10dp</dimen>
     <dimen name="calc_input_unit_text_size">16sp</dimen>
     <dimen name="calc_button_calculate_height">50dp</dimen>
-    <dimen name="calc_button_calculate_margin_top">40dp</dimen>
+    <dimen name="calc_button_calculate_margin_top">30dp</dimen>
     <dimen name="calc_button_calculate_text_size">20sp</dimen>
     <dimen name="calc_button_clear_margin_top">10dp</dimen>
     <dimen name="calc_result_text_size">78sp</dimen>

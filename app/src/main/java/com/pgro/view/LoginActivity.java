@@ -235,6 +235,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                                 //Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                             } else if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                                    mProgressDialog.dismiss();
+                                }
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
                         } catch (Exception e) {

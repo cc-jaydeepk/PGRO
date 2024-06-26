@@ -65,6 +65,12 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
     }
 
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        finish();
+    }
+
     private void initView() {
         textForgotPassword = findViewById(R.id.txtForgotPsw);
         mEdtEMail = findViewById(R.id.edtEmail);

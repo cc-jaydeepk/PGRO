@@ -84,6 +84,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging:20.0.1'
     implementation 'com.google.firebase:firebase-core:17.2.1'
     implementation 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
+//    implementation 'com.github.nostra13:Android-Universal-Image-Loader:f6a9615868482672c3630cb7db6dcf43391e80de'
     implementation 'com.google.android.gms:play-services-location:17.0.0'
     implementation 'com.squareup.okhttp3:okhttp:3.12.0'
     implementation 'com.github.bumptech.glide:glide:4.11.0'

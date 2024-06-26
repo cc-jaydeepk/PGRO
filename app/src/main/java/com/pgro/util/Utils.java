@@ -15,7 +15,9 @@ import android.net.NetworkInfo;
 import android.os.Build;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
@@ -29,6 +31,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
 import com.pgro.R;
+import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.fragment.CalculatorFragment;
 import com.pgro.fragment.ProfileFragment;
@@ -235,7 +238,8 @@ public class Utils {
                                     break;
 
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
-                                    ((Activity) context).finish();
+//                                    ((Activity) context).finish();
+                                    ((BaseActivity) context).getSupportFragmentManager().popBackStack();
                                     break;
 
                             }
@@ -259,7 +263,8 @@ public class Utils {
                                     ((Activity) context).finish();
                                     break;
                                 case Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS:
-                                    ((Activity) context).finish();
+//                                    ((Activity) context).finish();
+                                    ((BaseActivity) context).getSupportFragmentManager().popBackStack();
                                     break;
                             }
                         }

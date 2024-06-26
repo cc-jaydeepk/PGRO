@@ -71,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:text="@string/growing_guide"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     custom_textview:fonttype="light" />
             </LinearLayout>
 

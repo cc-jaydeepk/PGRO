@@ -233,7 +233,7 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
 
         //layout.setBackgroundResource(R.drawable.background_image);
         mlSeedRate.setBackgroundResource(R.drawable.round_square_left_top_bottom_corner);
-        mllWeightLoss.setBackgroundResource(R.drawable.round_square_right_top_bottom_corner);
+        mllWeightLoss.setBackgroundResource(R.drawable.round_square_corner_bg);
 
 
         mTvLable1.setText(getContext().getResources().getString(R.string.calc_lable_thousand_seed_weight));
@@ -266,7 +266,7 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mTvLossWeigth.setTextColor(getContext().getResources().getColor(R.color.offwhite));
 
         mllWeightLoss.setBackgroundResource(R.drawable.round_square_left_top_bottom_corner);
-        mlSeedRate.setBackgroundResource(R.drawable.round_square_right_top_bottom_corner);
+        mlSeedRate.setBackgroundResource(R.drawable.round_square_corner_bg);
 
         mTvLable2.setText(getContext().getResources().getString(R.string.calc_label_initial_weight));
         mTvLable3.setText(getContext().getResources().getString(R.string.calc_label_initial_moisture));

@@ -1,6 +1,7 @@
 package com.pgro.fragment;
 
 import static android.app.Activity.RESULT_CANCELED;
+import static android.app.Activity.RESULT_OK;
 
 import android.Manifest;
 import android.app.Activity;
@@ -39,10 +40,8 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -65,26 +64,32 @@ import com.google.android.gms.location.LocationServices;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.pgro.R;
-import com.pgro.app.BaseActivity;
+import com.pgro.adapter.CustomAdapter;
+import com.pgro.adapter.SoilTypeAdapter;
 import com.pgro.app.Constants;
 import com.pgro.customview.CustomTextView;
+import com.pgro.dao.CategoryDao;
+import com.pgro.dao.SoilTypeDao;
+import com.pgro.dataBean.CategoryVo;
+import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.CreateReportRequestVo;
 import com.pgro.responseVo.BaseResponseVo;
 import com.pgro.util.Utils;
-import com.pgro.view.CreateReportActivity;
 
 import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 
@@ -101,6 +106,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     private boolean isGpsEnabled = false;
     private final int MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION = 112;
     private final int MY_PERMISSIONS_REQUEST_CAMERA_ACCESS = 113;
+    private static final int REQUEST_CAMERA_PERMISSION = 200;
+    private static final int REQUEST_IMAGE_CAPTURE = 1;
+    private Uri photoURI;
     private GoogleApiClient mGoogleApiClient;
     private LocationRequest mLocationRequest;
     private double currentLatitude = 0.0;
@@ -125,15 +133,22 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     public CustomTextView mCtvGPSLocation, mCtvEnterPostCode, mCtvTakePhoto, mCtvAddPhoto;
     public Button mBtnSubmit;
     private ImageView ivGps, ivPostLocation, ivCamera, ivGallery, ivPostCodeSubmit, ivPostCodeCancel;
+    public ImageView ivPicture;
     private RelativeLayout rlPostCodeDataContainer, rlGpsDataContainer, rlPictureDataContainer, rlPostCodeInputContainer;
     private TextView tvLatLong, tvLocationName, tvPostCode;
-    public Spinner spinner;
+    public Spinner spinner, mSpinnercroptop, mSoilTypeSpinner;
     private ScrollView scrollView;
+    public ArrayList<CategoryVo> mCategoryList;
+    public ArrayList<SoilTypeVo> mSoilTypeList;
+    private CategoryDao categoryDao;
+    private SoilTypeDao soilTypeDao;
 
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        categoryDao = new CategoryDao(getActivity());
+        soilTypeDao = new SoilTypeDao(getActivity());
 
     }
 
@@ -171,12 +186,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
         isTab = getResources().getBoolean(R.bool.isTablet);
 
-        if (isTab)
-        {
+        if (isTab) {
             getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-        }
-        else
-        {
+        } else {
             getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         }
 
@@ -209,6 +221,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         etPostCode = (EditText) rootView.findViewById(R.id.cra_etPostCode);
         tvPostCode = (TextView) rootView.findViewById(R.id.cra_tvPostCode);
         tvPictureName = (TextView) rootView.findViewById(R.id.cra_tvPictureName);
+        ivPicture = (ImageView) rootView.findViewById(R.id.cra_ivPicture);
 
         mCtvEnterPostCode = rootView.findViewById(R.id.ctvEnterPostCode);
         mCtvGPSLocation = rootView.findViewById(R.id.ctvGPSLocation);
@@ -223,6 +236,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         ivPostCodeCancel = (ImageView) rootView.findViewById(R.id.cra_ivPostCodeCancel);
 
         spinner = rootView.findViewById(R.id.spinner);
+        mSpinnercroptop = rootView.findViewById(R.id.spinnercroptop);
+        mSoilTypeSpinner = rootView.findViewById(R.id.soilTypeSpinner);
+
 
         etPostCode.setHintTextColor(getResources().getColor(R.color.grey_text));
 
@@ -245,7 +261,6 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mCtvEnterPostCode.setTypeface(face);
         mCtvTakePhoto.setTypeface(face);
         mCtvAddPhoto.setTypeface(face);
-
 
 
         rlGpsDataContainer.setOnTouchListener(new View.OnTouchListener() {
@@ -323,10 +338,13 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             }
         });
 
-        List<String> items = new ArrayList<>();
+       /* List<String> items = new ArrayList<>();
         items.add("Select an item"); // Hint or first item
         items.add("Pest");
-        items.add("Disease");
+        items.add("Disease");*/
+
+        setData();
+        setSoilType();
 
 
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(),
@@ -335,12 +353,56 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         spinner.setAdapter(adapter);
         spinner.setSelection(0);
 
+        CustomAdapter adapterList = new CustomAdapter(getActivity(),
+                R.layout.simple_spinner_dropdown_item, R.id.title, mCategoryList);
+        mSpinnercroptop.setAdapter(adapterList);
+        mSpinnercroptop.setSelection(0);
+
+        SoilTypeAdapter soilTypeAdapter = new SoilTypeAdapter(getActivity(),
+                R.layout.simple_spinner_dropdown_item, R.id.title, mSoilTypeList);
+        mSoilTypeSpinner.setAdapter(soilTypeAdapter);
+        mSoilTypeSpinner.setSelection(0);
+
 
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selectedItem = parent.getItemAtPosition(position).toString();
-                Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
+                //Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Another interface callback
+            }
+        });
+
+        mSpinnercroptop.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedItem = parent.getItemAtPosition(position).toString();
+                //Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Another interface callback
+            }
+        });
+
+        mSoilTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                SoilTypeVo selectedItem = (SoilTypeVo)parent.getItemAtPosition(position);
+                //Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
+                if(selectedItem.getmCategoryName().toLowerCase().contains("other"))
+                {
+                    mEdtSpoilDetail.setEnabled(true);
+                }
+                else
+                {
+                    mEdtSpoilDetail.setEnabled(false);
+                }
             }
 
             @Override
@@ -363,6 +425,24 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     }
 
+    private void setData() {
+
+        mCategoryList = new ArrayList<>();
+        mCategoryList = categoryDao.getAllCryptoCategories();
+        Log.e(TAG, "setData: " + mCategoryList.size());
+
+    }
+
+    private void setSoilType() {
+
+        mSoilTypeList = new ArrayList<>();
+
+        //mCategoryList = categoryDao.getCategoryParentIDVo(Constants.GROWTH_STAGE_CATEGORY_ID);
+        //mCategoryList = categoryDao.getCryptoCategories(Constants.CRYPTO_CATEGORY_ID);
+        mSoilTypeList = soilTypeDao.getAllSoilTypes();
+
+    }
+
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
@@ -382,11 +462,20 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
             case R.id.cra_ivCamera:
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(getActivity(),
+                            new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                            REQUEST_CAMERA_PERMISSION);
+                } else {
+                    openCameraUpdate();
+                }
+
+                /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     checkCameraPermission();
                 } else {
                     openCamera();
-                }
+                }*/
                 break;
 
             case R.id.cra_ivGallery:
@@ -493,6 +582,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 }, year, month, day);
 
         // Show DatePickerDialog
+        datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
         datePickerDialog.show();
     }
 
@@ -513,9 +603,10 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             } else if (etNotes.getText().toString().trim().equalsIgnoreCase("")) {
                 etNotes.setError(getString(R.string.enter_notes));
                 etNotes.requestFocus();
-            }else if (rlGpsDataContainer.getVisibility() != View.VISIBLE && rlPostCodeDataContainer.getVisibility() != View.VISIBLE) {
+            } else if (rlGpsDataContainer.getVisibility() != View.VISIBLE && rlPostCodeDataContainer.getVisibility() != View.VISIBLE) {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.provide_gps_or_postcode), false, Constants.DLG_NO_ACTION, true);
             } else if (rlPictureDataContainer.getVisibility() != View.VISIBLE) {
+                // DENISHA
                 Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.capture_or_add_picture), false, Constants.DLG_NO_ACTION, true);
             } else {
                 uploadData();
@@ -527,6 +618,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             }*/
 
         } catch (Exception e) {
+            e.printStackTrace();
             // Log.d(TAG, "validation = " + e.getMessage());
         }
     }
@@ -567,13 +659,40 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             createReportRequestVo.setDeviceType(Constants.IS_PHONE);
         }
 
+        String selectedCropValue = mSpinnercroptop.getSelectedItem().toString();
+        String selectedDieaseValue = spinner.getSelectedItem().toString();
+        String selectSoilTypeText = "";
+        String selectSoilTypeID = "";
+        if(mSoilTypeSpinner.getSelectedItem()!=null)
+        {
+            selectSoilTypeID = ""+((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getId();
+            if(((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other"))
+            {
+                selectSoilTypeText = mEdtSpoilDetail.getText().toString();
+            }
+        }
+
         createReportRequestVo.setFarmName(etFarmName.getText().toString().trim());
         createReportRequestVo.setFieldName(etFieldName.getText().toString().trim());
         createReportRequestVo.setEmail(etEmail.getText().toString().trim());
         createReportRequestVo.setNotes(etNotes.getText().toString().trim());
-        createReportRequestVo.setPestOrDisease(pestOrDisease);
-        createReportRequestVo.setPest_disease(pestDiseaseName);
-        createReportRequestVo.setCropType(cropType);
+        createReportRequestVo.setPestOrDisease(selectedDieaseValue);
+        createReportRequestVo.setPest_disease("pestDiseaseName");
+        createReportRequestVo.setSoil_type_id(selectSoilTypeID);
+        createReportRequestVo.setSoil_type_text(selectSoilTypeText);
+        String date = "";
+        if(mTxtDate.getText().toString() != null)
+        {
+            date = mTxtDate.getText().toString();
+        }
+        createReportRequestVo.setDrilling_date(date);
+        createReportRequestVo.setSprays_treatments(mEdtSpray.getText().toString());
+        createReportRequestVo.setOther_useful(mEdtOtherInfo.getText().toString());
+
+
+        //createReportRequestVo.setCropType(cropType);dsfdgfhbgfnhjgkj
+        createReportRequestVo.setCropType(selectedCropValue);
+        createReportRequestVo.setImage(String.valueOf(imageFile.getAbsoluteFile()));
 
         if (rlPostCodeDataContainer.getVisibility() == View.VISIBLE) {
             createReportRequestVo.setPostcode(etPostCode.getText().toString().trim());
@@ -585,6 +704,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
 
         Log.d(TAG, "createReportVo" + createReportRequestVo.toString());
+        Log.e(TAG, "uploadReportToServer: " + imageFile.getAbsoluteFile());
 
         AndroidNetworking.upload(ApiConstants.WS_BASE_URL + ApiConstants.API_CREATE_REPORT)
                 .setPriority(Priority.HIGH)
@@ -602,6 +722,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 .addMultipartParameter("postcode", createReportRequestVo.getPostcode())
                 .addMultipartParameter("latitude", String.valueOf(createReportRequestVo.getLatitude()))
                 .addMultipartParameter("longitude", String.valueOf(createReportRequestVo.getLongitude()))
+                .addMultipartParameter("soil_type_id", createReportRequestVo.getSoil_type_id())
+                .addMultipartParameter("soil_type_text", createReportRequestVo.getSoil_type_text())
+                .addMultipartParameter("drilling_date", createReportRequestVo.getDrilling_date())
+                .addMultipartParameter("sprays_treatments", createReportRequestVo.getSprays_treatments())
+                .addMultipartParameter("other_useful", createReportRequestVo.getOther_useful())
                 .addMultipartParameter("datetime", now)
                 .setTag(this)
                 .build()
@@ -673,6 +798,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
             if (baseResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS, true);
+//                FragmentManager fragmentManager = getSupportFragmentManager();
             } else {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
             }
@@ -938,6 +1064,13 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 }
                 return;
             }
+            case REQUEST_CAMERA_PERMISSION: {
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    openCameraUpdate();
+                } else {
+                    Toast.makeText(getActivity(), "Camera permission is required to use the camera.", Toast.LENGTH_SHORT).show();
+                }
+            }
             case MY_PERMISSIONS_REQUEST_CAMERA_ACCESS: {
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.length > 0
@@ -973,7 +1106,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         if (requestCode == SELECT_FILE) {
             if (data != null)
                 onSelectFromGalleryResult(data.getData());
-        } else if (requestCode == CAMERA_REQUEST && resultCode == Activity.RESULT_OK) {
+        } else if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK) {
             //if (data != null)
             //saveCapturedImage(data);
             saveCapturedImage(capturedImageUri);
@@ -982,6 +1115,10 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             //  Toast.makeText(getApplicationContext(),
             //"cancelled image capture", Toast.LENGTH_SHORT)
             //.show();
+        } else if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
+//            ivCamera.setImageURI(photoURI);
+            saveCapturedImage(photoURI);
+            // saveCapturedImage(photoURI);
         } else {
             // failed to capture image
             Toast.makeText(getActivity(),
@@ -1048,6 +1185,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     private void saveCapturedImage(Uri capturedImageUri) {
         try {
 
+            InputStream inputStream = null;
+            FileOutputStream outputStream = null;
+
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inPreferredConfig = Bitmap.Config.ARGB_8888;
 
@@ -1066,11 +1206,70 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
                     Log.d(TAG, "camera image file len=" + imageFile.length());
                 }
+
+                if (capturedImageUri.getScheme().equals("content")) {
+                    inputStream = getActivity().getContentResolver().openInputStream(capturedImageUri);
+                    File file = new File(capturedImageUri.getPath());
+                    if (inputStream != null) {
+                        outputStream = new FileOutputStream(file);
+                        byte[] buffer = new byte[1024];
+                        int bytesRead;
+                        while ((bytesRead = inputStream.read(buffer)) != -1) {
+                            outputStream.write(buffer, 0, bytesRead);
+                        }
+                        outputStream.flush();
+                        Log.e("FilePath",file.getAbsolutePath());
+                    }
+
+                }
             }
 
-        } catch (NullPointerException e) {
+        } catch (Throwable e) {
             e.printStackTrace();
         }
+    }
+
+    private void openCameraUpdate() {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(getActivity().getPackageManager()) != null) {
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+            } catch (IOException ex) {
+                // Error occurred while creating the File
+                ex.printStackTrace();
+            }
+            if (photoFile != null) {
+                photoURI = FileProvider.getUriForFile(getActivity(),
+                        getActivity().getPackageName() + ".provider",
+                        photoFile);
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+                startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
+            }
+
+           /* else {
+                File file1 = new File(capturedImageUri.getPath());
+                Uri photoUri = FileProvider.getUriForFile(getActivity(), getActivity().getPackageName() + ".provider", file1);
+                cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+            }*/
+        }
+    }
+
+    private File createImageFile() throws IOException {
+        // Create an image file name
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String imageFileName = "JPEG_" + timeStamp + "_";
+        File storageDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        Log.e("FILENAME", "imageFileName: " + imageFileName);
+        rlPictureDataContainer.setVisibility(View.VISIBLE);
+        tvPictureName.setText(imageFileName);
+       // imageFile = storageDir;
+        // mCtvTakePhoto.setText(imageFileName);
+        return File.createTempFile(
+                imageFileName,
+                ".jpg",
+                storageDir
+        );
     }
 
     private void openCamera() {

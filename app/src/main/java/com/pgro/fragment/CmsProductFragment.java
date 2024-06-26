@@ -5,6 +5,8 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +15,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
@@ -41,6 +44,7 @@ public class CmsProductFragment extends Fragment {
 
     private WebView mWvCmsDisplay;
     private ImageView ivBack, ivHelp, ivPestImage;
+    private RelativeLayout tvCreateReport;
     private TextView mTvTitle;
     private String mTitle = "";
     private String storedCategoryNam = "";
@@ -109,6 +113,7 @@ public class CmsProductFragment extends Fragment {
         mTxtPGROMonitor = (CustomTextView) rootView.findViewById(R.id.txtPGROMonitor);
         mTctCreateReport = (TextView) rootView.findViewById(R.id.tctCreateReport);
         ivGallery = (ImageView) rootView.findViewById(R.id.pdda_ivGallery);
+        tvCreateReport = rootView.findViewById(R.id.pdda_tvCreateReport);
 
         mTxtPGROMonitor.setTypeface(face);
         tvCategoryName.setTypeface(face);
@@ -124,24 +129,15 @@ public class CmsProductFragment extends Fragment {
                 .into(ivPestImage);
 
         mTvTitle.setText(mTitle.toUpperCase());
-        /*ivBack.setOnClickListener(new View.OnClickListener() {
+
+        tvCreateReport.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish();
-                overridePendingTransition(R.anim.enter_from_left, R.anim.exit_to_right);
+            public void onClick(View view) {
+                Fragment fragment = new CreateReportFragment();
+                //fragment.setArguments(bundle);
+                changeFragment(fragment);
             }
-        });*/
-
-        /*ivHelp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent helpIntent = new Intent(CmsProductActivity.this, HelpActivity.class);
-
-                startActivity(helpIntent);
-                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-            }
-        });*/
+        });
 
 
         final WebSettings webSettings = mWvCmsDisplay.getSettings();
@@ -232,5 +228,39 @@ public class CmsProductFragment extends Fragment {
             description = "";
         }
 
+    }
+
+    /*public void bottomMenuFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+            fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            if (fragment instanceof HomeUpdateFragment) {
+                fragmentTransaction.addToBackStack("Home" + fragmentManager.getBackStackEntryCount());
+            } else {
+                fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            }
+
+            fragmentTransaction.commit();
+
+        }
+    }*/
+
+    private void changeFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            fragmentTransaction.commit();
+
+        }
     }
 }

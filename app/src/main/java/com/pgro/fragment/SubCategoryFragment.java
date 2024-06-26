@@ -8,11 +8,13 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.pgro.R;
@@ -20,8 +22,10 @@ import com.pgro.adapter.SubCategoryAdapter;
 import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dataBean.CategoryVo;
+import com.pgro.view.CalculatorActivity;
 import com.pgro.view.CmsProductActivity;
 import com.pgro.view.GrowthStageDetailActivity;
+import com.pgro.view.MainActivity;
 import com.pgro.view.PestAndDiseaseActivity;
 
 import java.util.ArrayList;
@@ -38,6 +42,7 @@ public class SubCategoryFragment extends Fragment {
     public ArrayList<CategoryVo> mCategoryList;
     private CategoryDao categoryDao;
     private SubCategoryAdapter mSubCategory;
+    private RelativeLayout mRlCreateReport;
     int receivedIntData;
     String categoryName;
 
@@ -79,6 +84,7 @@ public class SubCategoryFragment extends Fragment {
         mTxtCategoryName = rootView.findViewById(R.id.txtCategoryName);
         mTxtMonitor = rootView.findViewById(R.id.txtMonitor);
         mTctCreateReport = rootView.findViewById(R.id.tctCreateReport);
+        mRlCreateReport = rootView.findViewById(R.id.rlCreateReport);
 
         mTxtMonitor.setTypeface(face);
         mTxtCategoryName.setTypeface(face);
@@ -90,6 +96,16 @@ public class SubCategoryFragment extends Fragment {
 
         mSubCategory = new SubCategoryAdapter(getActivity(), mCategoryList);
         mLvSubCategory.setAdapter(mSubCategory);
+
+        mRlCreateReport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Fragment fragment = new CreateReportFragment();
+                //fragment.setArguments(bundle);
+                changeFragment(fragment);
+            }
+        });
 
         mLvSubCategory.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -163,6 +179,13 @@ public class SubCategoryFragment extends Fragment {
             Fragment fragment = new CalculatorFragment();
             fragment.setArguments(bundle);
             changeFragment(fragment);
+
+            /*Intent intent = new Intent(getActivity(), CalculatorActivity.class);
+            intent.putExtra("calculatortype", Constants.SEED_RATE_CALCULATOR_TYPE);
+            intent.putExtra("title", categoryName);
+            startActivity(intent);
+            getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
         } else if (categoryName.toUpperCase().contains("LOSS IN WEIGHT CALCULATOR")) {
             Bundle bundle = new Bundle();
             bundle.putInt("calculatortype", Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE);
@@ -171,6 +194,13 @@ public class SubCategoryFragment extends Fragment {
             Fragment fragment = new CalculatorFragment();
             fragment.setArguments(bundle);
             changeFragment(fragment);
+
+            /*Intent intent = new Intent(getActivity(), CalculatorActivity.class);
+            intent.putExtra("calculatortype", Constants.SEED_RATE_CALCULATOR_TYPE);
+            intent.putExtra("title", categoryName);
+            startActivity(intent);
+            getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
         } else {
             if (hasChild) {
                 Bundle bundle = new Bundle();

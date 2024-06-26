@@ -66,7 +66,8 @@ public class ReportDetailActivity extends BaseActivity {
             }
         });
 
-        ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
+       // ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
+        ImageLoader.getInstance().displayImage(reportResponseVo.getImage(), ivPestImage, options);
 
         if (reportResponseVo != null) {
 

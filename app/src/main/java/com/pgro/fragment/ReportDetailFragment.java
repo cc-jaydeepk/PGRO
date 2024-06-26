@@ -18,9 +18,13 @@ import com.nostra13.universalimageloader.core.assist.ImageScaleType;
 import com.pgro.R;
 import com.pgro.app.Constants;
 import com.pgro.customview.CustomTextView;
+import com.pgro.dao.SoilTypeDao;
+import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.requestVo.CreateReportRequestVo;
 import com.pgro.util.Utils;
 import com.pgro.view.ReportDetailActivity;
+
+import java.util.ArrayList;
 
 
 public class ReportDetailFragment extends Fragment {
@@ -37,11 +41,12 @@ public class ReportDetailFragment extends Fragment {
     public CustomTextView mTxtPestDisease, mTxtDate, mTxtFarmType, mTxtFieldType, mTxtSentTO, mTxtNotesType, mTxtSoilType, mTxtSoilDeatil,
             mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo;
 
+    private SoilTypeDao soilTypeDao;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        soilTypeDao = new SoilTypeDao(getActivity());
     }
 
     @Override
@@ -135,6 +140,7 @@ public class ReportDetailFragment extends Fragment {
 
 
         ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
+//        ImageLoader.getInstance().displayImage(reportResponseVo.getImage(), ivPestImage, options);
 
         if (reportResponseVo != null) {
 
@@ -157,7 +163,41 @@ public class ReportDetailFragment extends Fragment {
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
             tvNotes.setText(reportResponseVo.getNotes());
+            try {
+
+                int soilTypeID = Integer.parseInt(reportResponseVo.getSoil_type_id());
+                tvSoilType.setText(getSoilTypeTextfromID(soilTypeID));
+            }
+            catch (Throwable e)
+            {
+                e.printStackTrace();
+            }
+            tvSoilType.setText(reportResponseVo.getSoil_type_id());
+            tvSoilDetail.setText(reportResponseVo.getSoil_type_text());
+            tvDrillDate.setText(reportResponseVo.getDrilling_date());
+            tvSprayTreat.setText(reportResponseVo.getSprays_treatments());
+            tvOtherInfo.setText(reportResponseVo.getOther_useful());
         }
+    }
+
+    public String getSoilTypeTextfromID(int soilTypeId)
+    {
+        String soilType = "";
+        ArrayList<SoilTypeVo> mSoilTypeList = new ArrayList<>();
+        mSoilTypeList = soilTypeDao.getAllSoilTypes();
+
+        if(mSoilTypeList != null)
+        {
+            for(int i=0;i<mSoilTypeList.size();i++)
+            {
+                if(mSoilTypeList.get(i).getId() == soilTypeId)
+                {
+                    soilType = mSoilTypeList.get(i).getmCategoryName();
+                    break;
+                }
+            }
+        }
+        return soilType;
     }
 
     @Override

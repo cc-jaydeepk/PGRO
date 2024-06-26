@@ -44,6 +44,10 @@ public class ReportListAdapter extends BaseAdapter {
                 .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
                 .considerExifParams(true)
                 .build();
+
+        face = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Light.ttf");
+        faceRegular = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Regular.ttf");
+        faceBold = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Bold.ttf");
     }
 
     @Override
@@ -66,10 +70,6 @@ public class ReportListAdapter extends BaseAdapter {
 
         ViewHolder viewHolder;
 
-        face = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Light.ttf");
-        faceRegular = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Regular.ttf");
-        faceBold = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Bold.ttf");
-
         /*viewHolder.tvFarmName.setTypeface(faceBold);
         viewHolder.mTxtCategoryId.setTypeface(faceRegular);*/
 
@@ -88,6 +88,7 @@ public class ReportListAdapter extends BaseAdapter {
         viewHolder.tvFarmName.setText(getItem(position).getFarmName());
         viewHolder.tvReportDate.setText(getItem(position).getDatetime());
         ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
+//        ImageLoader.getInstance().displayImage(getItem(position).getImage(), viewHolder.ivReportPicture, options);
 
 
         if (position % 2 == 0) {
@@ -96,7 +97,7 @@ public class ReportListAdapter extends BaseAdapter {
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
         }
 
-        if (position == 0) {
+       /* if (position == 0) {
 
             viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_top_right_corner));
 
@@ -108,7 +109,7 @@ public class ReportListAdapter extends BaseAdapter {
         if(getCount() == 1)
         {
             viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner));
-        }
+        }*/
 
         return convertView;
     }

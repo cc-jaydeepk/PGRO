@@ -37,6 +37,10 @@ public class CreateReportRequestVo implements Serializable {
     @SerializedName("longitude")
     private double longitude;
 
+
+    @SerializedName("image")
+    private String image;
+
     @SerializedName("imageUrl")
     private String imageUrl;
 
@@ -48,6 +52,63 @@ public class CreateReportRequestVo implements Serializable {
 
     @SerializedName("cropType")
     private String cropType;
+
+    @SerializedName("drilling_date")
+    private String drilling_date;
+
+    public String getDrilling_date() {
+        return drilling_date;
+    }
+
+    public void setDrilling_date(String drilling_date) {
+        this.drilling_date = drilling_date;
+    }
+
+    public String getSoil_type_text() {
+        return soil_type_text;
+    }
+
+    public void setSoil_type_text(String soil_type_text) {
+        this.soil_type_text = soil_type_text;
+    }
+
+    @SerializedName("soil_type_text")
+    private String soil_type_text;
+
+
+
+    public String getOther_useful() {
+        return other_useful;
+    }
+
+    public void setOther_useful(String other_useful) {
+        this.other_useful = other_useful;
+    }
+
+    @SerializedName("other_useful")
+    private String other_useful;
+
+    public String getSprays_treatments() {
+        return sprays_treatments;
+    }
+
+    public void setSprays_treatments(String sprays_treatments) {
+        this.sprays_treatments = sprays_treatments;
+    }
+
+    @SerializedName("sprays_treatments")
+    private String sprays_treatments;
+
+    public String getSoil_type_id() {
+        return soil_type_id;
+    }
+
+    public void setSoil_type_id(String soil_type_id) {
+        this.soil_type_id = soil_type_id;
+    }
+
+    @SerializedName("soil_type_id")
+    private String soil_type_id;
 
 
     public int getUserId() {
@@ -138,6 +199,14 @@ public class CreateReportRequestVo implements Serializable {
         this.imageUrl = imageUrl;
     }
 
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
     public String getDatetime() {
         return datetime;
     }
@@ -177,10 +246,13 @@ public class CreateReportRequestVo implements Serializable {
         sb.append(", postcode='").append(postcode).append('\'');
         sb.append(", latitude='").append(latitude).append('\'');
         sb.append(", longitude='").append(longitude).append('\'');
-        sb.append(", imageUrl='").append(imageUrl).append('\'');
+        sb.append(", image='").append(image).append('\'');
         sb.append(", datetime='").append(datetime).append('\'');
         sb.append(", pest_disease='").append(pest_disease).append('\'');
-        sb.append(", cropType='").append(cropType).append('\'');
+        sb.append(", soil_type_id='").append(soil_type_id).append('\'');
+        sb.append(", soil_type_text='").append(soil_type_text).append('\'');
+        sb.append(", sprays_treatments='").append(sprays_treatments).append('\'');
+        sb.append(", other_useful='").append(other_useful).append('\'');
         sb.append('}');
         return sb.toString();
     }

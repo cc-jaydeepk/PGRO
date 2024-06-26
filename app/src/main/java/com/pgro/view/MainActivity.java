@@ -297,17 +297,21 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mIcMenuCalculator.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(mContext, "Work in progress", Toast.LENGTH_LONG).show();
-                /*if (userId == 0) {
-                    //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
-                    Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
-                } else {
-                    *//*Fragment fragment = new ProfileFragment();
-                    bottomMenuFragment(fragment);*//*
-                    Intent intent = new Intent(MainActivity.this, MyProfileActivity.class);
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                }*/
+               /* Intent intent = new Intent(MainActivity.this, CalculatorActivity.class);
+                startActivity(intent);
+                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
+                /*isSecondaryMenuOpen = false;
+                Bundle bundle = new Bundle();
+                bundle.putInt("calculatortype", Constants.SEED_RATE_CALCULATOR_TYPE);
+                bundle.putString("title", "categoryName");
+
+                Fragment fragment = new CalculatorFragment();
+                fragment.setArguments(bundle);
+                bottomMenuFragment(fragment);*/
+
+                Fragment fragment = new CalculatorFragment();
+                bottomMenuFragment(fragment);
 
             }
         });
@@ -320,7 +324,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                     //Utils.showDialog(mContext, getString(R.string.register_title), "You need to login first.", false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                     Toast.makeText(mContext, "You need to login first.", Toast.LENGTH_LONG).show();
                 } else {
-                    Fragment fragment = new NotesFragment();
+                    Fragment fragment = new ReportsFragment();
                     bottomMenuFragment(fragment);
                 }
             }
@@ -336,8 +340,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
     }
 
-    public void setHomeFragment()
-    {
+    public void setHomeFragment() {
         Fragment fragment = new HomeUpdateFragment();
 
         FragmentManager fragmentManager = getSupportFragmentManager();
@@ -358,12 +361,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
             fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
             fragmentTransaction.replace(R.id.container_body, fragment);
-            if(fragment instanceof HomeUpdateFragment)
-            {
+            if (fragment instanceof HomeUpdateFragment) {
                 fragmentTransaction.addToBackStack("Home" + fragmentManager.getBackStackEntryCount());
-            }
-            else
-            {
+            } else {
                 fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
             }
 
@@ -426,11 +426,10 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         if (slidingmenu.isMenuShowing() || slidingmenu.isSecondaryMenuShowing()) {
             slidingmenu.toggle(true);
         } else {
-            int currentIndex = getSupportFragmentManager().getBackStackEntryCount()-1;
+            int currentIndex = getSupportFragmentManager().getBackStackEntryCount() - 1;
             if (getSupportFragmentManager().getBackStackEntryAt(currentIndex).getName().contains("Home")) {
                 Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);
-            }
-            else if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
+            } else if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
                 if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
                     if (getSupportFragmentManager().getBackStackEntryAt(0).getName().contains("Home")) {
                         Utils.showDialog(MainActivity.this, getString(R.string.app_name), "Do you want to quit the app?", true, Constants.DLG_ACTION_QUIT_APP, true);

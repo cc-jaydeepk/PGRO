@@ -62,7 +62,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="0.5"
-                    android:background="@drawable/round_square_right_top_bottom_corner">
+                    android:background="@drawable/round_square_corner_bg">
 
                     <com.pgro.customview.CustomTextView
                         android:id="@+id/fcl_tvLossInRate"

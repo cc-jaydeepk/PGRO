@@ -58,6 +58,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
     public TextView mTxtChangePassword;
     public EditText mEdtName, mEdtEmail, mEdtPhone, mEdtCountryCode;
     public CheckBox mCbUpdateEmail, mCbUpdateCall, mCbUpdateText;
+    public ImageView ivBack;
 
 
     public boolean isTrueEmail = false;
@@ -84,7 +85,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
 
     private void initView() {
 
-        ivDrawer = (ImageView) findViewById(R.id.ic_drawer);
+        /*ivDrawer = (ImageView) findViewById(R.id.ic_drawer);
         ivSettings = (ImageView) findViewById(R.id.ic_settings);
         ivSearch = (ImageView) findViewById(R.id.hl_ivSearch);
       //  mIvHelp = (ImageView) findViewById(R.id.ma_ivHelp);
@@ -127,10 +128,10 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                 isSecondaryMenuOpen = true;
                 ivSettings.setImageResource(R.drawable.ic_close);
             }
-        });
+        });*/
 
 
-        ivDrawer.setOnClickListener(new View.OnClickListener() {
+        /*ivDrawer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -141,10 +142,10 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                     slidingmenu.toggle(true);
                 }
             }
-        });
+        });*/
 
 
-        ivSettings.setOnClickListener(new View.OnClickListener() {
+        /*ivSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -154,9 +155,9 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                     slidingmenu.showSecondaryMenu(true);
                 }
             }
-        });
+        });*/
 
-        ivSearch.setOnClickListener(new View.OnClickListener() {
+        /*ivSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -164,7 +165,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                 startActivity(searchIntent);
                 overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
             }
-        });
+        });*/
 
         /*mIvHelp.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -176,6 +177,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
             }
         });*/
 
+        ivBack = (ImageView) findViewById(R.id.ahl_ivBack);
         mTxtMyAccount = findViewById(R.id.txtMyAccount);
         mBtnUpdateDetails = findViewById(R.id.btnUpdateDetails);
         mBtnCancel = findViewById(R.id.btnCancel);
@@ -209,7 +211,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
         mTextMe.setTypeface(face);
         mBtnSave.setTypeface(face);
        // mBtnChangePassword.setTypeface(face);
-        mTxtChangePassword.setTypeface(face);
+        mTxtChangePassword.setTypeface(faceBold);
 
         mEdtName.setEnabled(false);
         mEdtName.setFocusable(false);
@@ -231,6 +233,14 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
 
         mEdtCountryCode.setEnabled(false);
         mEdtCountryCode.setClickable(false);
+
+        ivBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+                overridePendingTransition(R.anim.enter_from_left, R.anim.exit_to_right);
+            }
+        });
 
         String storedName = Utils.readStringFromSharedPref(MyProfileActivity.this, Constants.KEY_USER_NAME, "");
         String storedEmail = Utils.readStringFromSharedPref(MyProfileActivity.this, Constants.KEY_USER_EMAIL, "");
@@ -377,6 +387,8 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                 break;
         }
     }
+
+
 
     private boolean isEditTextEmpty(EditText editText) {
         // Check if the EditText is empty or null

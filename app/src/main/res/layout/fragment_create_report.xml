@@ -83,10 +83,8 @@
 
                     <Spinner
                         android:id="@+id/spinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/create_report_spinner_style"
                         android:autofillHints="pest"
-                        android:padding="10dp"
                         android:prompt="@string/spinner_hint"
                         android:spinnerMode="dropdown"
                         android:visibility="visible" />
@@ -102,30 +100,33 @@
 
                 </RelativeLayout>
 
-                <!--<Spinner
-                    android:id="@+id/spinner"
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/my_acc_edittext_bg"
-                    android:padding="20dp"
-                    android:spinnerMode="dropdown"
-                    android:visibility="visible" />-->
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/my_acc_edittext_bg">
 
-                <!--<LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:background="@drawable/my_acc_edittext_bg"
-                    android:padding="10dp">
+                    <Spinner
+                        android:id="@+id/spinnercroptop"
+                        style="@style/create_report_spinner_style"
+                        android:autofillHints="pest"
+                        android:prompt="@string/spinner_hint"
+                        android:spinnerMode="dropdown"
+                        android:visibility="visible" />
 
-                    <AutoCompleteTextView
-                        android:id="@+id/autoCompleteTextView"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/blue_light"
-                        android:textColorHint="@color/hintcolor"
-                        android:hint="Select Language" />
-                </LinearLayout>-->
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginRight="15dp"
+                        android:src="@drawable/svg_drop_down" />
+
+                </RelativeLayout>
 
                 <EditText
                     android:id="@+id/cra_etFarmName"
@@ -300,7 +301,7 @@
                                 android:layout_toRightOf="@+id/cra_ivGpsData"
                                 android:ellipsize="end"
                                 android:text="57.1522556,1.15986685"
-                                android:textColor="@color/offwhite"
+                                android:textColor="@color/offwhite_100"
                                 android:textSize="@dimen/drawer_subtext_size"
                                 custom_textview:fonttype="regular" />
 
@@ -326,16 +327,25 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/create_report_data_section_margin_top_bottom"
                             android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom"
-                            android:background="@color/blue_light"
+                            android:background="@color/transparent"
                             android:visibility="gone">
+
+                           <!-- <EditText
+                                android:id="@+id/cra_etEmail"
+                                style="@style/create_report_edt_style"
+                                android:hint="@string/email_to"
+                                android:inputType="text"
+                                android:padding="10dp" />-->
 
                             <EditText
                                 android:id="@+id/cra_etPostCode"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                               android:layout_centerHorizontal="true"
                                 android:layout_marginRight="@dimen/create_report_postcode_margin_right"
                                 android:background="@drawable/my_acc_edittext_bg"
-                                android:hint="Postcode"
+                                android:hint="Enter details"
                                 android:padding="@dimen/calc_individual_input_edittext_padding"
                                 android:singleLine="true"
                                 android:textColor="@color/grey_text" />
@@ -347,17 +357,21 @@
                                 android:layout_below="@+id/cra_etPostCode"
                                 android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
                                 android:layout_marginRight="@dimen/create_report_postcode_submit_margin_right"
+                                android:visibility="visible"
+                                android:background="@drawable/bg_blue_box"
                                 android:layout_toLeftOf="@+id/cra_ivPostCodeCancel"
-                                android:src="@drawable/ic_ok" />
+                                android:src="@drawable/ic_baseline_check_svg" />
 
                             <ImageView
                                 android:id="@+id/cra_ivPostCodeCancel"
                                 android:layout_width="@dimen/create_report_postcode_submit_height_width"
                                 android:layout_height="@dimen/create_report_postcode_submit_height_width"
+                                android:visibility="visible"
                                 android:layout_below="@+id/cra_etPostCode"
                                 android:layout_alignRight="@+id/cra_etPostCode"
                                 android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
-                                android:src="@drawable/ic_cancel" />
+                                android:background="@drawable/bg_blue_box"
+                                android:src="@drawable/ic_cancel_svg" />
                         </RelativeLayout>
 
                     </LinearLayout>
@@ -440,6 +454,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
+                                android:backgroundTint="@color/white"
                                 android:layout_marginLeft="@dimen/create_report_pic_icon_margin_left"
                                 android:src="@drawable/image_slice" />
 
@@ -451,7 +466,7 @@
                                 android:layout_toRightOf="@+id/cra_ivPicture"
                                 android:ellipsize="end"
                                 android:text="IP17 3RG"
-                                android:textColor="@color/offwhite"
+                                android:textColor="@color/blue_light"
                                 android:textSize="@dimen/content_text_size"
                                 custom_textview:fonttype="regular" />
 
@@ -509,11 +524,9 @@
                     android:background="@drawable/my_acc_edittext_bg">
 
                     <Spinner
-                        android:id="@+id/soilTypespinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:id="@+id/soilTypeSpinner"
+                        style="@style/create_report_spinner_style"
                         android:autofillHints="pest"
-                        android:padding="20dp"
                         android:prompt="@string/spinner_hint"
                         android:spinnerMode="dropdown"
                         android:visibility="visible" />

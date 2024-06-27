@@ -3,6 +3,8 @@
 
     <bool name="isTablet">false</bool>
 
+    <integer name="font_size">3</integer>
+
     <dimen name="shadow">16dp</dimen>
     <dimen name="behindres">74dp</dimen>
 
@@ -32,6 +34,10 @@
     <dimen name="moitor_txt">20sp</dimen>
     <dimen name="moitor_margin_top">35dp</dimen>
     <dimen name="dummy_text">5sp</dimen>
+    <dimen name="cms_pest_detail_square_icon_size">50dp</dimen>
+
+    <!--CMS page-->
+    <dimen name="cms_drawer_subtext_size">5sp</dimen>
 
 
 </resources>

@@ -17,7 +17,7 @@
     <dimen name="intro_screen_growth_right_padding">8dp</dimen>
     <dimen name="screen_title_margin_top">20dp</dimen>
     <dimen name="screen_content_margin_top">60dp</dimen>
-    <dimen name="title_text_size">20sp</dimen>
+    <dimen name="title_text_size">14sp</dimen>
     <dimen name="screen_content_width">340dp</dimen>
     <dimen name="list_footer_section_height">80dp</dimen>
     <dimen name="category_list_item_padding_left">30dp</dimen>
@@ -74,7 +74,7 @@
     <dimen name="calc_button_seed_text_size">16sp</dimen>
     <dimen name="calc_input_container_width">300dp</dimen>
     <dimen name="calc_input_container_margin_top">28dp</dimen>
-    <dimen name="calc_individual_input_height">54dp</dimen>
+    <dimen name="calc_individual_input_height">45dp</dimen>
     <dimen name="calc_individual_input_margin_top">20dp</dimen>
     <dimen name="calc_individual_input_edittext_padding">10dp</dimen>
     <dimen name="calc_input_unit_text_size">16sp</dimen>
@@ -125,6 +125,16 @@
     <dimen name="list_categoryname_size">14sp</dimen>
     <dimen name="list_categoryname_marginls">18dp</dimen>
     <dimen name="list_ivrightarrow_size">20dp</dimen>
+
+    <!--CMS page-->
+    <dimen name="cms_create_report_height">62dp</dimen>
+    <dimen name="cms_create_report_margin_top">20dp</dimen>
+    <dimen name="cms_moitor_margin_top">19dp</dimen>
+    <dimen name="cms_moitor_txt">14sp</dimen>
+    <dimen name="cms_img_pest_detail_pest_image_height">200dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_margin_top">140dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_size">43dp</dimen>
+    <dimen name="cms_drawer_subtext_size">5sp</dimen>
 
 
 </resources>

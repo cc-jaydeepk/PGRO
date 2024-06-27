@@ -111,4 +111,11 @@
     <dimen name="dummy_text">35sp</dimen>
     <dimen name="moitor_margin_top">35dp</dimen>
 
+    <!--CMS page-->
+    <dimen name="cms_img_pest_detail_pest_image_height">250dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_margin_top">170dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_size">50dp</dimen>
+    <dimen name="cms_drawer_subtext_size">5sp</dimen>
+
+
 </resources>

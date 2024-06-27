@@ -136,5 +136,17 @@
     <dimen name="list_categoryname_marginls">15dp</dimen>
     <dimen name="list_ivrightarrow_size">25dp</dimen>
 
+    <!--CMS page-->
+    <dimen name="cms_create_report_height">62dp</dimen>
+    <dimen name="cms_create_report_margin_top">20dp</dimen>
+    <dimen name="cms_moitor_margin_top">19dp</dimen>
+    <dimen name="cms_moitor_txt">14sp</dimen>
+    <dimen name="cms_pest_detail_pest_image_height">14sp</dimen>
+
+    <dimen name="cms_img_pest_detail_pest_image_height">300dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_margin_top">160dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_size">50dp</dimen>
+    <dimen name="cms_drawer_subtext_size">5sp</dimen>
+
 
 </resources>

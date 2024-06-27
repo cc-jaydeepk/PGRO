@@ -3,7 +3,7 @@
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
     <include
         android:id="@+id/sa_header_layout"
@@ -28,7 +28,7 @@
         android:layout_below="@+id/sa_tvTitle"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="@dimen/activity_content_margin_top"
-        android:background="@drawable/edittext_background"
+        android:background="@drawable/my_acc_edittext_bg"
         android:orientation="horizontal"
         android:weightSum="1">
 
@@ -48,7 +48,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.2"
-            android:padding="6dp"
+            android:padding="3dp"
             android:src="@drawable/ic_search_blue" />
 
     </LinearLayout>

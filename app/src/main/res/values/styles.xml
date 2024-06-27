@@ -128,6 +128,14 @@
         <item name="android:layout_width">match_parent</item>
     </style>
 
+    <style name="cms_crop_monitor_text">
+        <item name="android:textSize">@dimen/cms_moitor_txt</item>
+        <item name="android:textColor">@color/blue_light</item>
+        <item name="textAllCaps">true</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
     <style name="create_report_text">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">match_parent</item>

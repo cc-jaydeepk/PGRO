@@ -120,4 +120,6 @@
         <dimen name="moitor_txt">20sp</dimen>
         <dimen name="moitor_margin_top">35dp</dimen>
 
+        <dimen name="cms_drawer_subtext_size">14sp</dimen>
+
 </resources>

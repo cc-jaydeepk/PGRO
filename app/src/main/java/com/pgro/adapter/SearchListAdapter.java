@@ -6,9 +6,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.pgro.R;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
@@ -61,12 +63,28 @@ public class SearchListAdapter extends BaseAdapter {
 
         if (getItem(position) instanceof CategoryVo) {
             viewHolder.tvReportTitle.setText(((CategoryVo) getItem(position)).getmCategoryName().toUpperCase());
+            Glide.with(mContext)
+                    .load(((CategoryVo) getItem(position)).getImageUrls())
+                    .error(R.drawable.iv_default_img)
+                    .into(viewHolder.ivCategoryImage);
         } else if (getItem(position) instanceof CombiningPeasVo) {
             viewHolder.tvReportTitle.setText(((CombiningPeasVo) getItem(position)).getmProductName().toUpperCase());
+           /* Glide.with(mContext)
+                    .load(((CombiningPeasVo) getItem(position)).get())
+                    .error(R.drawable.iv_default_img)
+                    .into(viewHolder.ivCategoryImage);*/
         } else if (getItem(position) instanceof FieldBeansVo) {
             viewHolder.tvReportTitle.setText(((FieldBeansVo) getItem(position)).getmProductName().toUpperCase());
+          /*  Glide.with(mContext)
+                    .load(((FieldBeansVo) getItem(position)).getmProductName())
+                    .error(R.drawable.iv_default_img)
+                    .into(viewHolder.ivCategoryImage);*/
         } else if (getItem(position) instanceof ViningPeasVo) {
             viewHolder.tvReportTitle.setText(((ViningPeasVo) getItem(position)).getmProductName().toUpperCase());
+            /*Glide.with(mContext)
+                    .load(((ViningPeasVo) getItem(position)).get())
+                    .error(R.drawable.iv_default_img)
+                    .into(viewHolder.ivCategoryImage);*/
         }
 
         if (position % 2 == 0) {
@@ -83,11 +101,13 @@ public class SearchListAdapter extends BaseAdapter {
 
         TextView tvReportTitle;
         RelativeLayout llContainer;
+        ImageView ivCategoryImage;
 
         public ViewHolder(View view) {
 
             llContainer = (RelativeLayout) view.findViewById(R.id.slil_rlContainer);
             tvReportTitle = (TextView) view.findViewById(R.id.slil_tvCategoryTitle);
+            ivCategoryImage = (ImageView) view.findViewById(R.id.ivCategoryLogo);
 
         }
     }

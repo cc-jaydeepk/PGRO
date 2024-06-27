@@ -122,7 +122,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         setData();
 
-        mTxtPgroMonitor = rootView.findViewById(R.id.txtPgroMonitor);
+        mTxtPgroMonitor = rootView.findViewById(R.id.txtPGROMonitor);
         ivBack = (ImageView) rootView.findViewById(R.id.ahl_ivBack);
         ivHelp = (ImageView) rootView.findViewById(R.id.pdda_ivHelp);
         mTvTitle = (TextView) rootView.findViewById(R.id.pdda_tvTitle1);
@@ -196,9 +196,13 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
         });
 
         final WebSettings webSettings = mWvCmsDisplay.getSettings();
-        float fontSize = getResources().getDimension(R.dimen.drawer_subtext_size);
-        // String color = String.valueOf(getResources().getColor(R.color.blue_light));
+        float fontSize = getResources().getDimension(R.dimen.cms_drawer_subtext_size);
         webSettings.setDefaultFontSize((int) fontSize);
+        // webSettings.setDefaultFontSize(60);
+
+        /*final WebSettings webSettings = mWvCmsDisplay.getSettings();
+        int fontSize = getResources().getInteger(R.integer.font_size);
+        webSettings.setDefaultFontSize(fontSize);*/
 
         webSettings.setRenderPriority(WebSettings.RenderPriority.HIGH);
         webSettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
@@ -220,8 +224,13 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
                     mWvCmsDisplay.evaluateJavascript("document.getElementById('text').style.color = 'blue';", null);
                 }*/
                 view.loadUrl(
-                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\");"
+                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\" + );"
                 );
+                /*view.loadUrl("javascript:(function() { " +
+                        "var style = document.createElement('style'); " +
+                        "style.innerHTML = 'body { font-size: 10%; }'; " +
+                        "document.head.appendChild(style); " +
+                        "})()");*/
             }
         });
 

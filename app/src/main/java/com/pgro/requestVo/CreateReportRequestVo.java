@@ -99,17 +99,27 @@ public class CreateReportRequestVo implements Serializable {
     @SerializedName("sprays_treatments")
     private String sprays_treatments;
 
-    public String getSoil_type_id() {
+    /*public String getSoil_type_id() {
         return soil_type_id;
     }
 
     public void setSoil_type_id(String soil_type_id) {
         this.soil_type_id = soil_type_id;
+    }*/
+
+    /*@SerializedName("soil_type_id")
+    private String soil_type_id;*/
+
+    @SerializedName("soil_type")
+    private String soil_type;
+
+    public String getSoil_type() {
+        return soil_type;
     }
 
-    @SerializedName("soil_type_id")
-    private String soil_type_id;
-
+    public void setSoil_type(String soil_type) {
+        this.soil_type = soil_type;
+    }
 
     public int getUserId() {
         return userId;
@@ -249,7 +259,9 @@ public class CreateReportRequestVo implements Serializable {
         sb.append(", image='").append(image).append('\'');
         sb.append(", datetime='").append(datetime).append('\'');
         sb.append(", pest_disease='").append(pest_disease).append('\'');
-        sb.append(", soil_type_id='").append(soil_type_id).append('\'');
+        sb.append(", drilling_date='").append(drilling_date).append('\'');
+//        sb.append(", soil_type_id='").append(soil_type_id).append('\'');
+        sb.append(", soil_type='").append(soil_type).append('\'');
         sb.append(", soil_type_text='").append(soil_type_text).append('\'');
         sb.append(", sprays_treatments='").append(sprays_treatments).append('\'');
         sb.append(", other_useful='").append(other_useful).append('\'');

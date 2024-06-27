@@ -163,7 +163,7 @@ public class ReportDetailFragment extends Fragment {
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
             tvNotes.setText(reportResponseVo.getNotes());
-            try {
+            /*try {
 
                 int soilTypeID = Integer.parseInt(reportResponseVo.getSoil_type_id());
                 tvSoilType.setText(getSoilTypeTextfromID(soilTypeID));
@@ -171,8 +171,9 @@ public class ReportDetailFragment extends Fragment {
             catch (Throwable e)
             {
                 e.printStackTrace();
-            }
-            tvSoilType.setText(reportResponseVo.getSoil_type_id());
+            }*/
+//            tvSoilType.setText(reportResponseVo.getSoil_type_id());
+            tvSoilType.setText(reportResponseVo.getSoil_type());
             tvSoilDetail.setText(reportResponseVo.getSoil_type_text());
             tvDrillDate.setText(reportResponseVo.getDrilling_date());
             tvSprayTreat.setText(reportResponseVo.getSprays_treatments());

@@ -239,6 +239,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                            e.printStackTrace();
                         }
 
                     }

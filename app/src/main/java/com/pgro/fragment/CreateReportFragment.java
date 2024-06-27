@@ -2,16 +2,19 @@ package com.pgro.fragment;
 
 import static android.app.Activity.RESULT_CANCELED;
 import static android.app.Activity.RESULT_OK;
+import static android.os.Environment.getExternalStoragePublicDirectory;
 
 import android.Manifest;
 import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
@@ -83,7 +86,9 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -142,7 +147,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     public ArrayList<SoilTypeVo> mSoilTypeList;
     private CategoryDao categoryDao;
     private SoilTypeDao soilTypeDao;
-
+    private DateFormat drilldateformatter = new SimpleDateFormat("yyyy-MM-dd");
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -641,7 +646,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     }
 
-    private void uploadReportToServer() {
+    private void uploadReportToServer(){
 
         DateFormat formatter = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
         String now = formatter.format(new Date(System.currentTimeMillis()));
@@ -662,10 +667,10 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         String selectedCropValue = mSpinnercroptop.getSelectedItem().toString();
         String selectedDieaseValue = spinner.getSelectedItem().toString();
         String selectSoilTypeText = "";
-        String selectSoilTypeID = "";
+        String selectSoilType = "";
         if(mSoilTypeSpinner.getSelectedItem()!=null)
         {
-            selectSoilTypeID = ""+((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getId();
+            selectSoilType = ""+((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getmCategoryName();
             if(((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other"))
             {
                 selectSoilTypeText = mEdtSpoilDetail.getText().toString();
@@ -678,19 +683,29 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         createReportRequestVo.setNotes(etNotes.getText().toString().trim());
         createReportRequestVo.setPestOrDisease(selectedDieaseValue);
         createReportRequestVo.setPest_disease("pestDiseaseName");
-        createReportRequestVo.setSoil_type_id(selectSoilTypeID);
+//        createReportRequestVo.setSoil_type_id(selectSoilTypeID);
+        createReportRequestVo.setSoil_type(selectSoilType);
         createReportRequestVo.setSoil_type_text(selectSoilTypeText);
         String date = "";
         if(mTxtDate.getText().toString() != null)
         {
-            date = mTxtDate.getText().toString();
+//            date = mTxtDate.getText().toString();
+            try {
+                Date mDate = new SimpleDateFormat("dd/MM/yyyy").parse(mTxtDate.getText().toString());
+                date = drilldateformatter.format(mDate);
+            }
+            catch (Throwable e)
+            {
+                e.printStackTrace();
+            }
+
         }
         createReportRequestVo.setDrilling_date(date);
         createReportRequestVo.setSprays_treatments(mEdtSpray.getText().toString());
         createReportRequestVo.setOther_useful(mEdtOtherInfo.getText().toString());
 
 
-        //createReportRequestVo.setCropType(cropType);dsfdgfhbgfnhjgkj
+        //createReportRequestVo.setCropType(cropType);
         createReportRequestVo.setCropType(selectedCropValue);
         createReportRequestVo.setImage(String.valueOf(imageFile.getAbsoluteFile()));
 
@@ -701,9 +716,10 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             createReportRequestVo.setLongitude(currentLongitude);
             createReportRequestVo.setPostcode(etPostCode.getText().toString().trim());
         }
+        createReportRequestVo.setDatetime(now);
 
 
-        Log.d(TAG, "createReportVo" + createReportRequestVo.toString());
+        Log.e(TAG, "createReportVo" + createReportRequestVo.toString());
         Log.e(TAG, "uploadReportToServer: " + imageFile.getAbsoluteFile());
 
         AndroidNetworking.upload(ApiConstants.WS_BASE_URL + ApiConstants.API_CREATE_REPORT)
@@ -722,7 +738,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 .addMultipartParameter("postcode", createReportRequestVo.getPostcode())
                 .addMultipartParameter("latitude", String.valueOf(createReportRequestVo.getLatitude()))
                 .addMultipartParameter("longitude", String.valueOf(createReportRequestVo.getLongitude()))
-                .addMultipartParameter("soil_type_id", createReportRequestVo.getSoil_type_id())
+//                .addMultipartParameter("soil_type_id", createReportRequestVo.getSoil_type_id())
+                .addMultipartParameter("soil_type", createReportRequestVo.getSoil_type())
                 .addMultipartParameter("soil_type_text", createReportRequestVo.getSoil_type_text())
                 .addMultipartParameter("drilling_date", createReportRequestVo.getDrilling_date())
                 .addMultipartParameter("sprays_treatments", createReportRequestVo.getSprays_treatments())
@@ -779,7 +796,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                             Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
                         } else {
                             // error.getErrorDetail() : connectionError, parseError, requestCancelledError
-                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                            Log.e(TAG, "onError errorDetail : " + error.getErrorDetail());
                         }
                     }
                 });
@@ -1117,9 +1134,28 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             //.show();
         } else if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
 //            ivCamera.setImageURI(photoURI);
-            saveCapturedImage(photoURI);
+            try {
+//                Bitmap bitmap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), photoURI);
+//                ivCamera.setImageBitmap(bitmap);
+//                saveImageToGallery(bitmap);
+
+//                File file = new File(photoURI.getPath());
+//                saveGalleyImage(bitmap,file);
+                if(imageFile.exists() && imageFile.length()>0)
+                {
+                    rlPictureDataContainer.setVisibility(View.VISIBLE);
+                    tvPictureName.setText(imageFile.getName());
+                }
+                Log.e(TAG, "camera image file len=" + imageFile.length());
+//                saveCapturedImage(photoURI);
+//                saveImageToStorage(bitmap);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+//            saveCapturedImage(photoURI);
             // saveCapturedImage(photoURI);
         } else {
+            imageFile = null;
             // failed to capture image
             Toast.makeText(getActivity(),
                             "Could not capture image", Toast.LENGTH_SHORT)
@@ -1140,7 +1176,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         if (null != bm) {
 
             try {
-                File myDir = new File(Environment.getExternalStorageDirectory().toString() + File.separator + "Android" + File.separator + "data" + File.separator + getActivity().getPackageName() + File.separator + imageDirectory);
+//                File myDir = new File(Environment.getExternalStorageDirectory().toString() + File.separator + "Android" + File.separator + "data" + File.separator + getActivity().getPackageName() + File.separator + imageDirectory);
+                File myDir = new File(createDirectoryInDCIM());
 
                 if (!myDir.exists())
                     myDir.mkdirs();
@@ -1164,6 +1201,44 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 Log.e("TAG", "gallery image exce =" + e.getMessage());
             }
         }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    private String createDirectoryInDCIM() {
+        String filePath = "";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            File dcimDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_DCIM);
+//            File dcimDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM);
+            File newDir = new File(dcimDir, imageDirectory);
+            if (!newDir.exists()) {
+                boolean wasCreated = newDir.mkdir();
+                if (wasCreated) {
+                    Toast.makeText(getActivity(), "Directory Created: " + newDir.getAbsolutePath(), Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(getActivity(), "Failed to Create Directory", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(getActivity(), "Directory Already Exists: " + newDir.getAbsolutePath(), Toast.LENGTH_SHORT).show();
+            }
+            filePath = newDir.getAbsolutePath();
+        } else {
+            File dcimDir = new File(getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),  imageDirectory);
+//            File dcimDir = new File(getActivity().getExternalMediaDirs()[0],imageDirectory);
+            if (!dcimDir.exists()) {
+                boolean wasCreated = dcimDir.mkdirs();
+                if (wasCreated) {
+                    Toast.makeText(getActivity(), "Directory Created: " + dcimDir.getAbsolutePath(), Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(getActivity(), "Failed to Create Directory", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(getActivity(), "Directory Already Exists: " + dcimDir.getAbsolutePath(), Toast.LENGTH_SHORT).show();
+            }
+
+            filePath = dcimDir.getAbsolutePath();
+        }
+        Log.e("filePath",filePath);
+        return filePath;
     }
 
     private void saveGalleyImage(Bitmap sourceUri, File destination) {
@@ -1192,7 +1267,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             options.inPreferredConfig = Bitmap.Config.ARGB_8888;
 
             if (capturedImageUri != null) {
-                Bitmap bitmap = BitmapFactory.decodeFile(capturedImageUri.getPath(), options);
+//                Bitmap bitmap = BitmapFactory.decodeFile(capturedImageUri.getPath(), options);
+                Bitmap bitmap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), capturedImageUri);
 
                 if (bitmap != null) {
                     File file = new File(capturedImageUri.getPath());
@@ -1229,6 +1305,46 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         }
     }
 
+    /*private void saveImageToStorage(Bitmap bitmap) {
+        try {
+            String imageName = "Image_" + System.currentTimeMillis();
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Images.Media.TITLE, imageName);
+            values.put(MediaStore.Images.Media.DESCRIPTION, "Captured Image");
+            values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+            values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_DCIM + File.separator + imageDirectory);
+
+            Uri uri = getActivity().getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+            if (uri != null) {
+                OutputStream outputStream = getActivity().getContentResolver().openOutputStream(uri);
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream);
+                if (outputStream != null) {
+                    outputStream.close();
+                }
+                Toast.makeText(getActivity(), "Image Saved", Toast.LENGTH_SHORT).show();
+                rlPictureDataContainer.setVisibility(View.VISIBLE);
+                tvPictureName.setText(imageName);
+
+                imageFile = new File(getFilePathFromUri(uri));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(getActivity(), "Failed to Save Image", Toast.LENGTH_SHORT).show();
+        }
+    }*/
+
+    /*private String getFilePathFromUri(Uri uri) {
+        // Getting the file path from the URI
+        String[] projection = {MediaStore.Images.Media.DATA};
+        try (Cursor cursor = getActivity().getContentResolver().query(uri, projection, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+                return cursor.getString(columnIndex);
+            }
+        }
+        return null;
+    }*/
+
     private void openCameraUpdate() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         if (takePictureIntent.resolveActivity(getActivity().getPackageManager()) != null) {
@@ -1240,6 +1356,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 ex.printStackTrace();
             }
             if (photoFile != null) {
+                imageFile = photoFile;
                 photoURI = FileProvider.getUriForFile(getActivity(),
                         getActivity().getPackageName() + ".provider",
                         photoFile);
@@ -1259,10 +1376,16 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         // Create an image file name
         String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
         String imageFileName = "JPEG_" + timeStamp + "_";
-        File storageDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+//        File storageDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+//        File storageDir = new File(Environment.DIRECTORY_DCIM + File.separator + imageDirectory);
+        File storageDir = new File(createDirectoryInDCIM());
+        if(!storageDir.exists())
+        {
+            storageDir.mkdirs();
+        }
         Log.e("FILENAME", "imageFileName: " + imageFileName);
-        rlPictureDataContainer.setVisibility(View.VISIBLE);
-        tvPictureName.setText(imageFileName);
+//        rlPictureDataContainer.setVisibility(View.VISIBLE);
+//        tvPictureName.setText(imageFileName);
        // imageFile = storageDir;
         // mCtvTakePhoto.setText(imageFileName);
         return File.createTempFile(

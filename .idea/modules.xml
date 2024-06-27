@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/PGRO_update.iml" filepath="$PROJECT_DIR$/.idea/PGRO_update.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.main.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_update.android-networking.unitTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_update.app.unitTest.iml" />
+    </modules>
+  </component>
+</project>

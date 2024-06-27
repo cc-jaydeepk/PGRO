@@ -121,4 +121,8 @@
 
     <dimen name="growth_stage_title_desc_width">700dp</dimen>
 
+    <!--HomeScreen-->
+    <dimen name="moitor_txt">20sp</dimen>
+    <dimen name="moitor_margin_top">35dp</dimen>
+
 </resources>

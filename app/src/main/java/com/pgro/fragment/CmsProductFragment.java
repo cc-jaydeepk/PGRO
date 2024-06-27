@@ -160,7 +160,12 @@ public class CmsProductFragment extends Fragment {
         mWvCmsDisplay.loadDataWithBaseURL(null, description, "text/html", "UTF-8", null);
 
         if (imageList != null && imageList.size() > 0)
-            ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+           // ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+            //ImageLoader Change
+            Glide.with(getActivity())
+                    .load(imageList.get(0))
+                    .error(R.drawable.iv_default_img)
+                    .into(ivPestImage);
 
         mWvCmsDisplay.setWebViewClient(new WebViewClient() {
             // Override URL

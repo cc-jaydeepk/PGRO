@@ -10,21 +10,28 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/moitor_margin_top"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp">
 
-        <com.pgro.customview.CustomTextView
+        <TextView
+            android:id="@+id/txtPGROMonitor"
+            style="@style/crop_monitor_text"
+            android:gravity="center"
+            android:text="Pgro crop monitor" />
+
+        <!--<com.pgro.customview.CustomTextView
             android:id="@+id/txtPGROMonitor"
             style="@style/screen_title_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/screen_title_margin_top"
+            android:layout_marginTop="@dimen/moitor_margin_top"
             android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
             android:paddingRight="@dimen/calc_individual_input_edittext_padding"
             android:text="PGRO Crop monitor"
             android:textAllCaps="true"
             android:textColor="@color/blue_light"
-            custom_textview:fonttype="light" />
+            custom_textview:fonttype="light" />-->
 
         <com.pgro.customview.CustomTextView
             android:id="@+id/pdda_tvCategoryName"

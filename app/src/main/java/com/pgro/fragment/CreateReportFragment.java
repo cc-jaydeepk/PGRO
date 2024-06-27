@@ -128,7 +128,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     private String pestOrDisease = "";
 
     public TextView mTxtSubmitReport, mTxtDesc, mTxtAboutCrop;
-    public EditText mEdtDrillDate, etFarmName, etFieldName, etEmail, etNotes, mEdtSpoilDetail, mEdtSpray, mEdtOtherInfo, etPostCode;
+    public EditText mEdtDrillDate, etFarmName, etFieldName, etEmail, etNotes, mEdtSpoilDetail, mEdtSpray, mEdtOtherInfo, etPostCode, mEtPestDieasesName;
     public TextView mTxtDate, mTxtLocation, tvPictureName;
     public CustomTextView mCtvGPSLocation, mCtvEnterPostCode, mCtvTakePhoto, mCtvAddPhoto;
     public Button mBtnSubmit;
@@ -209,6 +209,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mTxtLocation = rootView.findViewById(R.id.txtLocation);
         mTxtAboutCrop = rootView.findViewById(R.id.txtAboutCrop);
         mEdtSpoilDetail = rootView.findViewById(R.id.edtSpoilDetail);
+        mEtPestDieasesName = rootView.findViewById(R.id.cra_etPestDieasesName);
         mEdtSpray = rootView.findViewById(R.id.edtSpray);
         mEdtOtherInfo = rootView.findViewById(R.id.edtOtherInfo);
         mBtnSubmit = rootView.findViewById(R.id.btnSubmit);
@@ -251,6 +252,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mTxtLocation.setTypeface(face);
         mTxtAboutCrop.setTypeface(face);
         mEdtSpoilDetail.setTypeface(face);
+        mEtPestDieasesName.setTypeface(face);
         mTxtDate.setTypeface(face);
         mEdtSpray.setTypeface(face);
         mEdtOtherInfo.setTypeface(face);
@@ -393,14 +395,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mSoilTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                SoilTypeVo selectedItem = (SoilTypeVo)parent.getItemAtPosition(position);
+                SoilTypeVo selectedItem = (SoilTypeVo) parent.getItemAtPosition(position);
                 //Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
-                if(selectedItem.getmCategoryName().toLowerCase().contains("other"))
-                {
+                if (selectedItem.getmCategoryName().toLowerCase().contains("other")) {
                     mEdtSpoilDetail.setEnabled(true);
-                }
-                else
-                {
+                } else {
                     mEdtSpoilDetail.setEnabled(false);
                 }
             }
@@ -663,11 +662,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         String selectedDieaseValue = spinner.getSelectedItem().toString();
         String selectSoilTypeText = "";
         String selectSoilTypeID = "";
-        if(mSoilTypeSpinner.getSelectedItem()!=null)
-        {
-            selectSoilTypeID = ""+((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getId();
-            if(((SoilTypeVo)mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other"))
-            {
+        if (mSoilTypeSpinner.getSelectedItem() != null) {
+            selectSoilTypeID = "" + ((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getId();
+            if (((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other")) {
                 selectSoilTypeText = mEdtSpoilDetail.getText().toString();
             }
         }
@@ -677,12 +674,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         createReportRequestVo.setEmail(etEmail.getText().toString().trim());
         createReportRequestVo.setNotes(etNotes.getText().toString().trim());
         createReportRequestVo.setPestOrDisease(selectedDieaseValue);
-        createReportRequestVo.setPest_disease("pestDiseaseName");
+        createReportRequestVo.setPest_disease(mEtPestDieasesName.getText().toString().trim());
         createReportRequestVo.setSoil_type_id(selectSoilTypeID);
         createReportRequestVo.setSoil_type_text(selectSoilTypeText);
         String date = "";
-        if(mTxtDate.getText().toString() != null)
-        {
+        if (mTxtDate.getText().toString() != null) {
             date = mTxtDate.getText().toString();
         }
         createReportRequestVo.setDrilling_date(date);
@@ -1218,7 +1214,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                             outputStream.write(buffer, 0, bytesRead);
                         }
                         outputStream.flush();
-                        Log.e("FilePath",file.getAbsolutePath());
+                        Log.e("FilePath", file.getAbsolutePath());
                     }
 
                 }
@@ -1263,7 +1259,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         Log.e("FILENAME", "imageFileName: " + imageFileName);
         rlPictureDataContainer.setVisibility(View.VISIBLE);
         tvPictureName.setText(imageFileName);
-       // imageFile = storageDir;
+        // imageFile = storageDir;
         // mCtvTakePhoto.setText(imageFileName);
         return File.createTempFile(
                 imageFileName,

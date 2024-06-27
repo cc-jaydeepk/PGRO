@@ -9,7 +9,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="78dp">
+        android:layout_height="@dimen/list_height">
 
         <LinearLayout
             android:id="@+id/linearView"
@@ -41,11 +41,11 @@
                 android:id="@+id/txtCategoryName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
+                android:layout_marginLeft="@dimen/list_categoryname_marginls"
                 android:layout_toLeftOf="@id/ivRightArrow"
                 android:text="Combining peas"
                 android:textColor="@color/blue_light"
-                android:textSize="16sp" />
+                android:textSize="@dimen/list_categoryname_size" />
 
             <TextView
                 android:id="@+id/txtCategoryId"
@@ -61,8 +61,8 @@
 
             <ImageView
                 android:id="@+id/ivRightArrow"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="@dimen/list_ivrightarrow_size"
+                android:layout_height="@dimen/list_ivrightarrow_size"
                 android:layout_alignParentRight="true"
                 android:layout_marginRight="10dp"
                 android:src="@drawable/svg_blue_arrow" />

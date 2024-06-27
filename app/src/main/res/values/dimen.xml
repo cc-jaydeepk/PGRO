@@ -28,5 +28,10 @@
     <!--registration page-->
     <dimen name="linear_margin_top">20dp</dimen>
 
+    <!--HomeScreen-->
+    <dimen name="moitor_txt">20sp</dimen>
+    <dimen name="moitor_margin_top">35dp</dimen>
+    <dimen name="dummy_text">5sp</dimen>
+
 
 </resources>

@@ -12,6 +12,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
@@ -87,8 +88,12 @@ public class ReportListAdapter extends BaseAdapter {
         viewHolder.tvReportTitle.setText(getItem(position).getPest_disease().toUpperCase());
         viewHolder.tvFarmName.setText(getItem(position).getFarmName());
         viewHolder.tvReportDate.setText(getItem(position).getDatetime());
-        ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
-//        ImageLoader.getInstance().displayImage(getItem(position).getImage(), viewHolder.ivReportPicture, options);
+       // ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
+        //ImageLoader Change
+        Glide.with(mContext)
+                .load(getItem(position).getImage())
+                .error(R.drawable.iv_default_img)
+                .into(viewHolder.ivReportPicture);
 
 
         if (position % 2 == 0) {

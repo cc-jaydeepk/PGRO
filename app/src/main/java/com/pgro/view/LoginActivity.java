@@ -124,10 +124,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                 mEdtPassword.setError(getString(R.string.password_length));
                 mEdtPassword.requestFocus();
             } else {
-                mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
+               /* mProgressDialog = Utils.showProgressDialog(this, getString(R.string.login_title), getString(R.string.submitting));
                 mProgressDialog.setCancelable(false);
                 getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
-                mProgressDialog.show();
+                mProgressDialog.show();*/
                 loginUser();
             }
 
@@ -235,14 +235,12 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                                 //Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                             } else if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
-                                if (null != mProgressDialog && mProgressDialog.isShowing()) {
-                                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
-                                    mProgressDialog.dismiss();
-                                }
+
+                                //Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                                 Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
                         } catch (Exception e) {
-                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                             Log.d(TAG, "response jsonEx = " + e.getMessage());
                         }
 
                     }

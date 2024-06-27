@@ -121,7 +121,7 @@
     </style>
 
     <style name="crop_monitor_text">
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">@dimen/moitor_txt</item>
         <item name="android:textColor">@color/blue_light</item>
         <item name="textAllCaps">true</item>
         <item name="android:layout_height">wrap_content</item>
@@ -131,7 +131,7 @@
     <style name="create_report_text">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">match_parent</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">@dimen/create_report_text_size</item>
         <item name="android:textColor">@color/white</item>
         <item name="textAllCaps">true</item>
     </style>

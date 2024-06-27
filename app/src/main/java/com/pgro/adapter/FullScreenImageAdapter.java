@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.RelativeLayout;
 
+import com.bumptech.glide.Glide;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
@@ -62,7 +63,12 @@ public class FullScreenImageAdapter extends PagerAdapter {
         imgDisplay = (TouchImageView) viewLayout.findViewById(R.id.imgDisplay);
         btnClose = (Button) viewLayout.findViewById(R.id.btnClose);
 
-        ImageLoader.getInstance().displayImage(mImagePaths.get(position), imgDisplay, options);
+        //ImageLoader.getInstance().displayImage(mImagePaths.get(position), imgDisplay, options);
+        //ImageLoader Change
+        Glide.with(mActivity)
+                .load(mImagePaths.get(position))
+                .error(R.drawable.iv_default_img)
+                .into(imgDisplay);
 
         // close button click event
         btnClose.setOnClickListener(new View.OnClickListener() {

@@ -152,6 +152,12 @@ public class Utils {
                                 case Constants.DLG_NO_ACTION:
                                     dialog.dismiss();
                                     break;
+                              /*  case Constants.DLG_ERROR_MESSAGE:
+                                    dialog.dismiss();
+//                                    Intent den = new Intent(context, LoginActivity.class);
+//                                    den.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                    context.startActivity(den);
+                                    break;*/
 
                                 case Constants.DLG_ACTION_MAX_TRY:
                                     //dialog.dismiss();

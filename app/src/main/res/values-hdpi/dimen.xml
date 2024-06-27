@@ -123,5 +123,18 @@
     <dimen name="create_report_end_empty_block_height">34dp</dimen>
     <dimen name="create_report_pic_icon_margin_left">14dp</dimen>
 
+    <!--HomeScreen-->
+    <dimen name="moitor_txt">18sp</dimen>
+    <dimen name="moitor_margin_top">22dp</dimen>
+    <dimen name="create_report_margin_top">5dp</dimen>
+    <dimen name="create_report_height">70dp</dimen>
+    <dimen name="create_report_text_size">18sp</dimen>
+    <dimen name="right_arrow">25dp</dimen>
+    <dimen name="list_height">78dp</dimen>
+    <dimen name="list_image_height">80dp</dimen>
+    <dimen name="list_categoryname_size">16sp</dimen>
+    <dimen name="list_categoryname_marginls">15dp</dimen>
+    <dimen name="list_ivrightarrow_size">25dp</dimen>
+
 
 </resources>

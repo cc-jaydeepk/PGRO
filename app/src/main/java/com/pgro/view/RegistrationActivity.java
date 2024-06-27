@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -137,6 +138,7 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
 
             mProgressDialog = Utils.showProgressDialog(this, getString(R.string.register_title), getString(R.string.submitting));
             mProgressDialog.setCancelable(false);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
             mProgressDialog.show();
 
             RegistrationWS();
@@ -203,6 +205,8 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
                         Log.d(TAG, "onResponse object : " + response.toString());
 
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
 
@@ -219,6 +223,10 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
 
                                 Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                             } else if (registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                                    mProgressDialog.dismiss();
+                                }
                                 Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
                         } catch (Exception e) {
@@ -231,6 +239,7 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
                     @Override
                     public void onError(ANError error) {
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(mContext, getString(R.string.register_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);

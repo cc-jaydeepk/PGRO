@@ -133,7 +133,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     private String pestOrDisease = "";
 
     public TextView mTxtSubmitReport, mTxtDesc, mTxtAboutCrop;
-    public EditText mEdtDrillDate, etFarmName, etFieldName, etEmail, etNotes, mEdtSpoilDetail, mEdtSpray, mEdtOtherInfo, etPostCode;
+    public EditText mEdtDrillDate, etFarmName, etFieldName, etEmail, etNotes, mEdtSpoilDetail, mEdtSpray, mEdtOtherInfo, etPostCode, mEtPestDieasesName;
     public TextView mTxtDate, mTxtLocation, tvPictureName;
     public CustomTextView mCtvGPSLocation, mCtvEnterPostCode, mCtvTakePhoto, mCtvAddPhoto;
     public Button mBtnSubmit;
@@ -214,6 +214,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mTxtLocation = rootView.findViewById(R.id.txtLocation);
         mTxtAboutCrop = rootView.findViewById(R.id.txtAboutCrop);
         mEdtSpoilDetail = rootView.findViewById(R.id.edtSpoilDetail);
+        mEtPestDieasesName = rootView.findViewById(R.id.cra_etPestDieasesName);
         mEdtSpray = rootView.findViewById(R.id.edtSpray);
         mEdtOtherInfo = rootView.findViewById(R.id.edtOtherInfo);
         mBtnSubmit = rootView.findViewById(R.id.btnSubmit);
@@ -256,6 +257,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mTxtLocation.setTypeface(face);
         mTxtAboutCrop.setTypeface(face);
         mEdtSpoilDetail.setTypeface(face);
+        mEtPestDieasesName.setTypeface(face);
         mTxtDate.setTypeface(face);
         mEdtSpray.setTypeface(face);
         mEdtOtherInfo.setTypeface(face);
@@ -682,8 +684,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         createReportRequestVo.setEmail(etEmail.getText().toString().trim());
         createReportRequestVo.setNotes(etNotes.getText().toString().trim());
         createReportRequestVo.setPestOrDisease(selectedDieaseValue);
-        createReportRequestVo.setPest_disease("pestDiseaseName");
-//        createReportRequestVo.setSoil_type_id(selectSoilTypeID);
+        createReportRequestVo.setPest_disease(mEtPestDieasesName.getText().toString().trim());
         createReportRequestVo.setSoil_type(selectSoilType);
         createReportRequestVo.setSoil_type_text(selectSoilTypeText);
         String date = "";
@@ -1294,7 +1295,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                             outputStream.write(buffer, 0, bytesRead);
                         }
                         outputStream.flush();
-                        Log.e("FilePath",file.getAbsolutePath());
+                        Log.e("FilePath", file.getAbsolutePath());
                     }
 
                 }
@@ -1304,46 +1305,6 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             e.printStackTrace();
         }
     }
-
-    /*private void saveImageToStorage(Bitmap bitmap) {
-        try {
-            String imageName = "Image_" + System.currentTimeMillis();
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.Images.Media.TITLE, imageName);
-            values.put(MediaStore.Images.Media.DESCRIPTION, "Captured Image");
-            values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-            values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_DCIM + File.separator + imageDirectory);
-
-            Uri uri = getActivity().getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
-            if (uri != null) {
-                OutputStream outputStream = getActivity().getContentResolver().openOutputStream(uri);
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream);
-                if (outputStream != null) {
-                    outputStream.close();
-                }
-                Toast.makeText(getActivity(), "Image Saved", Toast.LENGTH_SHORT).show();
-                rlPictureDataContainer.setVisibility(View.VISIBLE);
-                tvPictureName.setText(imageName);
-
-                imageFile = new File(getFilePathFromUri(uri));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(getActivity(), "Failed to Save Image", Toast.LENGTH_SHORT).show();
-        }
-    }*/
-
-    /*private String getFilePathFromUri(Uri uri) {
-        // Getting the file path from the URI
-        String[] projection = {MediaStore.Images.Media.DATA};
-        try (Cursor cursor = getActivity().getContentResolver().query(uri, projection, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-                return cursor.getString(columnIndex);
-            }
-        }
-        return null;
-    }*/
 
     private void openCameraUpdate() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);

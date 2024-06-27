@@ -116,4 +116,8 @@
         <dimen name="cms_webview_width">940dp</dimen>
         <dimen name="growth_stage_title_desc_width">900dp</dimen>
 
+        <!--HomeScreen-->
+        <dimen name="moitor_txt">20sp</dimen>
+        <dimen name="moitor_margin_top">35dp</dimen>
+
 </resources>

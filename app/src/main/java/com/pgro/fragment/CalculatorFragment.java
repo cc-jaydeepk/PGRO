@@ -131,6 +131,12 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mTvLable3.setTypeface(face);
         mTvLable4.setTypeface(face);
 
+        mTvResult.setTypeface(face);
+        mTvResultLabel.setTypeface(face);
+        mTvFormulae.setTypeface(face);
+
+        mTvClearAll.setTypeface(faceBold);
+
         mEtInput1.setTypeface(face);
         mEtInput2.setTypeface(face);
         mEtInput3.setTypeface(face);

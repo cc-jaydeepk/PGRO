@@ -20,6 +20,7 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
@@ -45,6 +46,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
     private WebView mWvCmsDisplay;
     private ImageView ivBack, ivPestImage, ivGallery, ivHelp;
     private TextView mTvTitle, mtvCategoryName, mtvCreateReport;
+    public TextView mTxtPgroMonitor;
     public RelativeLayout mTvCreateReport;
     private String mTitle = "";
     private String description = "";
@@ -133,6 +135,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
         mTvTitle.setTypeface(face);
         mtvCategoryName.setTypeface(face);
         mtvCreateReport.setTypeface(face);
+        mTxtPgroMonitor.setTypeface(face);
 
         mTvTitle.setText(mTitle.toUpperCase());
         mtvCategoryName.setText(storedCategoryNam.toUpperCase());
@@ -225,7 +228,12 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
         mWvCmsDisplay.loadDataWithBaseURL(null, description, "text/html", "UTF-8", null);
 
         if (imageList != null && imageList.size() > 0)
-            ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+            //ImageLoader.getInstance().displayImage(imageList.get(0), ivPestImage, options);
+            //ImageLoader Change
+            Glide.with(getActivity())
+                    .load(imageList.get(0))
+                    .error(R.drawable.iv_default_img)
+                    .into(ivPestImage);
     }
 
     private void changeFragment(Fragment fragment) {

@@ -28,6 +28,8 @@ public class Constants {
 
     // alert dialog actions
     public static final int DLG_NO_ACTION = 0;
+    public static final int DLG_ERROR_MESSAGE = 15;
+
 
     public static final int DLG_ACTION_REGISTRATION_SUCCESS = 1;
     public static final int DLG_ACTION_QUIT_APP = 2;

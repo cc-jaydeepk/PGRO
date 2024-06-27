@@ -108,4 +108,7 @@
     <dimen name="create_report_end_empty_block_height">46dp</dimen>
     <dimen name="create_report_pic_icon_margin_left">26dp</dimen>
 
+    <dimen name="dummy_text">35sp</dimen>
+    <dimen name="moitor_margin_top">35dp</dimen>
+
 </resources>

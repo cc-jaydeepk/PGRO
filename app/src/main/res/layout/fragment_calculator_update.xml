@@ -87,7 +87,6 @@
                 android:layout_marginTop="@dimen/calc_input_container_margin_top"
                 android:orientation="vertical">
 
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -303,7 +302,7 @@
                     android:layout_marginTop="@dimen/calc_button_clear_margin_top"
                     android:gravity="center"
                     android:text="@string/calc_clear_all_btn"
-                    android:textColor="@color/offwhite"
+                    android:textColor="@color/blue_light"
                     android:textSize="@dimen/calc_button_calculate_text_size"
                     custom_textview:fonttype="regular" />
             </LinearLayout>
@@ -327,7 +326,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="10,000 x 20 sqm / 300%"
-                    android:textColor="@color/calc_params_title_text_color"
+                    android:textColor="@color/gray_100"
                     android:textSize="@dimen/calc_button_seed_text_size"
                     custom_textview:fonttype="regular" />
 
@@ -337,9 +336,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/calc_button_calculate_margin_top"
                     android:gravity="center"
-                    android:textColor="@color/offwhite"
-                    android:textSize="@dimen/calc_button_seed_text_size"
-                    custom_textview:fonttype="regular" />
+                    android:textColor="@color/blue_light"
+                    android:textSize="@dimen/calc_button_seed_text_size" />
 
                 <com.pgro.customview.CustomTextView
                     android:id="@+id/fcl_tvResult"
@@ -347,22 +345,27 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/calc_button_clear_margin_top"
                     android:gravity="center"
-                    android:textColor="@color/offwhite"
-                    android:textSize="@dimen/calc_result_text_size"
-                    custom_textview:fonttype="light" />
+                    android:textColor="@color/blue_light"
+                    android:textSize="@dimen/calc_result_text_size" />
 
                 <com.pgro.customview.CustomTextView
                     android:id="@+id/fcl_tvRestart"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="@dimen/calc_button_calculate_height"
                     android:layout_marginTop="@dimen/calc_button_calculate_margin_top"
                     android:background="@drawable/button_backgrund_green"
                     android:gravity="center"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
                     android:text="@string/calc_btn_restart"
                     android:textColor="@color/offwhite"
                     android:textSize="@dimen/calc_button_calculate_text_size"
                     custom_textview:fonttype="regular" />
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="30dp" />
 
         </RelativeLayout>
     </ScrollView>

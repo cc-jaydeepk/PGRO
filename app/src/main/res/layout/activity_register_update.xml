@@ -54,7 +54,8 @@
                         android:layout_marginTop="10dp"
                         android:layout_marginBottom="10dp"
                         android:hint="@string/rg_name"
-                        android:inputType="textPersonName" />
+                        android:inputType="textPersonName"
+                        android:maxLength="50" />
 
                     <EditText
                         android:id="@+id/edtEmail"
@@ -109,17 +110,17 @@
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
                         android:hint="@string/rg_password"
-                        android:maxLength="12"
-                        android:inputType="textPassword" />
+                        android:inputType="textPassword"
+                        android:maxLength="12" />
 
                     <EditText
                         android:id="@+id/edtConfirmPassword"
                         style="@style/EditTextBox_style_update"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="10dp"
-                        android:maxLength="12"
                         android:hint="@string/rg_cnf_password"
-                        android:inputType="textPassword" />
+                        android:inputType="textPassword"
+                        android:maxLength="12" />
 
                     <TextView
                         android:id="@+id/txtCommuPref"

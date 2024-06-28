@@ -137,4 +137,11 @@
     <dimen name="cms_drawer_subtext_size">5sp</dimen>
 
 
+    <!--Create report screen-->
+    <dimen name="info_text_margin_top">15dp</dimen>
+    <dimen name="submit_report_text_margin_top">17dp</dimen>
+
+
+
+
 </resources>

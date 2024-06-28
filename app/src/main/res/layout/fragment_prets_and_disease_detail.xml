@@ -103,7 +103,6 @@
                         style="@style/screen_title_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_below="@+id/txtPGROMonitor"
                         android:layout_marginTop="3dp"
                         android:maxLines="2"
                         android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
@@ -132,7 +131,6 @@
                         android:id="@+id/pdda_ivPestImage"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/cms_img_pest_detail_pest_image_height"
-                        android:layout_below="@+id/relativeCategoryNm"
                         android:scaleType="centerCrop"
                         android:src="@drawable/iv_default_img" />
 

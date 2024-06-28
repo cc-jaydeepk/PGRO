@@ -23,8 +23,8 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.25"
-            android:scaleType="fitXY"
-            android:src="@drawable/ic_weed_deafult" />
+            android:scaleType="centerCrop"
+            android:src="@drawable/iv_default_img" />
 
         <!--android:background="#F1F1F1"-->
 

@@ -19,7 +19,6 @@
             style="@style/screen_title_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/cmspa_header_layout"
             android:layout_marginTop="@dimen/screen_title_margin_top"
             android:visibility="gone"
             custom_textview:fonttype="light" />
@@ -57,7 +56,8 @@
             android:layout_height="@dimen/create_report_height"
             android:layout_below="@+id/pdda_tvCategoryName"
             android:layout_marginTop="@dimen/create_report_margin_top"
-            android:background="@drawable/button_backgrund_green">
+            android:background="@drawable/button_backgrund_green"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/tctCreateReport"
@@ -91,10 +91,9 @@
 
             <com.pgro.customview.CustomTextView
                 android:id="@+id/pdda_tvTitle1"
-                style="@style/screen_title_text"
+                style="@style/screen_sub_title_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/txtPGROMonitor"
                 android:layout_marginTop="3dp"
                 android:maxLines="2"
                 android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
@@ -123,14 +122,13 @@
                 android:id="@+id/pdda_ivPestImage"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/pest_detail_pest_image_height"
-                android:layout_below="@+id/relativeCategoryNm"
                 android:scaleType="centerCrop"
                 android:src="@drawable/iv_default_img" />
 
             <ImageView
                 android:id="@+id/pdda_ivGallery"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="@dimen/cms_gallery_size"
+                android:layout_height="@dimen/cms_gallery_size"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="@dimen/pest_detail_square_icon_margin_top"
                 android:src="@drawable/ic_boxes" />
@@ -144,7 +142,7 @@
             android:layout_height="match_parent"
             android:layout_below="@+id/relativeLayout"
             android:layout_marginTop="7dp"
-            android:layout_marginBottom="@dimen/footer_height"
+            android:layout_marginBottom="7dp"
             android:background="@android:color/transparent"
             android:cacheColorHint="#00000000" />
 

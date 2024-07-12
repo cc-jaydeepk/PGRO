@@ -16,6 +16,7 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.pgro.R;
+import com.pgro.app.OnItemPestDieasesListener;
 import com.pgro.customview.CustomTextView;
 import com.pgro.dataBean.CategoryVo;
 
@@ -33,6 +34,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
     private ArrayList<int[]> colorArray;
     private ArrayList<Integer> colorArrayList;
     private Typeface faceLight, faceBold;
+    public OnItemPestDieasesListener listener;
 
     private Typeface face = null;
     private Typeface faceRegular = null;
@@ -41,6 +43,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
     public PestAndDiseasCategoryAdapter(Context mContext, List<CategoryVo> CategoryList) {
         this.mContext = mContext;
         this.categoryList = CategoryList;
+        // this.listener = listener;
         layoutInflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
         this.colorArrayList = new ArrayList<>();
@@ -90,31 +93,31 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
         }
 
         if (categoryList.get(position).ismIsHeader()) {
-            Log.d("PestAdapter", " isHeader = " + categoryList.get(position).getmCategoryName() + " position = " + position);
+            // Log.d("PestAdapter", " isHeader = " + categoryList.get(position).getmCategoryName() + " position = " + position);
+
             //viewHolder.greenView.setVisibility(View.GONE);
             viewHolder.ivArrow.setVisibility(View.GONE);
             viewHolder.tvCategoryTitle.setTypeface(face);
             viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName());
-            viewHolder.tvCategoryTitle.setPadding(0, 0, 0, 0);
+            viewHolder.tvCategoryTitle.setVisibility(View.VISIBLE);
+            //viewHolder.tvCategoryTitle.setPadding(0, 0, 0, 0);
 
-            /*viewHolder.ivArrow.setVisibility(View.GONE);
-            viewHolder.tvHeaderTitle.setTypeface(face);
-            viewHolder.tvHeaderTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
-            viewHolder.tvHeaderTitle.setText(getItem(position).getmCategoryName());
-            viewHolder.tvHeaderTitle.setPadding(0, 0, 0, 0);*/
 
             viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
+            viewHolder.llContainer.setVisibility(View.VISIBLE);
             viewHolder.mIvPeaseImage.setVisibility(View.GONE);
+
+            viewHolder.tvHeaderTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
             viewHolder.tvHeaderTitle.setVisibility(View.GONE);
+            viewHolder.tvHeaderTitle.setText(getItem(position).getmCategoryName());
+
 
         } else {
 
-            Log.d("PestAdapter", " else part");
-            //viewHolder.greenView.setVisibility(View.VISIBLE);
-            // viewHolder.ivArrow.setVisibility(View.VISIBLE);
+            //Log.d("PestAdapter", " else part");
+            Log.d("PestAdapter", " isHeader = " + categoryList.get(position).ismIsHeader());
             viewHolder.ivArrow.setVisibility(View.GONE);
-            //viewHolder.mIvPeaseImage.
             String imageurl = "";
             if (!TextUtils.isEmpty(getItem(position).getImageUrls())) {
                 if (getItem(position).getImageUrls().contains(",")) {
@@ -127,6 +130,8 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
             // ImageView imageView = (ImageView) findViewById(R.id.imageView);
             viewHolder.mIvPeaseImage.setVisibility(View.VISIBLE);
             viewHolder.tvHeaderTitle.setVisibility(View.GONE);
+            viewHolder.tvCategoryTitle.setVisibility(View.VISIBLE);
+            viewHolder.llContainer.setVisibility(View.VISIBLE);
 
 
             Glide.with(mContext)
@@ -135,48 +140,30 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
                     .into(viewHolder.mIvPeaseImage);
 
 
-            if (categoryList.get(position).ismIsLastChild() && categoryList.get(position).ismIsLastChild()) {
-                Log.d("PestAdapter", " isLastChild = " + getItem(position).getmCategoryName() + " position = " + position);
-                // viewHolder.greenView.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner));
-                viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner));
-                GradientDrawable bgShape = (GradientDrawable) mContext.getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner);
-                bgShape.setColor(colorArrayList.get(position));
-
-            } else if (categoryList.get(position).ismIsFirstChild()) {
-                Log.d("PestAdapter", " isFirstChild = " + getItem(position).getmCategoryName() + " position = " + position);
-                //viewHolder.greenView.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_left_top_corner));
-                viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_right_top_corner));
-                GradientDrawable bgShape = (GradientDrawable) mContext.getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner);
-                bgShape.setColor(colorArrayList.get(position));
-
-
-            } else if (categoryList.get(position).ismIsLastChild()) {
-                Log.d("PestAdapter", " isLastChild = " + getItem(position).getmCategoryName() + " position = " + position);
-                //viewHolder.greenView.setBackground(mContext.getResources().getDrawable(R.drawable.round_bottom_left_corner));
-                viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_bottom_right_corner));
-                GradientDrawable bgShape = (GradientDrawable) mContext.getResources().getDrawable(R.drawable.round_bottom_left_corner);
-                bgShape.setColor(colorArrayList.get(position));
-
-            } else {
-
-                Log.d("PestAdapter", " isMidChild = " + getItem(position).getmCategoryName() + " position = " + position);
-
-                if (position % 2 == 0) {
-                    viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.offwhite));
-                } else {
-                    viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
-                }
-                // viewHolder.greenView.setBackgroundColor(colorArrayList.get(position));
-            }
-
             viewHolder.tvCategoryTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
             viewHolder.tvCategoryTitle.setTypeface(faceBold);
-            viewHolder.tvCategoryTitle.setPadding((int) mContext.getResources().getDimension(R.dimen.category_list_item_padding_left), 0, 0, 0);
+            // viewHolder.tvCategoryTitle.setPadding((int) mContext.getResources().getDimension(R.dimen.category_list_item_padding_left), 0, 0, 0);
             viewHolder.tvCategoryTitle.setGravity(Gravity.LEFT);
             viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName().toUpperCase());
-            viewHolder.tvHeaderTitle.setVisibility(View.GONE);
 
         }
+
+        /*viewHolder.linearList.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Log.d("PestAdapter", " isHeaderffffff = " + categoryList.get(position).ismIsHeader());
+                listener.onItemClicked(position, true);
+            }
+        });*/
+
+        /*if (categoryList.get(position).ismIsHeader()){
+            viewHolder.linearList.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    listener.onItemClicked(position, categoryList.get(position).ismIsHeader());
+                }
+            });
+        }*/
 
         return convertView;
 
@@ -189,6 +176,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
         ImageView ivArrow;
         ImageView mIvPeaseImage;
         TextView tvHeaderTitle;
+        LinearLayout linearList;
 
         public ViewHolder(View view) {
             llContainer = (LinearLayout) view.findViewById(R.id.pcil_llContainer);
@@ -197,6 +185,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
             //  greenView = view.findViewById(R.id.clf_greenView);
             ivArrow = (ImageView) view.findViewById(R.id.pcil_ivArrow);
             mIvPeaseImage = (ImageView) view.findViewById(R.id.ivPeaseImage);
+            linearList = view.findViewById(R.id.linearList);
         }
     }
 }

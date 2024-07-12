@@ -72,9 +72,14 @@
             android:name=".view.ChangePasswordActivity"
             android:exported="false" />
         <activity
+            android:name=".view.PrivacyPolicyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.TermsAndConditionActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.MyProfileActivity"
             android:exported="false" />
-
         <activity android:name=".view.RegistrationActivity" />
         <activity android:name=".view.PeasVarietyActivity" />
         <activity android:name=".view.PeasProductsActivity" />

@@ -7,120 +7,133 @@
     android:background="@color/white"
     tools:context=".view.LandingActivity">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_above="@+id/bottomLayout">
 
-        <RelativeLayout
-            android:id="@+id/relative"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/lending_top_image"
-            android:background="@drawable/ic_logo_image">
-            <!-- android:background="@drawable/ic_welcome"-->
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/relative"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/lending_top_image"
+                android:background="@drawable/ic_logo_image">
+                <!-- android:background="@drawable/ic_welcome"-->
 
 
-            <ImageView
-                android:layout_width="@dimen/register_pgro_icon_width"
-                android:layout_height="@dimen/register_pgro_icon_height"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="35dp"
-                android:background="@drawable/ic_pgro" />
+                <ImageView
+                    android:layout_width="@dimen/register_pgro_icon_width"
+                    android:layout_height="@dimen/register_pgro_icon_height"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="35dp"
+                    android:background="@drawable/ic_pgro" />
 
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_marginLeft="@dimen/lending_marginlr"
+                    android:layout_marginRight="@dimen/lending_marginlr"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- <ImageView
+                         android:layout_width="@dimen/register_pgro_icon_width"
+                         android:layout_height="@dimen/register_pgro_icon_height"
+                         android:background="@drawable/ic_pgro" />-->
+
+
+                    <TextView
+                        android:id="@+id/textview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="40dp"
+                        android:gravity="center"
+                        android:text="@string/welcome_text"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/lending_welcometxt" />
+
+                    <TextView
+                        android:id="@+id/txtCustome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:gravity="center"
+                        android:text="The PGRO Crop Monitor is a reporting App for the monitoring of pulse and vegetable legume crops."
+                        android:textSize="@dimen/lending_desctxt" />
+
+                    <TextView
+                        android:id="@+id/txtSecCustome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center"
+                        android:text="Recording in season issues for self-help diagnosis, reporting for diagnostic assistance at PGRO and monitoring of crop progression, all with direct links to agronomy advice on the PGRO web site."
+                        android:textSize="@dimen/lending_desctxt" />
+
+
+                    <Button
+                        android:id="@+id/btnRegister"
+                        android:layout_width="@dimen/lending_btn_width"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/register_btn_margin_top"
+                        android:background="@drawable/button_backgrund_green"
+                        android:text="Create free account"
+                        android:textAllCaps="true"
+                        android:textColor="@color/offwhite"
+                        android:textSize="@dimen/lending_welcometxt" />
+
+                </LinearLayout>
+
+
+            </RelativeLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:layout_marginLeft="@dimen/lending_marginlr"
-                android:layout_marginRight="@dimen/lending_marginlr"
-                android:gravity="center"
                 android:orientation="vertical">
 
-                <!-- <ImageView
-                     android:layout_width="@dimen/register_pgro_icon_width"
-                     android:layout_height="@dimen/register_pgro_icon_height"
-                     android:background="@drawable/ic_pgro" />-->
-
-
                 <TextView
-                    android:id="@+id/textview"
+                    android:id="@+id/txtAlredyAcc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="40dp"
                     android:gravity="center"
-                    android:text="@string/welcome_text"
-                    android:textAllCaps="true"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/lending_welcometxt" />
-
-                <TextView
-                    android:id="@+id/txtCustome"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
-                    android:gravity="center"
-                    android:text="The PGRO Crop Monitor is a reporting App for the monitoring of pulse and vegetable legume crops."
-                    android:textSize="@dimen/lending_desctxt" />
-
-                <TextView
-                    android:id="@+id/txtSecCustome"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:gravity="center"
-                    android:text="Recording in season issues for self-help diagnosis, reporting for diagnostic assistance at PGRO and monitoring of crop progression, all with direct links to agronomy advice on the PGRO web site."
-                    android:textSize="@dimen/lending_desctxt" />
-
+                    android:text="@string/alredy_have_an_account"
+                    android:textColor="@color/blue_dark"
+                    android:textSize="@dimen/lending_alredy_acc" />
 
                 <Button
-                    android:id="@+id/btnRegister"
+                    android:id="@+id/btnLogin"
                     android:layout_width="@dimen/lending_btn_width"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/register_btn_margin_top"
+                    android:layout_marginTop="9dp"
                     android:background="@drawable/button_backgrund_green"
-                    android:text="Create free account"
+                    android:text="@string/login"
                     android:textAllCaps="true"
                     android:textColor="@color/offwhite"
                     android:textSize="@dimen/lending_welcometxt" />
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp" />
+
             </LinearLayout>
-
-
-        </RelativeLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txtAlredyAcc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/alredy_have_an_account"
-                android:textColor="@color/blue_dark"
-                android:textSize="@dimen/lending_alredy_acc" />
-
-            <Button
-                android:id="@+id/btnLogin"
-                android:layout_width="@dimen/lending_btn_width"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="9dp"
-                android:background="@drawable/button_backgrund_green"
-                android:text="@string/login"
-                android:textAllCaps="true"
-                android:textColor="@color/offwhite"
-                android:textSize="@dimen/lending_welcometxt" />
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
+
 
     <LinearLayout
+        android:id="@+id/bottomLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true">

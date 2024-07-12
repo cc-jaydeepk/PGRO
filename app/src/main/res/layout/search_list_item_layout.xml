@@ -19,7 +19,7 @@
         <LinearLayout
             android:id="@+id/linearView"
             android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_height="match_parent"
             android:gravity="center">
 
             <!-- android:background="@drawable/list_imge_bg"-->
@@ -27,7 +27,7 @@
             <ImageView
                 android:id="@+id/ivCategoryLogo"
                 android:layout_width="80dp"
-                android:layout_height="80dp"
+                android:layout_height="match_parent"
                 android:scaleType="centerCrop"
                 android:src="@drawable/iv_default_img" />
 
@@ -67,8 +67,8 @@
                 android:id="@+id/slil_ivArrow"
                 android:layout_width="@dimen/list_ivrightarrow_size"
                 android:layout_height="@dimen/list_ivrightarrow_size"
-                android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_marginRight="10dp"
                 android:src="@drawable/svg_blue_arrow" />
@@ -86,7 +86,6 @@
                 android:src="@drawable/ic_right_arrow" />-->
 
         </RelativeLayout>
-
 
 
     </RelativeLayout>

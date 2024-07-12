@@ -13,6 +13,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+
         <com.pgro.customview.CustomTextView
             android:id="@+id/rda_tvTitle"
             style="@style/screen_title_text"
@@ -26,18 +27,6 @@
             android:text="@string/my_reports"
             custom_textview:fonttype="light" />
 
-        <!--<com.pgro.customview.CustomTextView
-            android:id="@+id/rda_tvDate"
-            style="@style/screen_title_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rda_tvTitle"
-            android:layout_marginTop="4dp"
-            android:maxLines="2"
-            android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
-            android:paddingRight="@dimen/calc_individual_input_edittext_padding"
-            android:text="31/09/2017"
-            custom_textview:fonttype="light" />-->
 
         <LinearLayout
             android:id="@+id/rda_llContainer"
@@ -49,12 +38,6 @@
             android:orientation="vertical"
             android:weightSum="1">
 
-
-            <!--<ImageView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="0.02"
-                android:background="@drawable/ic_green_line" />-->
 
             <View
                 android:layout_width="match_parent"
@@ -68,12 +51,6 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_weight="0.42" />
 
-            <!--  <ImageView
-                  android:id="@+id/rda_ivPestImage"
-                  android:layout_width="245dp"
-                  android:layout_height="275dp"
-
-                  android:layout_gravity="center_horizontal" />-->
 
             <ScrollView
                 android:layout_width="match_parent"
@@ -380,7 +357,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="0.3"
-                            android:text="Sprays/ \n treatments:" />
+                            android:text="Sprays/\ntreatments:" />
 
                         <com.pgro.customview.CustomTextView
                             android:id="@+id/rda_tvSprayTreat"

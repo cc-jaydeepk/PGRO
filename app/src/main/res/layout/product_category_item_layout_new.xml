@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="3dp"
+    app:cardUseCompatPadding="true"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/drawer_menu_itemsize"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:weightSum="1">
+
+        <View
+            android:id="@+id/clf_greenView"
+            android:layout_width="0dp"
+            android:visibility="gone"
+            android:layout_height="match_parent"
+            android:layout_weight="0.1" />
+
+        <!--<ImageView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.3" />-->
+
+        <LinearLayout
+            android:id="@+id/pcil_llContainer"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.9"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:weightSum="1">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.9"
+                android:orientation="vertical">
+
+                <!--style="@style/category_list_text"-->
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/pcil_tvCategoryTitle"
+                    style="@style/category_list_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:text="@string/other_legumes"
+                    custom_textview:fonttype="bold" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/pcil_tvCategorySubTitle"
+                    style="@style/drawer_sub_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:text="@string/growing_guide"
+                    android:visibility="gone"
+                    custom_textview:fonttype="light" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/pcil_ivArrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.1"
+                android:src="@drawable/ic_right_arrow" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/list_height">
+
+        <LinearLayout
+            android:id="@+id/linearView"
+            android:layout_width="80dp"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <!-- android:background="@drawable/list_imge_bg"-->
+
+            <ImageView
+                android:id="@+id/ivCategoryLogo"
+                android:layout_width="80dp"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/iv_default_img" />
+
+        </LinearLayout>
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_toRightOf="@+id/linearView"
+            android:background="@color/list_color"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtCategoryName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:layout_marginLeft="@dimen/list_categoryname_marginls"
+                android:layout_toLeftOf="@id/ivRightArrow"
+                android:text="Combining peas"
+                android:maxLines="2"
+                android:textColor="@color/blue_light"
+                android:textSize="@dimen/list_categoryname_size" />
+
+            <TextView
+                android:id="@+id/txtCategoryId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/txtCategoryName"
+                android:layout_marginLeft="15dp"
+                android:layout_toLeftOf="@id/ivRightArrow"
+                android:text="Combining peas"
+                android:textColor="@color/blue_light"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/ivRightArrow"
+                android:layout_width="@dimen/list_ivrightarrow_size"
+                android:layout_height="@dimen/list_ivrightarrow_size"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="10dp"
+                android:src="@drawable/svg_blue_arrow" />
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+
+</androidx.cardview.widget.CardView>

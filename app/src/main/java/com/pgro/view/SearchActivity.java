@@ -11,6 +11,10 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.adapter.SearchListAdapter;
@@ -24,6 +28,12 @@ import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
 import com.pgro.dataBean.FieldBeansVo;
 import com.pgro.dataBean.ViningPeasVo;
+import com.pgro.fragment.CmsProductFragment;
+import com.pgro.fragment.PeasVarietyFragment;
+import com.pgro.fragment.PestAndDiseaseFragment;
+import com.pgro.fragment.PetsAndDiseaseDetailFragment;
+import com.pgro.fragment.SubCategoryFragment;
+import com.pgro.util.Utils;
 
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -37,9 +47,9 @@ public class SearchActivity extends BaseActivity {
     private EditText etSearch;
     private TextView tvNoResults;
     private ArrayList<CategoryVo> mCategoryList;
-    private ArrayList<CombiningPeasVo> mCombiningPeasList;
-    private ArrayList<FieldBeansVo> mFieldBeansList;
-    private ArrayList<ViningPeasVo> mViningPeasList;
+    //private ArrayList<CombiningPeasVo> mCombiningPeasList;
+    // private ArrayList<FieldBeansVo> mFieldBeansList;
+    // private ArrayList<ViningPeasVo> mViningPeasList;
     private ArrayList<Object> mSearchList;
     private CategoryDao categoryDao;
     private CombiningPeasDao combiningPeasDao;
@@ -60,14 +70,14 @@ public class SearchActivity extends BaseActivity {
         viningPeasDao = new ViningPeasDao(mContext);
 
         mCategoryList = new ArrayList<>();
-        mCombiningPeasList = new ArrayList<>();
+        /*mCombiningPeasList = new ArrayList<>();
         mFieldBeansList = new ArrayList<>();
-        mViningPeasList = new ArrayList<>();
+        mViningPeasList = new ArrayList<>();*/
 
         mCategoryList = categoryDao.getAllCategories();
-        mCombiningPeasList = combiningPeasDao.getCombiningPeas();
+       /* mCombiningPeasList = combiningPeasDao.getCombiningPeas();
         mFieldBeansList = fieldBeansDao.getFieldBeans();
-        mViningPeasList = viningPeasDao.getAllViningPeas();
+        mViningPeasList = viningPeasDao.getAllViningPeas();*/
 
 
         initView();
@@ -162,7 +172,8 @@ public class SearchActivity extends BaseActivity {
                     mSearchList.add(mCategoryList.get(i));
                 }
             }
-            for (int i = 0; i < mCombiningPeasList.size(); i++) {
+
+            /*for (int i = 0; i < mCombiningPeasList.size(); i++) {
 
                 String s1 = mCombiningPeasList.get(i).getmProductName();
                 if (Pattern.compile(Pattern.quote(searchTerm), Pattern.CASE_INSENSITIVE).matcher(s1).find()) {
@@ -180,7 +191,7 @@ public class SearchActivity extends BaseActivity {
                 if (Pattern.compile(Pattern.quote(searchTerm), Pattern.CASE_INSENSITIVE).matcher(s1).find()) {
                     mSearchList.add(mViningPeasList.get(i));
                 }
-            }
+            }*/
 
 
             if (mSearchList.size() > 0) {
@@ -221,6 +232,7 @@ public class SearchActivity extends BaseActivity {
             int parentId = (categoryDao.getCategoryVo(((CategoryVo) mSearchList.get(position)).getmCategoryParentID())).getmCategoryParentID();
             String parentTitle = (categoryDao.getCategoryVo(((CategoryVo) mSearchList.get(position)).getmCategoryParentID())).getmCategoryName();
             String mainParentTitle = "";
+
             if (parentId != 0) {
                 mainParentTitle = ((categoryDao.getCategoryVo(parentId)).getmCategoryName());
                 mainParentTitle = mainParentTitle + " > ";
@@ -268,6 +280,16 @@ public class SearchActivity extends BaseActivity {
                 intent.putExtra("categoryId", ((CategoryVo) mSearchList.get(position)).getmCategoryId());
                 intent.putExtra("title", parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
 
+
+                /*Bundle bundle = new Bundle();
+                bundle.putInt("categoryId",  ((CategoryVo) mSearchList.get(position)).getmCategoryId());
+                bundle.putString("title", parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
+
+
+                Fragment fragment = new PeasVarietyFragment();
+                fragment.setArguments(bundle);
+                changeFragment(fragment);*/
+
             } else if (((CategoryVo) mSearchList.get(position)).getmCategoryParentID() == Constants.FIELD_BEANS_CATEGORY_ID && hasChild) {
 
                 intent = new Intent(SearchActivity.this, FieldBeansVarietyActivity.class);
@@ -277,9 +299,17 @@ public class SearchActivity extends BaseActivity {
 
             } else if (((CategoryVo) mSearchList.get(position)).getmCategoryParentID() == Constants.PEST_DISEASE_CATEGORY_ID && hasChild) {
 
-                intent = new Intent(SearchActivity.this, PestAndDiseaseActivity.class);
+               /* intent = new Intent(SearchActivity.this, PestAndDiseaseActivity.class);
                 intent.putExtra("categoryId", ((CategoryVo) mSearchList.get(position)).getmCategoryId());
-                intent.putExtra("title", parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
+                intent.putExtra("title", parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());*/
+
+                Bundle bundle = new Bundle();
+                bundle.putInt("categoryId", ((CategoryVo) mSearchList.get(position)).getmCategoryId());
+                bundle.putString("title", parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
+
+                Fragment fragment = new PestAndDiseaseFragment();
+                fragment.setArguments(bundle);
+                replaceFragment(fragment);
 
             } else if (((CategoryVo) mSearchList.get(position)).getmCategoryParentID() == Constants.GROWTH_STAGE_CATEGORY_ID) {
 
@@ -307,17 +337,41 @@ public class SearchActivity extends BaseActivity {
 
                     intent = new Intent(SearchActivity.this, CmsProductActivity.class);
                     intent.putExtra("data", ((CategoryVo) mSearchList.get(position)).getmDiscription());
+                    intent.putExtra("urls", ((CategoryVo) mSearchList.get(position)).getImageUrls());
                     intent.putExtra("title", mainParentTitle + parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
                     intent.putExtra(Constants.KEY_ANALYTICS_TITLE, "Search");
+                    // ggggg
+
+                    /*Bundle bundle = new Bundle();
+                    bundle.putString("data", ((CategoryVo) mSearchList.get(position)).getmDiscription());
+                    bundle.putString("title", mainParentTitle + parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
+                    bundle.putString(Constants.KEY_ANALYTICS_TITLE, "Search");
+
+                    Fragment fragment = new CmsProductFragment();
+                    fragment.setArguments(bundle);
+                    replaceFragment(fragment);*/
 
                 } else {
 
-                    intent = new Intent(SearchActivity.this, PestsAndDiseaseDetailActivity.class);
+                   /* intent = new Intent(SearchActivity.this, PestsAndDiseaseDetailActivity.class);
                     intent.putExtra("data", ((CategoryVo) mSearchList.get(position)).getmDiscription());
                     intent.putExtra("urls", ((CategoryVo) mSearchList.get(position)).getImageUrls());
                     intent.putExtra("title", mainParentTitle + parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
                     intent.putExtra("pestOrDisease", ((CategoryVo) mSearchList.get(position)).getPestOrDiseases());
                     intent.putExtra("cropType", ((CategoryVo) mSearchList.get(position)).getmCropType());
+                    fgfhtghyjukj,k,k,k*/
+
+                    Bundle bundle = new Bundle();
+                    bundle.putString("data", ((CategoryVo) mSearchList.get(position)).getmDiscription());
+                    bundle.putString("urls", ((CategoryVo) mSearchList.get(position)).getImageUrls());
+                    bundle.putString("title", mainParentTitle + parentTitle + " > " + ((CategoryVo) mSearchList.get(position)).getmCategoryName());
+                    bundle.putString("pestOrDisease", ((CategoryVo) mSearchList.get(position)).getPestOrDiseases());
+                    bundle.putString("cropType", ((CategoryVo) mSearchList.get(position)).getmCropType());
+                    //bundle.putString(Constants.KEY_ANALYTICS_TITLE, Constants.ANALYTICS_PEST_AND_DISEASE + "_" + categoryName.replace(" ", ""));
+
+                    Fragment fragment = new PetsAndDiseaseDetailFragment();
+                    fragment.setArguments(bundle);
+                    replaceFragment(fragment);
                 }
 
             }
@@ -384,5 +438,19 @@ public class SearchActivity extends BaseActivity {
         FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         mFirebaseAnalytics.setCurrentScreen(this, Constants.ANALYTICS_SEARCH, null);
 
+    }
+
+    private void replaceFragment(Fragment fragment) {
+        if (fragment != null) {
+
+            FragmentManager fragmentManager = getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+            fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
+            fragmentTransaction.replace(R.id.container_body, fragment);
+            fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
+            // getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            fragmentTransaction.commit();
+
+        }
     }
 }

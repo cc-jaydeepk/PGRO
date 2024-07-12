@@ -16,12 +16,14 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.pgro.R;
 import com.pgro.adapter.SubCategoryAdapter;
 import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dataBean.CategoryVo;
+import com.pgro.util.Utils;
 import com.pgro.view.CalculatorActivity;
 import com.pgro.view.CmsProductActivity;
 import com.pgro.view.GrowthStageDetailActivity;
@@ -45,6 +47,10 @@ public class SubCategoryFragment extends Fragment {
     private RelativeLayout mRlCreateReport;
     int receivedIntData;
     String categoryName;
+    String storedCategoryNam;
+    String weedControl;
+    Boolean isWeedControl = false;
+    int userId;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -63,6 +69,10 @@ public class SubCategoryFragment extends Fragment {
         faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
         faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
 
+        storedCategoryNam = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, "");
+        weedControl = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_WEED_CONTROL, "");
+        Log.e("FDDD", "onCreateView: " + weedControl);
+
 
         Bundle bundle = getArguments();
         if (bundle != null) {
@@ -71,7 +81,8 @@ public class SubCategoryFragment extends Fragment {
             // Use the receivedIntData as needed
         }
 
-        // Log.e("receivedIntData", "onCreateView: " + categoryName);
+        //Log.e("sdd", "onCreateView: " + isWeedControl);
+        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
 
         initView(rootView);
 
@@ -92,6 +103,25 @@ public class SubCategoryFragment extends Fragment {
 
         mTxtCategoryName.setText(categoryName);
 
+        if (categoryName.equalsIgnoreCase("Weed Control")) {
+            mRlCreateReport.setVisibility(View.GONE);
+            Utils.writeStringToSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, categoryName);
+        }
+
+        if (storedCategoryNam.equalsIgnoreCase("Weed Control")) {
+            mRlCreateReport.setVisibility(View.GONE);
+            // Toast.makeText(getActivity(), "Weed Control", Toast.LENGTH_SHORT).show();
+        }
+
+
+        if (categoryName.toUpperCase().contains("WEED")) {
+            mRlCreateReport.setVisibility(View.GONE);
+        }
+        /*if (weedControl.toUpperCase().contains("WEED")) {
+            mRlCreateReport.setVisibility(View.GONE);
+        }*/
+
+
         setData();
 
         mSubCategory = new SubCategoryAdapter(getActivity(), mCategoryList);
@@ -101,9 +131,14 @@ public class SubCategoryFragment extends Fragment {
             @Override
             public void onClick(View view) {
 
-                Fragment fragment = new CreateReportFragment();
-                //fragment.setArguments(bundle);
-                changeFragment(fragment);
+                if (userId == 0) {
+                    Toast.makeText(getActivity(), "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    Fragment fragment = new CreateReportFragment();
+                    changeFragment(fragment);
+                }
+
+
             }
         });
 
@@ -130,7 +165,9 @@ public class SubCategoryFragment extends Fragment {
         String categoryName = mCategoryList.get(position).getmCategoryName();
         boolean hasChild = mCategoryList.get(position).ismHasChild() == 1;
 
+
         if (categoryName.toUpperCase().contains("GROWTH STAGE GUIDE")) {
+
             Intent intent = new Intent(getActivity(), GrowthStageDetailActivity.class);
             intent.putExtra("title", mCategoryList.get(position).getmCategoryName());
             intent.putExtra("data", mCategoryList.get(position).getmDiscription());
@@ -138,9 +175,13 @@ public class SubCategoryFragment extends Fragment {
 
         } else if (categoryName.toUpperCase().contains("WEED")) {
             if (hasChild) {
+
                 Bundle bundle = new Bundle();
                 bundle.putInt("myIntKey", categoryId);
                 bundle.putString(Constants.CATEGORY_NAME, categoryName);
+                //bundle.putBoolean();
+
+                // Utils.writeStringToSharedPref(getActivity(), Constants.KEY_WEED_CONTROL, categoryName);
 
                 Fragment fragment = new SubCategoryFragment();
                 fragment.setArguments(bundle);
@@ -154,6 +195,7 @@ public class SubCategoryFragment extends Fragment {
                 getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
 
                 Bundle bundle = new Bundle();
+
                 bundle.putString("data", mCategoryList.get(position).getmDiscription());
                 bundle.putString("title", mCategoryList.get(position).getmCategoryName());
                 bundle.putString("imageurl", mCategoryList.get(position).getImageUrls());
@@ -172,6 +214,7 @@ public class SubCategoryFragment extends Fragment {
             fragment.setArguments(bundle);
             changeFragment(fragment);*/
         } else if (categoryName.toUpperCase().contains("SEED RATE CALCULATOR")) {
+
             Bundle bundle = new Bundle();
             bundle.putInt("calculatortype", Constants.SEED_RATE_CALCULATOR_TYPE);
             bundle.putString("title", categoryName);
@@ -187,6 +230,7 @@ public class SubCategoryFragment extends Fragment {
             getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
 
         } else if (categoryName.toUpperCase().contains("LOSS IN WEIGHT CALCULATOR")) {
+
             Bundle bundle = new Bundle();
             bundle.putInt("calculatortype", Constants.LOSS_IN_WEIGHT_CALCULATOR_TYPE);
             bundle.putString("title", categoryName);
@@ -203,6 +247,8 @@ public class SubCategoryFragment extends Fragment {
 
         } else {
             if (hasChild) {
+                //Toast.makeText(getActivity(), "click", Toast.LENGTH_SHORT).show();
+
                 Bundle bundle = new Bundle();
                 bundle.putInt("categoryId", categoryId);
                 bundle.putString("title", categoryName);

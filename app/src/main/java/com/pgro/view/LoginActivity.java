@@ -4,6 +4,7 @@ import static com.pgro.app.BaseActivity.isTab;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -227,12 +228,17 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                                 Utils.writeBoolToSharedPref(LoginActivity.this, Constants.KEY_IS_REGISTERD, true);
                                 Utils.writeStringToSharedPref(LoginActivity.this, Constants.KEY_PHONE_NO, loginResponse.getUser().getPhone());
 
-                                Log.e("log", "onResponse: " + loginResponse.getUser().getEmail_me());
                                 Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_EMAILME, loginResponse.getUser().getEmail_me());
                                 Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_CALLME, loginResponse.getUser().getCall_me());
                                 Utils.writeIntToSharedPref(LoginActivity.this, Constants.KEY_USER_TEXTME, loginResponse.getUser().getText_me());
 
-                                Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
+                                Toast.makeText(mContext, loginResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                                final Intent intent = new Intent(mContext, MainActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(intent);
+                                finish();
+                                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                //Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                                 //Utils.showDialog(mContext, getString(R.string.login_title), loginResponse.getMessage(), false, Constants.DLG_ACTION_LOGIN_SUCCESS, false);
                             } else if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
 
@@ -248,6 +254,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
                     @Override
                     public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
                         Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                         Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {

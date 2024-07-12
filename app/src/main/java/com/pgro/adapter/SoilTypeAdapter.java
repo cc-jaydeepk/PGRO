@@ -1,7 +1,9 @@
 package com.pgro.adapter;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,6 +38,7 @@ public class SoilTypeAdapter extends ArrayAdapter<SoilTypeVo> {
         return rowview(convertView,position);
     }
 
+    //@SuppressLint("ResourceAsColor")
     private View rowview(View convertView , int position){
 
         SoilTypeVo rowItem = getItem(position);
@@ -49,7 +52,14 @@ public class SoilTypeAdapter extends ArrayAdapter<SoilTypeVo> {
             rowview = flater.inflate(R.layout.custom_row_spinner, null, false);
 
             holder.txtTitle = (TextView) rowview.findViewById(R.id.txt);
-           // holder.imageView = (ImageView) rowview.findViewById(R.id.icon);
+
+            if (position == 0) {
+                // Set the hint text color gray
+                holder.txtTitle.setTextColor(Color.GRAY);
+
+            } /*else {
+                holder.txtTitle.setTextColor(Color.BLUE);
+            }*/
             rowview.setTag(holder);
         }else{
             holder = (viewHolder) rowview.getTag();

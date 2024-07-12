@@ -38,8 +38,8 @@ public class ReportListAdapter extends BaseAdapter {
         layoutInflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
         options = new DisplayImageOptions.Builder()
-                .showImageForEmptyUri(R.drawable.ic_pgro_small)
-                .showImageOnFail(R.drawable.ic_pgro_small)
+                .showImageForEmptyUri(R.drawable.iv_default_img)
+                .showImageOnFail(R.drawable.iv_default_img)
                 .cacheInMemory(true)
                 .cacheOnDisk(true)
                 .imageScaleType(ImageScaleType.EXACTLY_STRETCHED)
@@ -91,15 +91,15 @@ public class ReportListAdapter extends BaseAdapter {
        // ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
         //ImageLoader Change
         Glide.with(mContext)
-                .load(getItem(position).getImage())
+                .load(getItem(position).getImageUrl())
                 .error(R.drawable.iv_default_img)
                 .into(viewHolder.ivReportPicture);
 
 
         if (position % 2 == 0) {
-            viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.offwhite));
+           // viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.offwhite));
         } else {
-            viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
+            //viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.white_bg));
         }
 
        /* if (position == 0) {

@@ -11,75 +11,95 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/header_height" />
 
-    <com.pgro.customview.CustomTextView
-        android:id="@+id/sa_tvTitle"
-        style="@style/screen_title_text"
+    <FrameLayout
+        android:id="@+id/container_body"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/sa_header_layout"
-        android:layout_marginTop="@dimen/screen_title_margin_top"
-        android:text="SEARCH"
-        custom_textview:fonttype="light" />
+        android:layout_height="match_parent"
+        android:layout_below="@+id/sa_header_layout" >
 
-    <LinearLayout
-        android:id="@+id/sa_llSrachContainer"
-        android:layout_width="@dimen/screen_content_width"
-        android:layout_height="@dimen/calc_individual_input_height"
-        android:layout_below="@+id/sa_tvTitle"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/activity_content_margin_top"
-        android:background="@drawable/my_acc_edittext_bg"
-        android:orientation="horizontal"
-        android:weightSum="1">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-        <EditText
-            android:id="@+id/sa_etSearch"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="0.8"
-            android:singleLine="true"
-            android:background="@android:color/transparent"
-            android:padding="@dimen/calc_individual_input_edittext_padding"
-            android:hint="Search"
-            android:textColor="@color/dark_grey" />
+            <com.pgro.customview.CustomTextView
+                android:id="@+id/sa_tvTitle"
+                style="@style/screen_title_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/screen_title_margin_top"
+                android:text="SEARCH"
+                custom_textview:fonttype="light" />
 
-        <ImageView
-            android:id="@+id/sa_ivSearch"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="0.2"
-            android:padding="3dp"
-            android:src="@drawable/ic_search_blue" />
+            <LinearLayout
+                android:id="@+id/sa_llSrachContainer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/calc_individual_input_height"
+                android:layout_below="@+id/sa_tvTitle"
+                android:layout_centerHorizontal="true"
+                android:layout_marginLeft="18dp"
+                android:layout_marginTop="@dimen/activity_content_margin_top"
+                android:layout_marginRight="18dp"
+                android:background="@drawable/my_acc_edittext_bg"
+                android:orientation="horizontal"
+                android:weightSum="1">
 
-    </LinearLayout>
+                <EditText
+                    android:id="@+id/sa_etSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.8"
+                    android:background="@android:color/transparent"
+                    android:hint="Search"
+                    android:padding="@dimen/calc_individual_input_edittext_padding"
+                    android:singleLine="true"
+                    android:textColor="@color/dark_grey" />
 
-    <ListView
-        android:id="@+id/sa_lvSearchResult"
-        android:layout_width="@dimen/screen_content_width"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/sa_llSrachContainer"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="@dimen/footer_height"
-        android:layout_marginTop="@dimen/activity_content_margin_top"
-        android:divider="@null"
-        android:scrollbars="none" />
+                <ImageView
+                    android:id="@+id/sa_ivSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_search_blue" />
 
-    <com.pgro.customview.CustomTextView
-        android:id="@+id/sa_tvNoResuult"
-        style="@style/screen_title_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/sa_llSrachContainer"
-        android:layout_marginTop="100dp"
-        android:text="No results found!"
-        android:visibility="gone"
-        custom_textview:fonttype="regular" />
+            </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/footer_height"
-        android:layout_alignParentBottom="true"
-        android:background="@color/blue_dark" />
+            <ListView
+                android:id="@+id/sa_lvSearchResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/sa_llSrachContainer"
+                android:layout_centerHorizontal="true"
+                android:layout_marginLeft="18dp"
+                android:layout_marginTop="@dimen/activity_content_margin_top"
+                android:layout_marginRight="18dp"
+                android:layout_marginBottom="10dp"
+                android:divider="@null"
+                android:scrollbars="none" />
+
+            <com.pgro.customview.CustomTextView
+                android:id="@+id/sa_tvNoResuult"
+                style="@style/screen_title_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/sa_llSrachContainer"
+                android:layout_marginTop="100dp"
+                android:text="No results found!"
+                android:visibility="gone"
+                custom_textview:fonttype="regular" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/footer_height"
+                android:layout_alignParentBottom="true"
+                android:background="@color/blue_dark"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+    </FrameLayout>
+
+
 
 </RelativeLayout>
 

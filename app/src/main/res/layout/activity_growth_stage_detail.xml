@@ -3,7 +3,7 @@
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
 
     <include
@@ -19,10 +19,11 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/gsda_header_layout"
         android:layout_marginTop="8dp"
-        android:text="@string/growth_stage_lookup"
         android:gravity="center"
+        android:text="@string/growth_stage_lookup"
+        android:textColor="@color/blue_light"
         android:textSize="@dimen/drawer_subtext_size"
-        android:textColor="@color/white"
+        android:visibility="gone"
         custom_textview:fonttype="regular" />
 
     <com.pgro.customview.CustomTextView
@@ -38,15 +39,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/gsda_tvTitle"
-        android:layout_marginTop="8dp"
-        android:text="@string/growth_title_desc"
-        android:textColor="@color/description_text_color"
-        android:paddingRight="8dp"
-        android:paddingLeft="8dp"
-        android:gravity="center"
         android:layout_centerHorizontal="true"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:paddingLeft="8dp"
+        android:visibility="gone"
+        android:paddingRight="8dp"
+        android:text="@string/growth_title_desc"
+        android:textColor="@color/blue_light"
         android:textSize="@dimen/drawer_subtext_size"
-        custom_textview:fonttype="regular" />
+        custom_textview:fonttype="light" />
 
 
     <WebView
@@ -54,8 +56,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/gsda_tvTitleDescription"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="20dp"
         android:background="@android:color/transparent"
         android:cacheColorHint="#00000000" />
 
@@ -63,16 +65,18 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/footer_height"
         android:layout_alignParentBottom="true"
-        android:background="@color/blue_dark" />
+        android:background="@color/blue_dark"
+        android:visibility="gone" />
 
     <ImageView
         android:id="@+id/gsda_ivHelp"
         android:layout_width="@dimen/footer_help_icon_width"
         android:layout_height="@dimen/footer_help_icon_height"
-        android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
-        android:layout_marginBottom="@dimen/footer_help_icon_margin_bottom"
+        android:layout_alignParentBottom="true"
         android:layout_marginRight="@dimen/footer_help_icon_margin_right"
-        android:src="@drawable/ic_help" />
+        android:layout_marginBottom="@dimen/footer_help_icon_margin_bottom"
+        android:src="@drawable/ic_help"
+        android:visibility="gone" />
 
 </RelativeLayout>

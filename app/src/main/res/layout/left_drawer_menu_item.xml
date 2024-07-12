@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/llParent"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/drawer_menu_itemsize"
+        android:background="@color/offwhite"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/txtDrawerMenuItem"
+            style="@style/drawer_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:text="@string/introduction"
+            custom_textview:fonttype="bold" />
+    </LinearLayout>
+</LinearLayout>

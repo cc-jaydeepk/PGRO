@@ -1,15 +1,19 @@
 package com.pgro.view;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -28,9 +32,9 @@ import com.google.gson.Gson;
 import com.jeremyfeinstein.slidingmenu.lib.SlidingMenu;
 import com.pgro.R;
 import com.pgro.app.Constants;
-import com.pgro.fragment.ProfileFragment;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.UpdateProfileRequestVo;
+import com.pgro.responseVo.DeleteUserResponseVo;
 import com.pgro.responseVo.UpdateProfileResponseVo;
 import com.pgro.util.Utils;
 
@@ -55,7 +59,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
     private ImageView ivDrawer, ivSettings, ivSearch, mIvHelp;
     public TextView mTxtMyAccount, mTxtCommuPref, mTxtCustome, mTxtEmailMe, mTxtCallMe, mTextMe;
     public Button mBtnUpdateDetails, mBtnCancel, mBtnSave, mBtnChangePassword;
-    public TextView mTxtChangePassword;
+    public TextView mTxtChangePassword, mTxtAccountDelete;
     public EditText mEdtName, mEdtEmail, mEdtPhone, mEdtCountryCode;
     public CheckBox mCbUpdateEmail, mCbUpdateCall, mCbUpdateText;
     public ImageView ivBack;
@@ -85,98 +89,6 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
 
     private void initView() {
 
-        /*ivDrawer = (ImageView) findViewById(R.id.ic_drawer);
-        ivSettings = (ImageView) findViewById(R.id.ic_settings);
-        ivSearch = (ImageView) findViewById(R.id.hl_ivSearch);
-      //  mIvHelp = (ImageView) findViewById(R.id.ma_ivHelp);
-
-        slidingmenu = new SlidingMenu(this);
-        slidingmenu.setMode(SlidingMenu.LEFT_RIGHT);
-        //slidingmenu.setTouchModeAbove(SlidingMenu.TOUCHMODE_FULLSCREEN);
-        slidingmenu.setShadowWidthRes(R.dimen.shadow);
-        slidingmenu.setShadowDrawable(R.drawable.shadow);
-        slidingmenu.setSecondaryShadowDrawable(R.drawable.right_shadow);
-        slidingmenu.setBehindOffsetRes(R.dimen.behindres);
-        slidingmenu.setFadeDegree(0.35f);
-
-        slidingmenu.attachToActivity(this, SlidingMenu.SLIDING_CONTENT);
-        slidingmenu.setMenu(R.layout.drawer_left_menu_layout);
-        slidingmenu.setSecondaryMenu(R.layout.drawer_right_menu);
-
-
-        slidingmenu.setOnOpenedListener(new SlidingMenu.OnOpenedListener() {
-            @Override
-            public void onOpened() {
-
-                if (!isSecondaryMenuOpen)
-                    ivDrawer.setImageResource(R.drawable.ic_close);
-            }
-        });
-
-        slidingmenu.setOnClosedListener(new SlidingMenu.OnClosedListener() {
-            @Override
-            public void onClosed() {
-                isSecondaryMenuOpen = false;
-                ivDrawer.setImageResource(R.drawable.ic_hamburger);
-                ivSettings.setImageResource(R.drawable.ic_settings);
-            }
-        });
-
-        slidingmenu.setSecondaryOnOpenListner(new SlidingMenu.OnOpenListener() {
-            @Override
-            public void onOpen() {
-                isSecondaryMenuOpen = true;
-                ivSettings.setImageResource(R.drawable.ic_close);
-            }
-        });*/
-
-
-        /*ivDrawer.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                if (slidingmenu.isMenuShowing()) {
-
-                    slidingmenu.toggle(true);
-                } else {
-                    slidingmenu.toggle(true);
-                }
-            }
-        });*/
-
-
-        /*ivSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                if (slidingmenu.isSecondaryMenuShowing()) {
-                    slidingmenu.showSecondaryMenu(true);
-                } else {
-                    slidingmenu.showSecondaryMenu(true);
-                }
-            }
-        });*/
-
-        /*ivSearch.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent searchIntent = new Intent(MyProfileActivity.this, SearchActivity.class);
-                startActivity(searchIntent);
-                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-            }
-        });*/
-
-        /*mIvHelp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent helpIntent = new Intent(MyProfileActivity.this, HelpActivity.class);
-                startActivity(helpIntent);
-                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-            }
-        });*/
-
         ivBack = (ImageView) findViewById(R.id.ahl_ivBack);
         mTxtMyAccount = findViewById(R.id.txtMyAccount);
         mBtnUpdateDetails = findViewById(R.id.btnUpdateDetails);
@@ -190,14 +102,14 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
         mTxtCallMe = findViewById(R.id.txtCallMe);
         mTextMe = findViewById(R.id.textMe);
         mBtnSave = findViewById(R.id.btnSave);
-        //mBtnChangePassword = findViewById(R.id.btnChangePassword);
         mTxtChangePassword = findViewById(R.id.txtChangePassword);
+        mTxtAccountDelete = findViewById(R.id.txtAccountDelete);
         mCbUpdateEmail = findViewById(R.id.cbUpdateEmail);
         mCbUpdateCall = findViewById(R.id.cbUpdateCall);
         mCbUpdateText = findViewById(R.id.cbUpdateText);
         mEdtCountryCode = findViewById(R.id.edtCountryCode);
 
-        mTxtMyAccount.setTypeface(faceRegular);
+        mTxtMyAccount.setTypeface(face);
         mBtnUpdateDetails.setTypeface(face);
         mBtnCancel.setTypeface(face);
         mEdtName.setTypeface(face);
@@ -210,8 +122,9 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
         mTxtCallMe.setTypeface(face);
         mTextMe.setTypeface(face);
         mBtnSave.setTypeface(face);
-       // mBtnChangePassword.setTypeface(face);
+        // mBtnChangePassword.setTypeface(face);
         mTxtChangePassword.setTypeface(faceBold);
+        mTxtAccountDelete.setTypeface(faceBold);
 
         mEdtName.setEnabled(false);
         mEdtName.setFocusable(false);
@@ -257,9 +170,6 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
         if (splitResult != null) {
             countryCode = splitResult[0];
             mainNumber = splitResult[1];
-
-        } else {
-
         }
 
         mEdtName.setText(storedName);
@@ -287,8 +197,14 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
         mBtnCancel.setOnClickListener(this);
         mBtnUpdateDetails.setOnClickListener(this);
         mBtnSave.setOnClickListener(this);
-       // mBtnChangePassword.setOnClickListener(this);
         mTxtChangePassword.setOnClickListener(this);
+
+        mTxtAccountDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showDeleteAccountDialog();
+            }
+        });
 
 
     }
@@ -345,14 +261,12 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                 } else if (isEditTextEmpty(mEdtEmail)) {
                     mEdtEmail.setError(getString(R.string.enter_email));
                     mEdtEmail.requestFocus();
-                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
                 } else if (!Utils.isValidEmail(mEdtEmail.getText().toString().trim())) {
                     mEdtEmail.setError(getString(R.string.enter_valid_email));
                     mEdtEmail.requestFocus();
                 } else if (isEditTextEmpty(mEdtPhone)) {
                     mEdtPhone.setError(getString(R.string.enter_phone));
                     mEdtPhone.requestFocus();
-                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
                 } else if (mEdtPhone.length() < 10 || mEdtPhone.length() > 10) {
                     mEdtPhone.setError(getString(R.string.password_max_length));
                     mEdtPhone.requestFocus();
@@ -361,33 +275,23 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                 } else {
                     updateUserProfile();
                 }
-
                 break;
-
-            /*case R.id.btnChangePassword:
-                *//*Fragment fragment = new ChangePasswordFragment();
-                changeFragment(fragment);*//*
-                final Intent intent = new Intent(mContext, ChangePasswordActivity.class);
-                startActivity(intent);
-                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                //finish();
-                break;*/
 
             case R.id.txtChangePassword:
-                /*Fragment fragment = new ChangePasswordFragment();
-                changeFragment(fragment);*/
                 final Intent intent = new Intent(mContext, ChangePasswordActivity.class);
                 startActivity(intent);
                 overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                 //finish();
                 break;
+
+            case R.id.txtAccountDelete:
+                showDeleteAccountDialog();
 
             case R.id.btnCancel:
                 finish();
                 break;
         }
     }
-
 
 
     private boolean isEditTextEmpty(EditText editText) {
@@ -540,27 +444,14 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                                 } else {
                                     mCbUpdateText.setChecked(false);
                                 }
-
-                                /*mCbUpdateEmail.setEnabled(false);
-                                mCbUpdateCall.setEnabled(false);
-                                mCbUpdateText.setEnabled(false);*/
-
                                 mBtnSave.setVisibility(View.GONE);
 
-//                                Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_ID, updateProfileResponseVo.getUser().getId());
-//
-//                                Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_EMAILME, updateProfileResponseVo.getUser().getEmail_me());
-//                                Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_CALLME, updateProfileResponseVo.getUser().getCall_me());
-//                                Utils.writeIntToSharedPref(getActivity(), Constants.KEY_USER_TEXTME, updateProfileResponseVo.getUser().getText_me());
-//
-//                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_USER_NAME, updateProfileResponseVo.getUser().getName());
-//                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_USER_EMAIL, updateProfileResponseVo.getUser().getEmail());
-//                                Utils.writeStringToSharedPref(getActivity(), Constants.KEY_PHONE_NO, updateProfileResponseVo.getUser().getPhone());
-//                                Utils.writeBoolToSharedPref(getActivity(), Constants.KEY_IS_REGISTERD, true);
 
                                 Utils.showDialog(mContext, getString(R.string.update_profile_title), updateProfileResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, false);
                             } else if (updateProfileResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 Utils.showDialog(mContext, getString(R.string.update_profile_title), updateProfileResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            } else if (updateProfileResponseVo.getStatusCode() == 2) {
+                                Utils.showDialog(mContext, getString(R.string.update_profile_title), updateProfileResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
@@ -576,6 +467,117 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                             mProgressDialog.dismiss();
                         }
                         Utils.showDialog(mContext, getString(R.string.update_profile_title), getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
+
+                        if (error.getErrorCode() != 0) {
+                            // received ANError from server
+                            Log.d(TAG, "onError errorCode : " + error.getErrorCode());
+                            Log.d(TAG, "onError errorBody : " + error.getErrorBody());
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        } else {
+                            Log.d(TAG, "onError errorDetail : " + error.getErrorDetail());
+                        }
+                    }
+                });
+    }
+
+    private void showDeleteAccountDialog() {
+        // Inflate the custom layout/view
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.progress_dialog, null);
+        TextView titleMessage = dialogView.findViewById(R.id.tvMessage);
+        titleMessage.setText("Are you sure you want to delete account?");
+
+        // Build the dialog
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(dialogView)
+                .setCancelable(false)
+                .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        mProgressDialog = Utils.showProgressDialog(mContext, getString(R.string.app_name), getString(R.string.submitting));
+                        mProgressDialog.setCancelable(false);
+                        getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                        mProgressDialog.show();
+                        deleteUser();
+                    }
+                })
+                .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        // Handle the No button action
+                        dialog.dismiss();
+                    }
+                });
+
+        // Create and show the dialog
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    private void deleteUser() {
+
+        String storedAuthToken = Utils.readStringFromSharedPref((Activity) mContext, Constants.KEY_AUTH_TOKEN, "");
+        int userId = Utils.readIntFromSharedPref(MyProfileActivity.this, Constants.KEY_USER_ID, 0);
+
+        String url = ApiConstants.API_DELETE_USER + userId;
+
+        AndroidNetworking.delete(ApiConstants.WS_BASE_URL + url)
+                //.addJSONObjectBody(logoutUserJson)
+                .addHeaders(ApiConstants.KEY_AUH_TOKEN, storedAuthToken)
+                .setTag(mContext)
+                .setPriority(Priority.MEDIUM)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d(TAG, "onResponse object : " + response.toString());
+
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
+                        //hhffgfhjygghnhgjnhgf
+
+                        Gson gson = new Gson();
+                        DeleteUserResponseVo deleteUserResponseVo;
+                        // LogoutResponseVo logoutResponseVo;
+                        deleteUserResponseVo = gson.fromJson(response.toString(), DeleteUserResponseVo.class);
+
+                        try {
+                            if (deleteUserResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
+                                Utils.clearAllPreferences(mContext);
+                                // Toast.makeText(mContext, deleteUserResponseVo.getMessage(), Toast.LENGTH_LONG).show();
+
+                                Utils.showDialog(mContext, getString(R.string.delete_user_title), deleteUserResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
+                            } else if (deleteUserResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                // Toast.makeText(mContext, deleteUserResponseVo.getMessage(), Toast.LENGTH_LONG).show();
+                                Utils.showDialog(mContext, mContext.getString(R.string.delete_user_title), deleteUserResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            }
+                        } catch (Exception e) {
+                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                        }
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
+
+                        /*if (progressDialog != null && progressDialog.isShowing()) {
+                            progressDialog.dismiss();
+                        }*/
+                        Utils.showDialog(mContext, mContext.getString(R.string.delete_user_title), mContext.getString(R.string.something_wrong), false, Constants.DLG_NO_ACTION, true);
 
                         if (error.getErrorCode() != 0) {
                             // received ANError from server

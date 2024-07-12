@@ -199,6 +199,10 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
 
                     @Override
                     public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
                        // Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                         Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {

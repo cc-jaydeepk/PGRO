@@ -1,6 +1,5 @@
 package com.pgro.fragment;
 
-import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 
@@ -8,7 +7,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,20 +15,16 @@ import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
-import com.pgro.adapter.ProductCategoryAdapter;
 import com.pgro.adapter.ProductCategoryUpdateAdapter;
 import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
-import com.pgro.dao.CategoryDataDao;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.util.Utils;
-import com.pgro.view.CreateReportActivity;
-import com.pgro.view.LoginActivity;
-import com.pgro.view.PestAndDiseaseActivity;
-import com.pgro.view.PestsAndDiseaseDetailActivity;
+import com.pgro.view.MainActivity;
 
 import java.util.ArrayList;
 
@@ -41,13 +35,13 @@ public class HomeUpdateFragment extends Fragment {
     private Typeface faceBold = null;
 
     public TextView mTxtPgroMonitor, mTctCreateReport;
-    //  public TextView mTxtCategoryMain, mTxtCategorySub;
     public ListView mLvCategoriesId;
     private CategoryDao categoryDao;
     public ArrayList<CategoryVo> mCategoryList;
     private ProductCategoryUpdateAdapter mCategoryListAdapter;
     public FrameLayout mFragmeLayout;
     public RelativeLayout mRlCreateReport;
+    int userId;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -69,6 +63,8 @@ public class HomeUpdateFragment extends Fragment {
         faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
         faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
 
+        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
+
         initView(rootView);
 
         return rootView;
@@ -78,8 +74,6 @@ public class HomeUpdateFragment extends Fragment {
 
         mTxtPgroMonitor = rootView.findViewById(R.id.txtPgroMonitor);
         mTctCreateReport = rootView.findViewById(R.id.tctCreateReport);
-        // mTxtCategoryMain = rootView.findViewById(R.id.txtCategoryMain);
-        //  mTxtCategorySub = rootView.findViewById(R.id.txtCategorySub);
         mLvCategoriesId = rootView.findViewById(R.id.lvCategories);
         mFragmeLayout = rootView.findViewById(R.id.frame_home_container_body);
         mRlCreateReport = rootView.findViewById(R.id.rlCreateReport);
@@ -115,21 +109,21 @@ public class HomeUpdateFragment extends Fragment {
                 intent.putExtra("pestOrDisease", pestOrDisease);
                 startActivity(intent);*/
 
-                Fragment fragment = new CreateReportFragment();
-                //fragment.setArguments(bundle);
-                changeFragment(fragment);
+                if (userId == 0) {
+                    Toast.makeText(getActivity(), "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    Fragment fragment = new CreateReportFragment();
+                    changeFragment(fragment);
+                }
+
+
             }
         });
     }
 
     private void setData() {
-
         mCategoryList = new ArrayList<>();
-
-        //mCategoryList = categoryDao.getCategoryParentIDVo(Constants.GROWTH_STAGE_CATEGORY_ID);
-        //mCategoryList = categoryDao.getCryptoCategories(Constants.CRYPTO_CATEGORY_ID);
         mCategoryList = categoryDao.getAllCryptoCategories();
-
     }
 
     private void openScreen(int position) {
@@ -152,13 +146,11 @@ public class HomeUpdateFragment extends Fragment {
 
     private void changeFragment(Fragment fragment) {
         if (fragment != null) {
-
             FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
             fragmentTransaction.setCustomAnimations(R.anim.enter_from_right, R.anim.exit_to_left, R.anim.enter_from_left, R.anim.exit_to_right);
             fragmentTransaction.replace(R.id.container_body, fragment);
             fragmentTransaction.addToBackStack("" + fragmentManager.getBackStackEntryCount());
-            // getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
             fragmentTransaction.commit();
 
         }

@@ -6,9 +6,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.pgro.R;
 import com.pgro.dataBean.CategoryVo;
 
@@ -66,6 +68,7 @@ public class ProductCategoryAdapter extends BaseAdapter {
         ViewHolder viewHolder;
         if (convertView == null) {
             convertView = layoutInflater.inflate(R.layout.product_category_item_layout, parent, false);
+            //convertView = layoutInflater.inflate(R.layout.product_category_item_layout_new, parent, false);
             viewHolder = new ViewHolder(convertView);
             convertView.setTag(viewHolder);
         } else {
@@ -106,8 +109,7 @@ public class ProductCategoryAdapter extends BaseAdapter {
             viewHolder.greenView.setBackgroundColor(colorArrayList.get(position));
         }
 
-        if(getCount() == 1)
-        {
+        if (getCount() == 1) {
             viewHolder.greenView.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner));
             viewHolder.llContainer.setBackground(mContext.getResources().getDrawable(R.drawable.round_square_right_top_bottom_corner));
             GradientDrawable bgShape = (GradientDrawable) mContext.getResources().getDrawable(R.drawable.round_square_left_top_bottom_corner);
@@ -115,6 +117,10 @@ public class ProductCategoryAdapter extends BaseAdapter {
         }
 
         viewHolder.tvCategoryTitle.setText(getItem(position).getmCategoryName().toUpperCase());
+        Glide.with(mContext)
+                .load(getItem(position).getImageUrls())
+                .error(R.drawable.iv_default_img)
+                .into(viewHolder.mCategoryLogo);
 
         return convertView;
 
@@ -124,11 +130,13 @@ public class ProductCategoryAdapter extends BaseAdapter {
         View greenView;
         TextView tvCategoryTitle;
         LinearLayout llContainer;
+        ImageView mCategoryLogo;
 
         public ViewHolder(View view) {
             llContainer = (LinearLayout) view.findViewById(R.id.pcil_llContainer);
             tvCategoryTitle = (TextView) view.findViewById(R.id.pcil_tvCategoryTitle);
             greenView = view.findViewById(R.id.clf_greenView);
+            mCategoryLogo = view.findViewById(R.id.ivCategoryLogo);
 
         }
     }

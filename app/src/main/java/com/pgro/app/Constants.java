@@ -25,6 +25,7 @@ public class Constants {
     public static final String KEY_TIMESTAMP = "KEY_TIMESTAMP";
     public static final String KEY_INSTANCE_ID = "KEY_INSTANCE_ID";
     public static final String KEY_CATEGORY_NAME = "KEY_CATEGORY_NAME";
+    public static final String KEY_WEED_CONTROL = "KEY_WEED_CONTROL";
 
     // alert dialog actions
     public static final int DLG_NO_ACTION = 0;
@@ -44,6 +45,7 @@ public class Constants {
     public static final int DLG_ACTION_RESET_PASS = 8;
     public static final int DLG_ACTION_UPDATE_PROFILE = 10;
     public static final int DLG_ACTION_LOGOUT_USER = 11;
+    public static final int DLG_ACTION_DELETE_USER = 13;
     public static final int DLG_ACTION_CHANGE_PASSWORD = 12;
 
 

@@ -17,6 +17,7 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
@@ -25,15 +26,17 @@ import com.pgro.adapter.PestAndDiseasListAdapter;
 import com.pgro.adapter.ProductCategoryAdapter;
 import com.pgro.adapter.SubCategoryAdapter;
 import com.pgro.app.Constants;
+import com.pgro.app.OnItemPestDieasesListener;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dataBean.CategoryVo;
+import com.pgro.util.Utils;
 import com.pgro.view.PestAndDiseaseActivity;
 import com.pgro.view.PestsAndDiseaseDetailActivity;
 
 import java.util.ArrayList;
 
 
-public class PestAndDiseaseFragment extends Fragment {
+public class PestAndDiseaseFragment extends Fragment implements OnItemPestDieasesListener {
     private Typeface face = null;
     private Typeface faceRegular = null;
     private Typeface faceBold = null;
@@ -44,6 +47,7 @@ public class PestAndDiseaseFragment extends Fragment {
 
     int categoryId;
     String categoryName;
+    public boolean isHeader = false;
 
     private CategoryDao categoryDao;
     // private PestAndDiseasCategoryAdapter mSubCategory;
@@ -52,6 +56,7 @@ public class PestAndDiseaseFragment extends Fragment {
     private ArrayList<CategoryVo> mHeaderItemsList;
     private ArrayList<CategoryVo> mMergedList;
     private ArrayList<CategoryVo> mChildItemsList;
+    int userId;
 
 
     @Override
@@ -78,6 +83,7 @@ public class PestAndDiseaseFragment extends Fragment {
 
         Log.e("CATEGORY", "onCreateView: " + categoryId);
         Log.e("CATEGORY", "onCreateView: " + categoryName);
+        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
 
         initView(rootView);
 
@@ -102,6 +108,7 @@ public class PestAndDiseaseFragment extends Fragment {
         /*mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mCategoryList);
         mLvPeasCategory.setAdapter(mSubCategory);*/
 
+        // mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mMergedList, new PestAndDiseaseFragment());
         mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mMergedList);
         mLvVarieties.setAdapter(mSubCategory);
 
@@ -109,17 +116,26 @@ public class PestAndDiseaseFragment extends Fragment {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
-                openScreen(position);
+                if (mMergedList != null && mMergedList.size() > 0) {
+                    if (!mMergedList.get(position).ismIsHeader()) {
+                        openScreen(position);
+                    }
+                }
             }
         });
+
 
         mRlCreateReport.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
-                Fragment fragment = new CreateReportFragment();
-                //fragment.setArguments(bundle);
-                changeFragment(fragment);
+                if (userId == 0) {
+                    Toast.makeText(getActivity(), "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    Fragment fragment = new CreateReportFragment();
+                    changeFragment(fragment);
+                }
+
             }
         });
     }
@@ -137,6 +153,7 @@ public class PestAndDiseaseFragment extends Fragment {
 
         startActivity(intent);
         getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
+
 
         Bundle bundle = new Bundle();
         bundle.putString("data", mMergedList.get(position).getmDiscription());
@@ -160,6 +177,9 @@ public class PestAndDiseaseFragment extends Fragment {
         mMergedList = new ArrayList<>();
 
         for (int i = 0; i < mHeaderItemsList.size(); i++) {
+
+            mHeaderItemsList.get(i).ismIsHeader();
+            Log.e("LOG", "setData: " + mHeaderItemsList.get(i).ismIsHeader());
 
 
             mHeaderItemsList.get(i).setmIsHeader(true);
@@ -193,5 +213,13 @@ public class PestAndDiseaseFragment extends Fragment {
             fragmentTransaction.commit();
 
         }
+    }
+
+    @Override
+    public void onItemClicked(int position, boolean ismIsHeader) {
+        isHeader = ismIsHeader;
+        Log.e("DFTRYF", "onItemClicked: " + ismIsHeader);
+        //openScreen(position);
+        //Toast.makeText(getActivity(), "Item at position " + ismIsHeader, Toast.LENGTH_SHORT).show();
     }
 }

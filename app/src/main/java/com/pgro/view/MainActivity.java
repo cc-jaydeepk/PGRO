@@ -60,6 +60,7 @@ import com.pgro.fragment.PeasFragment;
 import com.pgro.fragment.PestsAndDiseaseFragment;
 import com.pgro.fragment.ProfileFragment;
 import com.pgro.fragment.ReportsFragment;
+import com.pgro.fragment.SubCategoryFragment;
 import com.pgro.fragment.ViningPeasFragment;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.GetUpdateRequestVo;
@@ -93,12 +94,16 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     private CropTypeDao cropTypeDao;
     private SoilTypeDao soilTypeDao;
     private String[] values = new String[2];
-
+    public ArrayList<CategoryVo> mCategoryList;
     public String deviceId;
 
     public ImageView mIcMenuProfile, mIcMenuNotes, mIcMenuHome, mIcMenuCalculator;
     public TextView mLlMenuTxtLogout;
     public static ProgressDialog progressDialog;
+    int userId;
+    public boolean isSkipLogin;
+
+    private LinearLayout ll_leftDrawerMenuContainerEmpty;
 
 
     @Override
@@ -126,9 +131,12 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
      */
     private void initView() {
 
-        final int userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
-        Log.e("SDFFFF", "USER ID: " + userId);
+        userId = Utils.readIntFromSharedPref(MainActivity.this, Constants.KEY_USER_ID, 0);
 
+
+       /* Intent intent = getIntent();
+        boolean isSkipUser = intent.getBooleanExtra("skip", false);
+        Log.e("SDFFFF", "USER ID: " + isSkipUser);*/
 
         mIcMenuProfile = findViewById(R.id.icMenuProfile);
         mIcMenuCalculator = findViewById(R.id.icMenuCalculator);
@@ -250,6 +258,34 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             mLlMenuTxtLogout.setText("Logout");
         }
 
+
+        mllLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                slidingmenu.toggle(false);
+                isSecondaryMenuOpen = false;
+                ivDrawer.setImageResource(R.drawable.ic_hamburger);
+                ivSettings.setImageResource(R.drawable.ic_settings);
+
+                String textStatus = mLlMenuTxtLogout.getText().toString();
+                if (textStatus.equalsIgnoreCase("Logout")) {
+
+                    showProgressDialog();
+
+                } else {
+
+
+                    Intent logoutIntent = new Intent(MainActivity.this, LandingActivity.class);
+                    logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(logoutIntent);
+                    finish();
+                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                }
+
+            }
+        });
+
         mllIntroduction.setOnClickListener(this);
         mllPeas.setOnClickListener(this);
         mllFieldBeans.setOnClickListener(this);
@@ -261,7 +297,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mllGrowhtStage.setOnClickListener(this);
         mllCalculator.setOnClickListener(this);
         mllReports.setOnClickListener(this);
-        mllLogout.setOnClickListener(this);
+        // mllLogout.setOnClickListener(this);
         mllCheckUpdate.setOnClickListener(this);
         // mIcMenuProfile.setOnClickListener(this);
 
@@ -341,7 +377,14 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     }
 
     public void setHomeFragment() {
+        updateDrawerMenu();
         Fragment fragment = new HomeUpdateFragment();
+
+        if (slidingmenu.isSecondaryMenuShowing()) {
+            slidingmenu.toggle(true);
+        }
+
+        // slidingmenu.toggle(true);
 
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -535,14 +578,17 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 break;
 
             case R.id.llmenuItemLogout:
+
                 String textStatus = mLlMenuTxtLogout.getText().toString();
                 if (textStatus.equalsIgnoreCase("Logout")) {
 
                     showProgressDialog();
 
                 } else {
-                    Intent searchIntent = new Intent(MainActivity.this, LandingActivity.class);
-                    startActivity(searchIntent);
+                    //slidingMenu.toggle();
+                    Intent logoutIntent = new Intent(MainActivity.this, LandingActivity.class);
+                    logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(logoutIntent);
                     finish();
                     overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
                 }
@@ -621,13 +667,17 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                             if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
 
                                 Utils.clearAllPreferences(mContext);
-                                //showProgressDialog(MainActivity.this, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_CLOSE_APP, true);
 
-                                // Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
+                                /*slidingmenu.toggle(false);
+                                isSecondaryMenuOpen = false;
+                                ivDrawer.setImageResource(R.drawable.ic_hamburger);
+                                ivSettings.setImageResource(R.drawable.ic_settings);  */                              // Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
                                 Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
                             } else if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
 
                                 Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            } else if (logoutResponseVo.getStatusCode() == 2) {
+                                Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
@@ -973,6 +1023,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         // Handle the Yes button action
+
                         mProgressDialog = Utils.showProgressDialog(mContext, getString(R.string.app_name), getString(R.string.submitting));
                         mProgressDialog.setCancelable(false);
                         getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
@@ -992,5 +1043,113 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         dialog.show();
     }
 
+    private void updateDrawerMenu() {
+        try {
+            if (categoryDao != null) {
+                slidingmenu.setMenu(R.layout.drawer_left_menu_empty);
+                ll_leftDrawerMenuContainerEmpty = (LinearLayout) findViewById(R.id.ll_leftDrawerMenuContainerEmpty);
+                mCategoryList = categoryDao.getAllCryptoCategories();
+
+                for (int i = 0; i < mCategoryList.size() + 2; i++) {
+                    View mDrawerItem = LayoutInflater.from(this).inflate(R.layout.left_drawer_menu_item, null, false);
+                    LinearLayout llParent = (LinearLayout) mDrawerItem.findViewById(R.id.llParent);
+                    TextView txtDrawerMenuItem = (TextView) mDrawerItem.findViewById(R.id.txtDrawerMenuItem);
+
+                    if (i == 0) {
+                        LinearLayout.LayoutParams llParentParams = (LinearLayout.LayoutParams) llParent.getLayoutParams();
+                        llParentParams.setMargins(20, 80, 20, 20);
+                        llParentParams.topMargin = 80;
+                        llParent.setLayoutParams(llParentParams);
+                        txtDrawerMenuItem.setText("Home");
+
+                        llParent.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                               if(slidingmenu.isMenuShowing()) {
+                                   slidingmenu.toggle(true);
+                                    //Toast.makeText(mContext, "DENISHAJSIKDHc", Toast.LENGTH_LONG).show();
+                                }
+                                setHomeFragment();
+                            }
+                        });
+                    } else if (i < mCategoryList.size() + 1) {
+                        txtDrawerMenuItem.setText(mCategoryList.get(i - 1).getmCategoryName());
+                        int position = i - 1;
+                        llParent.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                int categoryId = mCategoryList.get(position).getmCategoryId();
+                                int categoryParentId = mCategoryList.get(position).getmCategoryParentID();
+                                String categoryName = mCategoryList.get(position).getmCategoryName();
+                                String pestAndDieses = mCategoryList.get(position).getPestOrDiseases();
+                                Bundle bundle = new Bundle();
+                                bundle.putInt("myIntKey", categoryId);
+                                bundle.putString(Constants.CATEGORY_NAME, categoryName);
+
+                                Utils.writeStringToSharedPref(MainActivity.this, Constants.KEY_CATEGORY_NAME, categoryName);
+
+                                Fragment fragment = new SubCategoryFragment();
+                                fragment.setArguments(bundle);
+                                changeFragment(fragment);
+                            }
+                        });
+
+                    } else {
+                        //txtDrawerMenuItem.setText("Logout");
+                        if (userId == 0) {
+                            txtDrawerMenuItem.setText("Login");
+                            String textStatus = txtDrawerMenuItem.getText().toString();
+                            if (textStatus.equalsIgnoreCase("Login")) {
+                                llParent.setOnClickListener(new View.OnClickListener() {
+                                    @Override
+                                    public void onClick(View view) {
+                                        if (slidingmenu.isMenuShowing()) {
+                                            slidingmenu.toggle(true);
+                                        }
+
+                                        Intent logoutIntent = new Intent(MainActivity.this, LandingActivity.class);
+                                        logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                        startActivity(logoutIntent);
+                                        finish();
+                                        overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                    }
+                                });
+                            }
+
+                        } else {
+                            txtDrawerMenuItem.setText("Logout");
+                            String textStatus = txtDrawerMenuItem.getText().toString();
+                            if (textStatus.equalsIgnoreCase("Logout")) {
+                                llParent.setOnClickListener(new View.OnClickListener() {
+                                    @Override
+                                    public void onClick(View view) {
+                                        if (slidingmenu.isSecondaryMenuShowing()) {
+                                            slidingmenu.toggle(true);
+                                        }
+                                        if(slidingmenu.isMenuShowing()) {
+                                            slidingmenu.toggle(true);
+                                            //Toast.makeText(mContext, "DENISHAJSIKDHc", Toast.LENGTH_LONG).show();
+                                        }
+                                        showProgressDialog();
+                                    }
+                                });
+
+                            }
+                        }
+                    }
+
+                    if (i % 2 == 0) {
+                        llParent.setBackgroundColor(getResources().getColor(R.color.white_bg));
+                    } else {
+                        llParent.setBackgroundColor(getResources().getColor(R.color.offwhite));
+                    }
+
+                    ll_leftDrawerMenuContainerEmpty.addView(mDrawerItem);
+                }
+            }
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
+    }
 
 }

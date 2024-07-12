@@ -18,6 +18,7 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
     private Button mBtnRegister, mBtnLogin, mBtnSkip;
     public static boolean isTab = false;
     private TextView mTextview, mTxtCustome, mTxtSecCustome, mTxtAlredyAcc;
+    public boolean isSkipLogin = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,19 +69,21 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
         switch (view.getId()) {
             case R.id.btnRegister:
                 intent = new Intent(LandingActivity.this, RegisterUpdateActivity.class);
-               // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-               // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
                 break;
 
             case R.id.btnLogin:
                 intent = new Intent(LandingActivity.this, LoginActivity.class);
-               // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
                 break;
             case R.id.btnSkip:
+                isSkipLogin = true;
                 intent = new Intent(LandingActivity.this, MainActivity.class);
+                //intent.putExtra("skip", isSkipLogin);
                 startActivity(intent);
                 break;
         }

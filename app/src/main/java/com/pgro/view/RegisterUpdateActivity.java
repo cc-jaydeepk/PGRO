@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat;
 import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
@@ -17,6 +18,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
@@ -24,6 +27,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -61,12 +65,15 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
     public String deviceId;
     public CheckBox mCbEmail, mCbCall, mCbText;
     public CheckBox mCbPrivacyPolicy, mCbTermsandCondition;
+    public ImageView mPasswordToggle, mConfirmPasswordToggle;
     public TextView mTetRegistration, mTxtCommuPref, mTxtCustome, mTxtConformText, mTxtEmailMe, mTxtCallMe, mTextMe, mTxtPrivacyPolicy, mTxtTermsAndCondition;
     /*public int isEmail = 0;
     public int isCall = 0;
     public int isText = 0;*/
     public boolean isCheckedPrivacyPolicy = false;
     public boolean isCheckedTerms = false;
+    private boolean isPasswordVisible = false;
+    private boolean isComfirmPasswordVisible = false;
 
 
     @Override
@@ -111,6 +118,8 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
         mTextMe = findViewById(R.id.textMe);
         mTxtPrivacyPolicy = findViewById(R.id.txtPrivacyPolicy);
         mTxtTermsAndCondition = findViewById(R.id.txtTermsAndCondition);
+        mPasswordToggle = findViewById(R.id.passwordToggle);
+        mConfirmPasswordToggle = findViewById(R.id.confirmPasswordToggle);
 
         mTetRegistration.setTypeface(face);
         mEdtName.setTypeface(face);
@@ -139,9 +148,47 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
 
         mBtnCancel.setOnClickListener(this);
         mBtnRegister.setOnClickListener(this);
+        mTxtPrivacyPolicy.setOnClickListener(this);
+        mTxtTermsAndCondition.setOnClickListener(this);
 
         mCbPrivacyPolicy.setOnCheckedChangeListener(this);
         mCbTermsandCondition.setOnCheckedChangeListener(this);
+
+        mPasswordToggle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isPasswordVisible) {
+                    // Hide Password
+                    mEdtPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                    mPasswordToggle.setImageResource(R.drawable.ic_show);
+                } else {
+                    // Show Password
+                    mEdtPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                    mPasswordToggle.setImageResource(R.drawable.ic_hide_psw);
+                }
+                // Move the cursor to the end of the text
+                mEdtPassword.setSelection(mEdtPassword.length());
+                isPasswordVisible = !isPasswordVisible;
+            }
+        });
+
+        mConfirmPasswordToggle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isComfirmPasswordVisible) {
+                    // Hide Password
+                    mEdtConfirmPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                    mConfirmPasswordToggle.setImageResource(R.drawable.ic_show);
+                } else {
+                    // Show Password
+                    mEdtConfirmPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                    mConfirmPasswordToggle.setImageResource(R.drawable.ic_hide_psw);
+                }
+                // Move the cursor to the end of the text
+                mEdtConfirmPassword.setSelection(mEdtConfirmPassword.length());
+                isComfirmPasswordVisible = !isComfirmPasswordVisible;
+            }
+        });
 
 
     }
@@ -226,8 +273,19 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
                 finish();
                 break;
 
+
             case R.id.btnRegister:
                 validateInputs();
+                break;
+
+            case R.id.txtPrivacyPolicy:
+                Intent privacyntent = new Intent(RegisterUpdateActivity.this, PrivacyPolicyActivity.class);
+                startActivity(privacyntent);
+                break;
+
+            case R.id.txtTermsAndCondition:
+                Intent teramCond = new Intent(RegisterUpdateActivity.this, TermsAndConditionActivity.class);
+                startActivity(teramCond);
                 break;
         }
     }
@@ -408,7 +466,13 @@ public class RegisterUpdateActivity extends AppCompatActivity implements View.On
                                 Utils.writeStringToSharedPref(RegisterUpdateActivity.this, Constants.KEY_PHONE_NO, registerResponseVo.getUser().getPhone());
                                 Utils.writeBoolToSharedPref(RegisterUpdateActivity.this, Constants.KEY_IS_REGISTERD, true);
 
-                                Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
+                                Toast.makeText(mContext, registerResponseVo.getMessage(), Toast.LENGTH_SHORT).show();
+                                final Intent intent = new Intent(mContext, MainActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(intent);
+                                finish();
+                                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                //Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
                             } else if (registerResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 if (registerResponseVo.getUserId() > 0) {
                                     Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ALREADY_REGISTRATION, true);

@@ -33,7 +33,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.75"
-            android:background="#FAF6F6"
+            android:background="@color/list_color"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingTop="10dp"

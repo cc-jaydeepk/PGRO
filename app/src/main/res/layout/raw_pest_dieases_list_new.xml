@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/txtHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:text="mainTextsfjbjfm"
+        android:textColor="@color/green_1" />
+
+
+    <LinearLayout
+        android:id="@+id/linearList"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/drawer_menu_itemsize"
+        android:layout_margin="5dp"
+        android:layout_marginBottom="15dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:weightSum="1">
+
+        <!--   <View
+               android:id="@+id/clf_greenView"
+               android:layout_width="0dp"
+               android:layout_height="match_parent"
+               android:layout_weight="0.3" />-->
+
+        <ImageView
+            android:id="@+id/ivPeaseImage"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.25"
+            android:scaleType="fitXY"
+            android:src="@drawable/iv_default_img" />
+
+        <LinearLayout
+            android:id="@+id/pcil_llContainer"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.75"
+            android:background="@color/list_color"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:weightSum="1">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.9"
+                android:orientation="vertical">
+
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/pcil_tvCategoryTitle"
+                    style="@style/category_list_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:maxLines="2"
+                    android:text="@string/other_legumes" />
+
+                <com.pgro.customview.CustomTextView
+                    android:id="@+id/pcil_tvCategorySubTitle"
+                    style="@style/drawer_sub_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:text="@string/growing_guide"
+                    android:visibility="gone"
+                    custom_textview:fonttype="light" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/pcil_ivArrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.1"
+                android:src="@drawable/ic_right_arrow"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+
+</LinearLayout>

@@ -103,24 +103,57 @@
 
                     </LinearLayout>
 
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
-                    <EditText
-                        android:id="@+id/edtPassword"
-                        style="@style/EditTextBox_style_update"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="10dp"
-                        android:hint="@string/rg_password"
-                        android:inputType="textPassword"
-                        android:maxLength="12" />
+                        <EditText
+                            android:id="@+id/edtPassword"
+                            style="@style/EditTextBox_style_update"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="10dp"
+                            android:hint="@string/rg_password"
+                            android:inputType="textPassword"
+                            android:maxLength="12" />
 
-                    <EditText
-                        android:id="@+id/edtConfirmPassword"
-                        style="@style/EditTextBox_style_update"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="10dp"
-                        android:hint="@string/rg_cnf_password"
-                        android:inputType="textPassword"
-                        android:maxLength="12" />
+                        <ImageView
+                            android:id="@+id/passwordToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignEnd="@id/edtPassword"
+                            android:layout_alignRight="@id/edtPassword"
+                            android:layout_centerVertical="true"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_show" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <EditText
+                            android:id="@+id/edtConfirmPassword"
+                            style="@style/EditTextBox_style_update"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="10dp"
+                            android:hint="@string/rg_cnf_password"
+                            android:inputType="textPassword"
+                            android:maxLength="12" />
+
+                        <ImageView
+                            android:id="@+id/confirmPasswordToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignEnd="@id/edtConfirmPassword"
+                            android:layout_alignRight="@id/edtConfirmPassword"
+                            android:layout_centerVertical="true"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_show" />
+
+                    </RelativeLayout>
+
+
 
                     <TextView
                         android:id="@+id/txtCommuPref"

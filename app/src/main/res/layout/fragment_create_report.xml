@@ -24,7 +24,7 @@
             android:text="submit report"
             android:textAllCaps="true"
             android:textColor="@color/blue_light"
-            android:textSize="18sp" />
+            android:textSize="@dimen/moitor_txt" />
 
         <TextView
             android:id="@+id/txtDesc"
@@ -72,22 +72,51 @@
                     android:spinnerMode="dropdown"
                     android:visibility="gone" />
 
+                <!--<RelativeLayout
+                    android:id="@+id/edtSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <EditText
+                        android:id="@+id/cra_etPestSpinner"
+                        style="@style/create_report_edt_style"
+                        android:hint="@string/pest_diease"
+                        android:inputType="text"
+                        android:padding="10dp" />
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginRight="15dp"
+                        android:src="@drawable/svg_drop_down" />
+                </RelativeLayout>-->
+
+
+
                 <RelativeLayout
+                    android:id="@+id/relativPestSpinner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
                     android:layout_marginBottom="10dp"
-                    android:background="@drawable/my_acc_edittext_bg">
+                    android:background="@drawable/my_acc_edittext_bg"
+                    android:visibility="visible">
+
 
                     <Spinner
                         android:id="@+id/spinner"
                         style="@style/create_report_spinner_style"
                         android:autofillHints="pest"
-                        android:prompt="@string/spinner_hint"
-                        android:spinnerMode="dropdown"
-                        android:visibility="visible" />
+                        android:background="@android:color/transparent"
+                        android:prompt="@string/note"
+                        android:spinnerMode="dropdown" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="hint" />
 
 
                     <ImageView
@@ -330,21 +359,21 @@
                             android:background="@color/transparent"
                             android:visibility="gone">
 
-                           <!-- <EditText
-                                android:id="@+id/cra_etEmail"
-                                style="@style/create_report_edt_style"
-                                android:hint="@string/email_to"
-                                android:inputType="text"
-                                android:padding="10dp" />-->
+                            <!-- <EditText
+                                 android:id="@+id/cra_etEmail"
+                                 style="@style/create_report_edt_style"
+                                 android:hint="@string/email_to"
+                                 android:inputType="text"
+                                 android:padding="10dp" />-->
 
                             <EditText
                                 android:id="@+id/cra_etPostCode"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_horizontal"
-                               android:layout_centerHorizontal="true"
+                                android:layout_centerHorizontal="true"
                                 android:layout_marginRight="@dimen/create_report_postcode_margin_right"
                                 android:background="@drawable/my_acc_edittext_bg"
+                                android:gravity="center_horizontal"
                                 android:hint="Enter details"
                                 android:padding="@dimen/calc_individual_input_edittext_padding"
                                 android:singleLine="true"
@@ -357,21 +386,21 @@
                                 android:layout_below="@+id/cra_etPostCode"
                                 android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
                                 android:layout_marginRight="@dimen/create_report_postcode_submit_margin_right"
-                                android:visibility="visible"
-                                android:background="@drawable/bg_blue_box"
                                 android:layout_toLeftOf="@+id/cra_ivPostCodeCancel"
-                                android:src="@drawable/ic_baseline_check_svg" />
+                                android:background="@drawable/bg_blue_box"
+                                android:src="@drawable/ic_baseline_check_svg"
+                                android:visibility="visible" />
 
                             <ImageView
                                 android:id="@+id/cra_ivPostCodeCancel"
                                 android:layout_width="@dimen/create_report_postcode_submit_height_width"
                                 android:layout_height="@dimen/create_report_postcode_submit_height_width"
-                                android:visibility="visible"
                                 android:layout_below="@+id/cra_etPostCode"
                                 android:layout_alignRight="@+id/cra_etPostCode"
                                 android:layout_marginTop="@dimen/create_report_postcode_submit_margin_top"
                                 android:background="@drawable/bg_blue_box"
-                                android:src="@drawable/ic_cancel_svg" />
+                                android:src="@drawable/ic_cancel_svg"
+                                android:visibility="visible" />
                         </RelativeLayout>
 
                     </LinearLayout>
@@ -454,9 +483,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
-                                android:backgroundTint="@color/white"
                                 android:layout_marginLeft="@dimen/create_report_pic_icon_margin_left"
-                                android:src="@drawable/image_slice" />
+                                android:src="@drawable/image_slice"
+                                app:tint="@color/gray_100" />
 
                             <com.pgro.customview.CustomTextView
                                 android:id="@+id/cra_tvPictureName"
@@ -466,7 +495,7 @@
                                 android:layout_toRightOf="@+id/cra_ivPicture"
                                 android:ellipsize="end"
                                 android:text="IP17 3RG"
-                                android:textColor="@color/blue_light"
+                                android:textColor="@color/gray_100"
                                 android:textSize="@dimen/content_text_size"
                                 custom_textview:fonttype="regular" />
 

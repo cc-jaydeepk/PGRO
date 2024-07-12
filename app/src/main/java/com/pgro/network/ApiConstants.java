@@ -35,6 +35,7 @@ public class ApiConstants {
     public static final String API_RESET_PASSWORD = "reset-password";
     public static final String API_CHANGE_PASSWORD = "change-password";
     public static final String API_LOGOUT_USER = "logout";
+    public static final String API_DELETE_USER = "delete/";
 
     public static final String KEY_AUH_TOKEN = "authToken";
 

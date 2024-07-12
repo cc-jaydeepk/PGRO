@@ -115,8 +115,14 @@
     </style>
 
     <style name="screen_title_text">
-        <item name="android:textSize">@dimen/title_text_size</item>
+        <item name="android:textSize">@dimen/moitor_txt</item>
         <item name="android:textColor">@color/blue_light</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="screen_sub_title_text">
+        <item name="android:textSize">@dimen/title_text_size</item>
+        <item name="android:textColor">@color/white</item>
         <item name="android:gravity">center</item>
     </style>
 

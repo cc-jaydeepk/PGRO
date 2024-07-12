@@ -226,6 +226,13 @@ public class Utils {
 
                                     //((Activity) context).finish();
                                     break;
+                                /*case Constants.DLG_ACTION_DELETE_USER:
+                                    Intent deleteIntent = new Intent(context, LandingActivity.class);
+                                    deleteIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    context.startActivity(deleteIntent);
+                                    ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+                                    break;*/
+
 
                                 case Constants.DLG_ACTION_CHANGE_PASSWORD:
                                     Intent changepasswordIntent = new Intent(context, LandingActivity.class);

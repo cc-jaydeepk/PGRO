@@ -19,6 +19,7 @@ import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
@@ -44,7 +45,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
 
     private WebView mWvCmsDisplay;
-    private ImageView ivBack, ivPestImage, ivGallery, ivHelp;
+    private ImageView ivBack, ivPestImage, ivGallery;
     private TextView mTvTitle, mtvCategoryName, mtvCreateReport;
     public TextView mTxtPgroMonitor;
     public RelativeLayout mTvCreateReport;
@@ -58,6 +59,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
     private String pestOrDisease = "";
     private String mAnalyticsTitle = "";
     String storedCategoryNam;
+    int userId;
 
 
     @Override
@@ -89,6 +91,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         storedCategoryNam = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, "");
 
+        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
         Bundle bundle = getArguments();
         if (bundle != null) {
             /*categoryId = bundle.getInt("categoryId", -1); // Default value is -1 if the key doesn't exist
@@ -124,7 +127,6 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         mTxtPgroMonitor = rootView.findViewById(R.id.txtPGROMonitor);
         ivBack = (ImageView) rootView.findViewById(R.id.ahl_ivBack);
-        ivHelp = (ImageView) rootView.findViewById(R.id.pdda_ivHelp);
         mTvTitle = (TextView) rootView.findViewById(R.id.pdda_tvTitle1);
         mtvCategoryName = (TextView) rootView.findViewById(R.id.pdda_tvCategoryName);
         mWvCmsDisplay = (WebView) rootView.findViewById(R.id.pdda_wvContent);
@@ -163,15 +165,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
             }
         });
 
-        ivHelp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
 
-                Intent helpIntent = new Intent(getActivity(), HelpActivity.class);
-                startActivity(helpIntent);
-                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-            }
-        });
 
         mTvCreateReport.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -183,15 +177,23 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
                 startActivity(intent);
                 getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);*/
 
+                if (userId == 0) {
+                    Toast.makeText(getActivity(), "You need to login first.", Toast.LENGTH_LONG).show();
+                } else {
+                    /*Fragment fragment = new CreateReportFragment();
+                    changeFragment(fragment);*/
+                    Bundle bundle = new Bundle();
+                    bundle.putString("title", mTitle);
+                    bundle.putString("cropType", cropType);
+                    bundle.putString("pestOrDisease", pestOrDisease);
 
-                Bundle bundle = new Bundle();
-                bundle.putString("title", mTitle);
-                bundle.putString("cropType", cropType);
-                bundle.putString("pestOrDisease", pestOrDisease);
+                    Fragment fragment = new CreateReportFragment();
+                    fragment.setArguments(bundle);
+                    changeFragment(fragment);
+                }
 
-                Fragment fragment = new CreateReportFragment();
-                fragment.setArguments(bundle);
-                changeFragment(fragment);
+
+
             }
         });
 

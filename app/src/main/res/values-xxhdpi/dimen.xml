@@ -16,7 +16,7 @@
     <dimen name="intro_screen_growth_right_padding">10dp</dimen>
     <dimen name="screen_title_margin_top">20dp</dimen>
     <dimen name="screen_content_margin_top">90dp</dimen>
-    <dimen name="title_text_size">18sp</dimen>
+    <dimen name="title_text_size">16sp</dimen>
     <dimen name="screen_content_width">330dp</dimen>
     <dimen name="list_footer_section_height">90dp</dimen>
     <dimen name="category_list_item_padding_left">32dp</dimen>
@@ -55,7 +55,7 @@
     <dimen name="register_edittext_margin_top">10dp</dimen>
     <dimen name="register_btn_width">130dp</dimen>
     <dimen name="register_btn_margin_top">20dp</dimen>
-    <dimen name="register_btn_text_size">20sp</dimen>
+    <dimen name="register_btn_text_size">18sp</dimen>
     <dimen name="register_cancel_btn_height">60dp</dimen>
     <dimen name="register_cancel_btn_text_size">20sp</dimen>
     <dimen name="edittext_height">46dp</dimen>
@@ -107,15 +107,32 @@
     <dimen name="create_report_postcode_submit_margin_right">46dp</dimen>
     <dimen name="create_report_end_empty_block_height">46dp</dimen>
     <dimen name="create_report_pic_icon_margin_left">26dp</dimen>
+    <dimen name="create_report_height">65dp</dimen>
 
     <dimen name="dummy_text">35sp</dimen>
-    <dimen name="moitor_margin_top">35dp</dimen>
+    <dimen name="moitor_margin_top">15dp</dimen>
+    <dimen name="create_report_margin_top">12dp</dimen>
 
     <!--CMS page-->
-    <dimen name="cms_img_pest_detail_pest_image_height">250dp</dimen>
-    <dimen name="cms_pest_detail_square_icon_margin_top">170dp</dimen>
-    <dimen name="cms_pest_detail_square_icon_size">50dp</dimen>
+    <dimen name="cms_img_pest_detail_pest_image_height">218dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_margin_top">152dp</dimen>
+    <dimen name="cms_pest_detail_square_icon_size">47dp</dimen>
     <dimen name="cms_drawer_subtext_size">5sp</dimen>
+    <dimen name="list_height">75dp</dimen>
+    <dimen name="list_categoryname_size">16sp</dimen>
+    <dimen name="cms_moitor_txt">16sp</dimen>
+    <dimen name="cms_moitor_margin_top">13dp</dimen>
+    <dimen name="cms_create_report_margin_top">17dp</dimen>
+    <dimen name="cms_gallery_size">50dp</dimen>
+    <dimen name="cms_text_margin">12dp</dimen>
+    <dimen name="cms_belowtext_margin">13dp</dimen>
+
+    <!--My account-->
+    <dimen name="my_acc_text_size">18sp</dimen>
+    <dimen name="my_acc_change_psw_text_size">16sp</dimen>
+    <dimen name="my_acc_comm_pref_text_size">14sp</dimen>
+
+    <dimen name="list_categoryname_marginls">20dp</dimen>
 
 
 </resources>

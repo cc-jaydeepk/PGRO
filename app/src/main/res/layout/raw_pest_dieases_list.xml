@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
 
     <TextView
@@ -15,6 +15,7 @@
 
 
     <LinearLayout
+        android:id="@+id/linearList"
         android:layout_width="match_parent"
         android:layout_height="@dimen/drawer_menu_itemsize"
         android:layout_margin="5dp"
@@ -32,6 +33,7 @@
         <ImageView
             android:id="@+id/ivPeaseImage"
             android:layout_width="0dp"
+            android:src="@drawable/iv_default_img"
             android:layout_height="match_parent"
             android:layout_weight="0.25"
             android:scaleType="fitXY" />
@@ -59,6 +61,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
+                    android:ellipsize="end"
                     android:maxLines="2"
                     android:text="@string/other_legumes" />
 

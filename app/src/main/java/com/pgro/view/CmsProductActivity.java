@@ -2,6 +2,7 @@ package com.pgro.view;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -9,21 +10,24 @@ import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 
+import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 public class CmsProductActivity extends BaseActivity {
 
 
     private WebView mWvCmsDisplay;
-    private ImageView ivBack, ivHelp;
-    private TextView mTvTitle;
+    private ImageView ivBack, ivHelp, mivPestImage;
+    private TextView mTvTitle, mtvTitle1;
     private String mTitle = "";
     private String description = "";
+    private String imageUrls = "";
     private String mAnalyticsTitle = "";
 
     @Override
@@ -36,9 +40,12 @@ public class CmsProductActivity extends BaseActivity {
             Bundle bundle = getIntent().getExtras();
             mTitle = bundle.getString("title");
             description = bundle.getString("data");
+            imageUrls = bundle.getString("urls");
             mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
         }
         initView();
+
+
     }
 
     private void initView() {
@@ -48,10 +55,24 @@ public class CmsProductActivity extends BaseActivity {
 
         ivBack = (ImageView) findViewById(R.id.ahl_ivBack);
         mTvTitle = (TextView) findViewById(R.id.cmspa_tvTitle);
+        mtvTitle1 = (TextView) findViewById(R.id.pdda_tvTitle1);
         ivHelp = (ImageView) findViewById(R.id.cmspa_ivHelp);
+        mivPestImage = (ImageView) findViewById(R.id.pdda_ivPestImage);
         mWvCmsDisplay = (WebView) findViewById(R.id.cmspa_wvContent);
 
         mTvTitle.setText(mTitle.toUpperCase());
+        String[] parts = mTitle.split(" > ");
+        String lastPart = parts[parts.length - 1];
+        Log.e("mTitle", "initView: " + lastPart);
+
+        mtvTitle1.setText(lastPart);
+
+        // TextView textView = findViewById(R.id.textView);
+        StringBuilder displayText = new StringBuilder();
+        for (String part : parts) {
+            displayText.append(part).append("\n");
+
+        }
         ivBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -91,7 +112,12 @@ public class CmsProductActivity extends BaseActivity {
 
         mWvCmsDisplay.loadDataWithBaseURL(null, description, "text/html", "UTF-8", null);
 
-        mWvCmsDisplay.setWebViewClient(new WebViewClient() {
+        Glide.with(this)
+                .load(imageUrls)
+                .error(R.drawable.iv_default_img)
+                .into(mivPestImage);
+
+        /*mWvCmsDisplay.setWebViewClient(new WebViewClient() {
             // Override URL
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
 
@@ -100,6 +126,24 @@ public class CmsProductActivity extends BaseActivity {
                     startActivity(intent);
                 }
                 return true;
+            }
+        });*/
+
+        mWvCmsDisplay.setWebViewClient(new WebViewClient() {
+            // Override URL
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (Pattern.compile(Pattern.quote(Constants.CALCULATOR_LINK), Pattern.CASE_INSENSITIVE).matcher(url).find()) {
+                    Intent intent = new Intent(CmsProductActivity.this, CalculatorActivity.class);
+                    startActivity(intent);
+                }
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.loadUrl(
+                        "javascript:document.body.style.setProperty(\"color\", \"#005e9e\");"
+                );
             }
         });
     }

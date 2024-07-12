@@ -170,9 +170,6 @@ public class CmsProductFragment extends Fragment {
         mWvCmsDisplay.setWebViewClient(new WebViewClient() {
             // Override URL
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-
-
-
                 if (Pattern.compile(Pattern.quote(Constants.CALCULATOR_LINK), Pattern.CASE_INSENSITIVE).matcher(url).find()) {
                     Intent intent = new Intent(getActivity(), CalculatorActivity.class);
                     startActivity(intent);

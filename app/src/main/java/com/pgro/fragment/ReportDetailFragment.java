@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,7 +25,13 @@ import com.pgro.requestVo.CreateReportRequestVo;
 import com.pgro.util.Utils;
 import com.pgro.view.ReportDetailActivity;
 
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
+import java.util.logging.Logger;
 
 
 public class ReportDetailFragment extends Fragment {
@@ -42,6 +49,7 @@ public class ReportDetailFragment extends Fragment {
             mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo;
 
     private SoilTypeDao soilTypeDao;
+    String datetime = null;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -163,6 +171,8 @@ public class ReportDetailFragment extends Fragment {
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
             tvNotes.setText(reportResponseVo.getNotes());
+            //tvDrillDate.setText(reportResponseVo.getDrilling_date());
+            Log.e("DSSS", "DRillDte: " + reportResponseVo.getDrilling_date());
             /*try {
 
                 int soilTypeID = Integer.parseInt(reportResponseVo.getSoil_type_id());
@@ -175,24 +185,42 @@ public class ReportDetailFragment extends Fragment {
 //            tvSoilType.setText(reportResponseVo.getSoil_type_id());
             tvSoilType.setText(reportResponseVo.getSoil_type());
             tvSoilDetail.setText(reportResponseVo.getSoil_type_text());
-            tvDrillDate.setText(reportResponseVo.getDrilling_date());
+
+
+            formatdate(reportResponseVo.getDrilling_date());
+
+            tvDrillDate.setText(datetime);
+
             tvSprayTreat.setText(reportResponseVo.getSprays_treatments());
             tvOtherInfo.setText(reportResponseVo.getOther_useful());
         }
     }
 
-    public String getSoilTypeTextfromID(int soilTypeId)
-    {
+    public String formatdate(String fdate) {
+
+        DateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat d = new SimpleDateFormat("dd-MM-yyyy");
+        try {
+            Date convertedDate = inputFormat.parse(fdate);
+            datetime = d.format(convertedDate);
+            Log.e("DDDDD", "formatdate: " + datetime);
+
+        } catch (ParseException e) {
+
+        }
+        return datetime;
+
+    }
+
+
+    public String getSoilTypeTextfromID(int soilTypeId) {
         String soilType = "";
         ArrayList<SoilTypeVo> mSoilTypeList = new ArrayList<>();
         mSoilTypeList = soilTypeDao.getAllSoilTypes();
 
-        if(mSoilTypeList != null)
-        {
-            for(int i=0;i<mSoilTypeList.size();i++)
-            {
-                if(mSoilTypeList.get(i).getId() == soilTypeId)
-                {
+        if (mSoilTypeList != null) {
+            for (int i = 0; i < mSoilTypeList.size(); i++) {
+                if (mSoilTypeList.get(i).getId() == soilTypeId) {
                     soilType = mSoilTypeList.get(i).getmCategoryName();
                     break;
                 }

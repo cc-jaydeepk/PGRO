@@ -7,6 +7,7 @@ import java.io.Serializable;
 
 public class CategoryVo implements Serializable {
 
+
     @SerializedName("categoryName")
     private String mCategoryName;
 
@@ -25,6 +26,8 @@ public class CategoryVo implements Serializable {
     @SerializedName("imageUrls")
     private String imageUrls;
 
+
+
     public String getmCropType() {
         return mCropType;
     }
@@ -32,6 +35,7 @@ public class CategoryVo implements Serializable {
     public void setmCropType(String mCropType) {
         this.mCropType = mCropType;
     }
+
 
     @SerializedName("hasProduct")
     private int mHasProduct = 0;
@@ -173,4 +177,5 @@ public class CategoryVo implements Serializable {
     public void setmSortOrder(int mSortOrder) {
         this.mSortOrder = mSortOrder;
     }
+
 }

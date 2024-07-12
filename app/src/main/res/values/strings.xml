@@ -2,6 +2,7 @@
     <string name="app_name">PGRO</string>
 
     <string-array name="dropdown_items">
+        <item>Pest/Disease</item>
         <item>Pest</item>
         <item>Disease</item>
     </string-array>
@@ -36,6 +37,7 @@
     <!-- Register screen -->
     <string name="register_title">Register</string>
     <string name="logout_title">Logout</string>
+    <string name="delete_user_title">Delete User</string>
     <string name="update_profile_title">Update profile</string>
     <string name="forgot_psw_title">Forgot Password</string>
     <string name="otp_title">OTP Verify</string>
@@ -134,6 +136,7 @@
     <string name="detail">If your soil type isn\'t listed give detail</string>
     <string name="dates_if_possible">Sprays/treatments. \n Include dates if possible</string>
     <string name="other_info">Other useful infomation. \n Cultivations etc</string>
+    <string name="pest_diease">Pest/Disease</string>
 
     <!--registration page-->
     <string name="rg_name">Name<font color="#A19F9F">*</font></string>

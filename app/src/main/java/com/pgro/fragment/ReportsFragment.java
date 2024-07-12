@@ -138,6 +138,8 @@ public class ReportsFragment extends Fragment {
                     mLvReports.setAdapter(reportListAdapter);
                 }
 
+            }else if (reportResponseVo.getStatusCode() == 2) {
+                Utils.showDialog(getActivity(), getString(R.string.app_name), reportResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
             } else {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), reportResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
             }

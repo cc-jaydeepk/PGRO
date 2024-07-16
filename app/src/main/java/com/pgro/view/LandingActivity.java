@@ -50,13 +50,13 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
         mTxtAlredyAcc = findViewById(R.id.txtAlredyAcc);
 
 
-        mBtnRegister.setTypeface(face);
+        /*mBtnRegister.setTypeface(face);
         mBtnLogin.setTypeface(face);
         mBtnSkip.setTypeface(face);
         mTextview.setTypeface(face);
         mTxtCustome.setTypeface(face);
         mTxtSecCustome.setTypeface(face);
-        mTxtAlredyAcc.setTypeface(face);
+        mTxtAlredyAcc.setTypeface(face);*/
 
         mBtnRegister.setOnClickListener(this);
         mBtnLogin.setOnClickListener(this);

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -57,7 +58,8 @@
                         android:text="@string/welcome_text"
                         android:textAllCaps="true"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/lending_welcometxt" />
+                        android:textSize="@dimen/lending_welcometxt"
+                        custom_textview:fonttype="light" />
 
                     <TextView
                         android:id="@+id/txtCustome"
@@ -65,6 +67,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
                         android:gravity="center"
+                        custom_textview:fonttype="light"
                         android:text="The PGRO Crop Monitor is a reporting App for the monitoring of pulse and vegetable legume crops."
                         android:textSize="@dimen/lending_desctxt" />
 
@@ -74,6 +77,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:gravity="center"
+                        custom_textview:fonttype="light"
                         android:text="Recording in season issues for self-help diagnosis, reporting for diagnostic assistance at PGRO and monitoring of crop progression, all with direct links to agronomy advice on the PGRO web site."
                         android:textSize="@dimen/lending_desctxt" />
 
@@ -84,6 +88,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
                         android:layout_marginTop="@dimen/register_btn_margin_top"
+                        custom_textview:fonttype="light"
                         android:background="@drawable/button_backgrund_green"
                         android:text="Create free account"
                         android:textAllCaps="true"
@@ -104,6 +109,7 @@
                     android:id="@+id/txtAlredyAcc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    custom_textview:fonttype="light"
                     android:gravity="center"
                     android:text="@string/alredy_have_an_account"
                     android:textColor="@color/blue_dark"
@@ -117,6 +123,7 @@
                     android:layout_marginTop="9dp"
                     android:background="@drawable/button_backgrund_green"
                     android:text="@string/login"
+                    custom_textview:fonttype="light"
                     android:textAllCaps="true"
                     android:textColor="@color/offwhite"
                     android:textSize="@dimen/lending_welcometxt" />
@@ -145,6 +152,7 @@
             android:layout_alignParentBottom="true"
             android:background="@color/blue_dark"
             android:text="Skip"
+            custom_textview:fonttype="light"
             android:textAllCaps="false"
             android:textColor="@color/offwhite"
             android:textSize="@dimen/register_cancel_btn_text_size" />

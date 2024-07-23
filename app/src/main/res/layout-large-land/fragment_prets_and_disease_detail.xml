@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".fragment.PetsAndDiseaseDetailFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="@dimen/cms_moitor_margin_top"
+        android:layout_marginRight="20dp">
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/txtPGROMonitor"
+            style="@style/screen_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/screen_title_margin_top"
+            android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
+            android:paddingRight="@dimen/calc_individual_input_edittext_padding"
+            android:text="PGRO Crop monitor"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            custom_textview:fonttype="light" />
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/pdda_tvCategoryName"
+            style="@style/screen_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtPGROMonitor"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
+            android:paddingRight="@dimen/calc_individual_input_edittext_padding"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            custom_textview:fonttype="light" />
+
+
+        <!--<com.pgro.customview.CustomTextView
+            android:id="@+id/pdda_tvCategoryName"
+            style="@style/screen_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtPGROMonitor"
+            android:layout_marginTop="3dp"
+            android:maxLines="3"
+            android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
+            android:paddingRight="@dimen/calc_individual_input_edittext_padding"
+            android:textAllCaps="true"
+            android:textColor="@color/blue_light"
+            custom_textview:fonttype="light" />-->
+
+        <RelativeLayout
+            android:id="@+id/relativeCategoryNm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="3dp"
+            android:layout_below="@+id/pdda_tvCategoryName"
+            android:background="@color/green_1">
+
+            <com.pgro.customview.CustomTextView
+                android:id="@+id/pdda_tvTitle1"
+                style="@style/screen_sub_title_text"
+                android:textSize="@dimen/cms_create_report_title_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
+                android:paddingRight="@dimen/calc_individual_input_edittext_padding"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                custom_textview:fonttype="light" />
+
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:id="@+id/pdda_llContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="@dimen/cms_bottom_margin_with_footer"
+            android:layout_below="@+id/relativeCategoryNm"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/pdda_ivPestImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/iv_default_img" />
+
+               <!-- <ImageView
+                    android:id="@+id/pdda_ivGallery"
+                    android:layout_width="@dimen/cms_gallery_size"
+                    android:layout_height="@dimen/cms_gallery_size"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="120dp"
+                    android:src="@drawable/ic_boxes" />-->
+
+
+
+                <ImageView
+                    android:id="@+id/pdda_ivGallery"
+                    android:layout_width="@dimen/cms_gallery_size"
+                    android:layout_height="@dimen/cms_gallery_size"
+                    android:layout_centerHorizontal="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginTop="@dimen/pest_detail_square_icon_margin_top"
+                    android:layout_marginBottom="20dp"
+                    android:src="@drawable/ic_boxes" />
+
+            </RelativeLayout>
+
+
+                <!--<ImageView
+                    android:id="@+id/pdda_ivPestImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/pest_detail_pest_image_height"
+                    android:layout_below="@+id/relativeCategoryNm"
+                    android:visibility="gone"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
+                    android:id="@+id/pdda_ivGallery"
+                    android:layout_width="@dimen/pest_detail_gallery_icon_width_height"
+                    android:layout_height="@dimen/pest_detail_gallery_icon_width_height"
+                    android:layout_centerHorizontal="true"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/pest_detail_square_icon_margin_top"
+                    android:src="@drawable/ic_boxes" />-->
+
+                <!--<WebView
+                    android:id="@+id/pdda_wvContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@id/relativeLayout"
+                    android:background="@android:color/transparent"
+                    android:cacheColorHint="@color/blue_light" />-->
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <RelativeLayout
+                        android:id="@+id/pdda_tvCreateReport"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/create_report_height"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginTop="@dimen/create_report_margin_top"
+                        android:layout_marginLeft="@dimen/cms_create_report_side_margin"
+                        android:layout_marginRight="@dimen/cms_create_report_side_margin"
+                        android:background="@drawable/button_backgrund_green">
+
+                        <TextView
+                            android:id="@+id/tctCreateReport"
+                            style="@style/create_report_text"
+                            android:layout_centerInParent="true"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:text="Create Report" />
+
+
+                        <ImageView
+                            android:layout_width="@dimen/right_arrow"
+                            android:layout_height="@dimen/right_arrow"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerInParent="true"
+                            android:layout_marginRight="10dp"
+                            android:src="@drawable/svg_white_arrow" />
+
+                    </RelativeLayout>
+                    <WebView
+                        android:id="@+id/pdda_wvContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_above="@+id/pdda_tvCreateReport"
+                        android:layout_marginTop="4dp"
+                        android:background="@android:color/transparent"
+                        android:cacheColorHint="#00000000" />
+                </RelativeLayout>
+            </LinearLayout>
+
+        <View
+            android:id="@+id/ppda_blankView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pest_detail_green_line_height"
+            android:layout_marginTop="10dp"
+            android:background="@android:color/transparent"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/pdda_ivGreenLine"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pest_detail_green_line_height"
+            android:layout_below="@+id/ppda_blankView"
+            android:background="@drawable/ic_green_line"
+            android:visibility="gone" />
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/pdda_tvCreateReport1"
+            android:layout_width="@dimen/pest_detail_create_report_btn_width"
+            android:layout_height="@dimen/pest_detail_create_report_btn_height"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/square_round_white_bg"
+            android:gravity="center"
+            android:text="@string/create_report"
+            android:textColor="@color/green_5"
+            android:textSize="@dimen/calc_button_seed_text_size"
+            android:visibility="gone"
+            custom_textview:fonttype="regular" />
+
+
+    </RelativeLayout>
+
+</FrameLayout>

@@ -29,6 +29,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.pgro.R;
+import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.LoginRequestVo;
@@ -38,7 +39,7 @@ import com.pgro.util.Utils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
+public class LoginActivity extends BaseActivity implements View.OnClickListener {
     private static final String TAG = LoginActivity.class.getSimpleName();
     private Typeface face = null;
     private Typeface faceRegular = null;

@@ -38,6 +38,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
 import com.pgro.R;
+import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.database.DataBaseHelper;
 import com.pgro.network.ApiConstants;
@@ -52,7 +53,7 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 
-public class RegisterUpdateActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+public class RegisterUpdateActivity extends BaseActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
     private static final String TAG = RegisterUpdateActivity.class.getSimpleName();
     private Typeface face = null;

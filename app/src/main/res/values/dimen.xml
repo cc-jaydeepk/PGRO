@@ -29,15 +29,28 @@
 
     <!--registration page-->
     <dimen name="linear_margin_top">20dp</dimen>
+    <dimen name="register_side_padding">230dp</dimen>
+    <dimen name="register_top_margin">10dp</dimen>
+    <dimen name="register_container_margin">10dp</dimen>
+    <dimen name="pest_detail_gallery_icon_margin_left">290dp</dimen>
+
 
     <!--HomeScreen-->
     <dimen name="moitor_txt">20sp</dimen>
     <dimen name="moitor_margin_top">35dp</dimen>
     <dimen name="dummy_text">5sp</dimen>
     <dimen name="cms_pest_detail_square_icon_size">50dp</dimen>
+    <dimen name="login_top_margin">10dp</dimen>
+    <dimen name="logintext_top_margin">20dp</dimen>
+    <dimen name="loginbox_margin">10dp</dimen>
+    <dimen name="homescreen_side_margin">25dp</dimen>
 
     <!--CMS page-->
     <dimen name="cms_drawer_subtext_size">5sp</dimen>
+    <dimen name="cms_bottom_margin_with_footer">78dp</dimen>
+    <dimen name="cms_create_report_side_margin">50dp</dimen>
+    <dimen name="cms_create_report_title_name">20sp</dimen>
 
-
+    <!--Profile Screen-->
+    <dimen name="update_button_side_margin">20sp</dimen>
 </resources>

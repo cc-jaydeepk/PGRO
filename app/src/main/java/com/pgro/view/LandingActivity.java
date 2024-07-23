@@ -11,8 +11,9 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import com.pgro.R;
+import com.pgro.app.BaseActivity;
 
-public class LandingActivity extends AppCompatActivity implements View.OnClickListener {
+public class LandingActivity extends BaseActivity implements View.OnClickListener {
     private Typeface face = null;
     private Typeface faceRegular = null;
     private Button mBtnRegister, mBtnLogin, mBtnSkip;

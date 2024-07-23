@@ -3,7 +3,7 @@
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
 
     <include
@@ -33,30 +33,31 @@
         android:layout_below="@+id/gsda_tvFixTitle"
         custom_textview:fonttype="light" />
 
-
     <com.pgro.customview.CustomTextView
         android:id="@+id/gsda_tvTitleDescription"
         android:layout_width="@dimen/growth_stage_title_desc_width"
         android:layout_height="wrap_content"
         android:layout_below="@+id/gsda_tvTitle"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="20dp"
         android:text="@string/growth_title_desc"
         android:textColor="@color/white"
         android:gravity="center"
+        android:visibility="gone"
         android:layout_centerHorizontal="true"
         android:textSize="@dimen/drawer_subtext_size"
         custom_textview:fonttype="regular" />
+
 
     <WebView
         android:id="@+id/gsda_wvContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/gsda_tvTitleDescription"
-        android:layout_marginTop="@dimen/activity_growth_stage_webview_top"
-        android:layout_marginBottom="@dimen/footer_height"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
         android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/footer_height"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="50dp"
+        android:layout_marginLeft="50dp"
         android:background="@android:color/transparent"
         android:cacheColorHint="#00000000" />
 

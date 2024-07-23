@@ -33,9 +33,10 @@
                         </option>
                         <option name="values">
                           <map>
+                            <entry key="assetSourceType" value="FILE" />
                             <entry key="color" value="005e9e" />
-                            <entry key="outputName" value="ic_show_psw" />
-                            <entry key="sourceFile" value="E:\Downloads\ic_cancel.svg" />
+                            <entry key="outputName" value="bg_common" />
+                            <entry key="sourceFile" value="C:\Users\denisha.v\Downloads\bg.svg" />
                           </map>
                         </option>
                       </PersistentState>

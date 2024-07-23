@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
     <include
         android:id="@+id/header_layout"
@@ -21,6 +21,54 @@
         android:layout_height="@dimen/footer_height"
         android:layout_alignParentBottom="true"
         android:background="@color/blue_dark" />
+
+    <LinearLayout
+        android:id="@+id/bottomLinear"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/footer_height"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/icMenuHome"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_gravity="center"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="20dp"
+            android:src="@drawable/svg_home" />
+
+        <ImageView
+            android:id="@+id/icMenuNotes"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="center"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="20dp"
+            android:src="@drawable/svg_notes" />
+
+        <ImageView
+            android:id="@+id/icMenuProfile"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="center"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="20dp"
+            android:src="@drawable/svg_profile" />
+
+        <ImageView
+            android:id="@+id/icMenuCalculator"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="center"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="20dp"
+            android:src="@drawable/svg_calculator" />
+
+    </LinearLayout>
 
     <ImageView
         android:id="@+id/ma_ivHelp"

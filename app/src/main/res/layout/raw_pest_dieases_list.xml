@@ -11,7 +11,8 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:textColor="@color/green_1"
-        android:text="mainTextsfjbjfm" />
+        android:textSize="@dimen/content_text_size"
+        android:text="Header" />
 
 
     <LinearLayout

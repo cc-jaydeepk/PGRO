@@ -3,7 +3,7 @@
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
 
     <include
@@ -42,6 +42,7 @@
         android:text="@string/growth_title_desc"
         android:textColor="@color/white"
         android:gravity="center"
+        android:visibility="gone"
         android:layout_centerHorizontal="true"
         android:textSize="@dimen/drawer_subtext_size"
         custom_textview:fonttype="regular" />

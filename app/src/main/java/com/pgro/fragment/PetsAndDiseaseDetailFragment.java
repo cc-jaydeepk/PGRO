@@ -137,7 +137,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
 
         mTvTitle.setTypeface(face);
         mtvCategoryName.setTypeface(face);
-        mtvCreateReport.setTypeface(face);
+        mtvCreateReport.setTypeface(faceBold);
         mTxtPgroMonitor.setTypeface(face);
 
         mTvTitle.setText(mTitle.toUpperCase());

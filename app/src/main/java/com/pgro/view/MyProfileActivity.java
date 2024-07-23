@@ -560,6 +560,9 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                             } else if (deleteUserResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 // Toast.makeText(mContext, deleteUserResponseVo.getMessage(), Toast.LENGTH_LONG).show();
                                 Utils.showDialog(mContext, mContext.getString(R.string.delete_user_title), deleteUserResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            }else if (deleteUserResponseVo.getStatusCode() == 2) {
+                                Utils.clearAllPreferences(mContext);
+                                Utils.showDialog(mContext, getString(R.string.delete_user_title), deleteUserResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());

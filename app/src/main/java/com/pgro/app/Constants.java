@@ -84,6 +84,9 @@ public class Constants {
     public static final String ANALYTICS_HELP = "HELP_SCREEN";
     public static final String ANALYTICS_SEARCH = "SEARCH_SCREEN";
 
+
+    /*New Analytics strings*/
+    public static final String ANALYTICS_LANDING_SCREEN = "LANDING_SCREEN";
     public static final String CALCULATOR_LINK = "http://calculatorScreen";
 
     public static final int SEED_RATE_CALCULATOR_TYPE = 0;

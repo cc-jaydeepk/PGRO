@@ -6,12 +6,15 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.app.BaseActivity;
+import com.pgro.app.Constants;
 
 public class LandingActivity extends BaseActivity implements View.OnClickListener {
     private Typeface face = null;
@@ -20,6 +23,7 @@ public class LandingActivity extends BaseActivity implements View.OnClickListene
     public static boolean isTab = false;
     private TextView mTextview, mTxtCustome, mTxtSecCustome, mTxtAlredyAcc;
     public boolean isSkipLogin = false;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +69,15 @@ public class LandingActivity extends BaseActivity implements View.OnClickListene
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_LANDING_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
+    }
+
+    @Override
     public void onClick(View view) {
         final Intent intent;
         switch (view.getId()) {
@@ -76,6 +89,7 @@ public class LandingActivity extends BaseActivity implements View.OnClickListene
                 break;
 
             case R.id.btnLogin:
+                Log.e("Crashtest","Result is-->"+1/0);
                 intent = new Intent(LandingActivity.this, LoginActivity.class);
                 // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);

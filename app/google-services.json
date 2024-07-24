@@ -1,39 +1,66 @@
 {
   "project_info": {
-    "project_number": "562923641566",
-    "firebase_url": "https://pgro-plant-clinic-app-d30a0.firebaseio.com",
-    "project_id": "pgro-plant-clinic-app-d30a0",
-    "storage_bucket": "pgro-plant-clinic-app-d30a0.appspot.com"
+    "project_number": "273912730083",
+    "firebase_url": "https://mvvmdemoproject-5d4e3-default-rtdb.firebaseio.com",
+    "project_id": "mvvmdemoproject-5d4e3",
+    "storage_bucket": "mvvmdemoproject-5d4e3.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:562923641566:android:5883ddc8681f77b7",
+        "mobilesdk_app_id": "1:273912730083:android:250da8f89024fc9c19d0d6",
+        "android_client_info": {
+          "package_name": "com.cct.myapplication"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "273912730083-j68v4docq2sv1tpjm587s567hc3k055s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEdiAMAV328sJ13wncWyxy6WoEPzlPMh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "273912730083-j68v4docq2sv1tpjm587s567hc3k055s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273912730083:android:bb8628342a2f642019d0d6",
         "android_client_info": {
           "package_name": "com.pgro"
         }
       },
       "oauth_client": [
         {
-          "client_id": "562923641566-ol2ahspt9krnhgd0715psouuv9akaqsh.apps.googleusercontent.com",
+          "client_id": "273912730083-j68v4docq2sv1tpjm587s567hc3k055s.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyB1SGlhzCnUx87qs17UdIGPUOXWGiEW4ug"
+          "current_key": "AIzaSyAEdiAMAV328sJ13wncWyxy6WoEPzlPMh4"
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 1,
-          "other_platform_oauth_client": []
-        },
-        "ads_service": {
-          "status": 2
+          "other_platform_oauth_client": [
+            {
+              "client_id": "273912730083-j68v4docq2sv1tpjm587s567hc3k055s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

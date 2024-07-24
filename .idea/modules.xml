@@ -11,6 +11,15 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO.app.androidTest.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO.app.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO.app.unitTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/PGRO_GA.iml" filepath="$PROJECT_DIR$/.idea/modules/PGRO_GA.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.main.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/android-networking/PGRO_GA.android-networking.unitTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/PGRO_GA.app.unitTest.iml" />
     </modules>
   </component>
 </project>

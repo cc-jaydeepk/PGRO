@@ -1,3 +1,4 @@
+/*
 package com.pgro.app;
 
 
@@ -26,11 +27,13 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     private static final String TAG = "MyFirebaseMsgService";
 
 
-    /**
+    */
+/**
      * Called if InstanceID token is updated. This may occur if the security of
      * the previous token had been compromised. Note that this is called when the InstanceID token
      * is initially generated so this is where you would retrieve the token.
-     */
+     *//*
+
     @Override
     public void onNewToken(String token) {
         Log.d(TAG, "PGR Refreshed token: " + token);
@@ -41,11 +44,13 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         sendRegistrationToServer(token);
     }
 
-    /**
+    */
+/**
      * Called when message is received.
      *
      * @param remoteMessage Object representing the message received from Firebase Cloud Messaging.
-     */
+     *//*
+
     // [START receive_message]
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
@@ -83,9 +88,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     // [END receive_message]
 
 
-    /**
+    */
+/**
      * Handle time allotted to BroadcastReceivers.
-     */
+     *//*
+
     private void handleNow(RemoteMessage remoteMessage) {
         Log.d(TAG, "Short lived task is done.");
         Map<String, String> data = remoteMessage.getData();
@@ -97,11 +104,13 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     }
 
-    /**
+    */
+/**
      * Create and show a simple notification containing the received FCM message.
      *
      * @param messageBody FCM message body received.
-     */
+     *//*
+
     private void sendNotification(String messageBody) {
 
         Random generator = new Random();
@@ -142,4 +151,4 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         editor.putString(Constants.KEY_INSTANCE_ID, token);
         editor.apply();
     }
-}
+}*/

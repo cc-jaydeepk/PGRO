@@ -24,13 +24,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning">
-
         <activity
             android:name=".view.SplashActivity"
-            android:exported="true"
             android:screenOrientation="nosensor"
+            android:exported="true"
             android:theme="@style/Theme.AppCompat.NoActionBar.FullScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -97,24 +95,22 @@
         <activity android:name=".view.HelpActivity" />
         <activity android:name=".view.CalculatorActivity" />
 
-        <meta-data
+        <!--<meta-data
             android:name="io.fabric.ApiKey"
-            android:value="6c9c7b91de8305279b24097788fb1ff06c6aa11a" />
+            android:value="6c9c7b91de8305279b24097788fb1ff06c6aa11a" />-->
 
-        <service
-            android:name=".app.MyFirebaseMessagingService"
+        <!--<service android:name=".app.MyFirebaseMessagingService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
-        </service>
-        <!--
-    <service android:name=".app.MyFirebaseInstanceIDService">
+        </service>-->
+    <!--    <service android:name=".app.MyFirebaseInstanceIDService">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
             </intent-filter>
-        </service>
-        -->
+        </service>-->
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -122,8 +118,9 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
+                android:resource="@xml/provider_paths"/>
         </provider>
+
     </application>
 
 </manifest>

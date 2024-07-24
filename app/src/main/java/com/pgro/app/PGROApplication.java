@@ -4,9 +4,6 @@ import android.app.Application;
 import android.content.Context;
 
 import com.androidnetworking.AndroidNetworking;
-import com.crashlytics.android.Crashlytics;
-import com.crashlytics.android.core.BuildConfig;
-import com.crashlytics.android.core.CrashlyticsCore;
 import com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.ImageLoaderConfiguration;
@@ -15,7 +12,6 @@ import com.pgro.network.ApiConstants;
 
 import java.util.concurrent.TimeUnit;
 
-import io.fabric.sdk.android.Fabric;
 import okhttp3.OkHttpClient;
 
 
@@ -26,10 +22,10 @@ public class PGROApplication extends Application {
         super.onCreate();
 
         // Set up Crashlytics, disabled for debug builds
-        Crashlytics crashlyticsKit = new Crashlytics.Builder()
+        /*Crashlytics crashlyticsKit = new Crashlytics.Builder()
                 .core(new CrashlyticsCore.Builder().disabled(BuildConfig.DEBUG).build())
                 .build();
-        Fabric.with(this, crashlyticsKit);
+        Fabric.with(this, crashlyticsKit);*/
 
 
         //android-networking lib config.

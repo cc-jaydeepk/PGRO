@@ -156,6 +156,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     public static final String[] titles = new String[]{"Pest/Disease",
             "Pest", "Disease"};
     List<RowItem> rowItems;
+    FirebaseAnalytics mFirebaseAnalytics;
 
 
     @Override
@@ -163,6 +164,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         super.onCreate(savedInstanceState);
         categoryDao = new CategoryDao(getActivity());
         soilTypeDao = new SoilTypeDao(getActivity());
+
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_CREATE_REPORT);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
 

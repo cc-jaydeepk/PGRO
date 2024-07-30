@@ -56,7 +56,7 @@ public class CmsProductActivity extends BaseActivity {
         ivBack = (ImageView) findViewById(R.id.ahl_ivBack);
         mTvTitle = (TextView) findViewById(R.id.cmspa_tvTitle);
         mtvTitle1 = (TextView) findViewById(R.id.pdda_tvTitle1);
-        ivHelp = (ImageView) findViewById(R.id.cmspa_ivHelp);
+        //ivHelp = (ImageView) findViewById(R.id.cmspa_ivHelp);
         mivPestImage = (ImageView) findViewById(R.id.pdda_ivPestImage);
         mWvCmsDisplay = (WebView) findViewById(R.id.cmspa_wvContent);
 
@@ -81,7 +81,7 @@ public class CmsProductActivity extends BaseActivity {
             }
         });
 
-        ivHelp.setOnClickListener(new View.OnClickListener() {
+        /*ivHelp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -90,7 +90,7 @@ public class CmsProductActivity extends BaseActivity {
                 startActivity(helpIntent);
                 overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
             }
-        });
+        });*/
 
 
         final WebSettings webSettings = mWvCmsDisplay.getSettings();

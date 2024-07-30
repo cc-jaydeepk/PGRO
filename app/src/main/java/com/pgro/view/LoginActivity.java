@@ -26,6 +26,7 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.pgro.R;
@@ -50,6 +51,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
     private Context mContext;
     private ProgressDialog mProgressDialog;
     public String deviceId;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -260,7 +262,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
                             mProgressDialog.dismiss();
                         }
                         Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
-                        Log.e("error", error.getErrorBody());
+                        //Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
                             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
@@ -269,5 +271,14 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
 
                     }
                 });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_LOGIN_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 }

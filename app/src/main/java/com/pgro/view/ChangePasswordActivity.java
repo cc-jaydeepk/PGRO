@@ -18,6 +18,7 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.pgro.R;
 import com.pgro.app.Constants;
@@ -42,6 +43,7 @@ public class ChangePasswordActivity extends AppCompatActivity implements View.On
     public Button mBtnSubmit, mBtnCancel;
     private ProgressDialog mProgressDialog;
     private ProgressDialog progressDialog;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -227,5 +229,14 @@ public class ChangePasswordActivity extends AppCompatActivity implements View.On
                         Utils.showDialog(ChangePasswordActivity.this, getString(R.string.change_psw), error.getMessage(), false, Constants.DLG_NO_ACTION, true);
                     }
                 });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_CHANGE_PASSWORD_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 }

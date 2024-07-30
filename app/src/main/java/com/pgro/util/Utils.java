@@ -221,6 +221,7 @@ public class Utils {
                                 case Constants.DLG_ACTION_LOGOUT_USER:
                                     Intent logoutIntent = new Intent(context, LandingActivity.class);
                                     logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    //clearbckstack null
                                     context.startActivity(logoutIntent);
                                     ((Activity) context).overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
 

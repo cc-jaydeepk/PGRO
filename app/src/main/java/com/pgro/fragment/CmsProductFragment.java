@@ -19,6 +19,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
@@ -57,6 +58,7 @@ public class CmsProductFragment extends Fragment {
     private ArrayList<String> imageList;
     private String imageArray[];
     private DisplayImageOptions options;
+    FirebaseAnalytics mFirebaseAnalytics;
 
 
     @Override
@@ -80,7 +82,12 @@ public class CmsProductFragment extends Fragment {
             mTitle = bundle.getString("title");
             description = bundle.getString("data");
             imageUrl = bundle.getString("imageurl");
-            mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
+            //mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
+
+            //Denisha
+            mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+            bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, mTitle);
+            mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
         }
 
         storedCategoryNam = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, "");

@@ -35,11 +35,13 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/footer_height"
+        android:visibility="gone"
         android:layout_alignParentBottom="true"
         android:background="@color/blue_dark" />
 
     <ImageView
         android:id="@+id/ppa_ivHelp"
+        android:visibility="gone"
         android:layout_width="@dimen/header_pgro_icon_width"
         android:layout_height="@dimen/header_pgro_icon_height"
         android:layout_alignParentBottom="true"

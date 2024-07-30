@@ -1,7 +1,5 @@
 package com.pgro.fragment;
 
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 
@@ -22,17 +20,11 @@ import android.widget.Toast;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.adapter.PestAndDiseasCategoryAdapter;
-import com.pgro.adapter.PestAndDiseasListAdapter;
-import com.pgro.adapter.ProductCategoryAdapter;
-import com.pgro.adapter.SubCategoryAdapter;
 import com.pgro.app.Constants;
 import com.pgro.app.OnItemPestDieasesListener;
 import com.pgro.dao.CategoryDao;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.util.Utils;
-import com.pgro.view.PestAndDiseaseActivity;
-import com.pgro.view.PestsAndDiseaseDetailActivity;
-
 import java.util.ArrayList;
 
 
@@ -50,13 +42,13 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
     public boolean isHeader = false;
 
     private CategoryDao categoryDao;
-    // private PestAndDiseasCategoryAdapter mSubCategory;
     private PestAndDiseasCategoryAdapter mSubCategory;
 
     private ArrayList<CategoryVo> mHeaderItemsList;
     private ArrayList<CategoryVo> mMergedList;
     private ArrayList<CategoryVo> mChildItemsList;
     int userId;
+    FirebaseAnalytics mFirebaseAnalytics;
 
 
     @Override
@@ -79,10 +71,12 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
         if (bundle != null) {
             categoryId = bundle.getInt("categoryId", -1); // Default value is -1 if the key doesn't exist
             categoryName = bundle.getString("title", "");
+
+            mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+            bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "PEST & DISEASES: "+categoryName);
+            mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
         }
 
-        Log.e("CATEGORY", "onCreateView: " + categoryId);
-        Log.e("CATEGORY", "onCreateView: " + categoryName);
         userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
 
         initView(rootView);
@@ -105,10 +99,6 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
 
         setData();
 
-        /*mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mCategoryList);
-        mLvPeasCategory.setAdapter(mSubCategory);*/
-
-        // mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mMergedList, new PestAndDiseaseFragment());
         mSubCategory = new PestAndDiseasCategoryAdapter(getActivity(), mMergedList);
         mLvVarieties.setAdapter(mSubCategory);
 
@@ -219,7 +209,5 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
     public void onItemClicked(int position, boolean ismIsHeader) {
         isHeader = ismIsHeader;
         Log.e("DFTRYF", "onItemClicked: " + ismIsHeader);
-        //openScreen(position);
-        //Toast.makeText(getActivity(), "Item at position " + ismIsHeader, Toast.LENGTH_SHORT).show();
     }
 }

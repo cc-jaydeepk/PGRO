@@ -110,7 +110,11 @@ public class GrowthStageDetailActivity extends BaseActivity {
 
         super.onResume();
         FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
-        mFirebaseAnalytics.setCurrentScreen(this, "GrowthStageLookup" + "_" + mTitle.replace(" ", ""), null);
+//        mFirebaseAnalytics.setCurrentScreen(this, "GrowthStageLookup" + "_" + mTitle, null);
+
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "GrowthStageLookup" + "_" + mTitle);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
 

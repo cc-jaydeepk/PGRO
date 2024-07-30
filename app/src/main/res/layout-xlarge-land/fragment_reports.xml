@@ -32,6 +32,7 @@
             android:text="@string/report_list_title_desc"
             android:textColor="@color/white"
             android:textSize="@dimen/drawer_subtext_size"
+            android:visibility="gone"
             custom_textview:fonttype="regular" />
 
         <ListView
@@ -42,8 +43,8 @@
             android:layout_centerHorizontal="true"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="@dimen/footer_height"
-            android:layout_marginTop="20dp"
             android:divider="@null"
+            android:layout_marginTop="8dp"
             android:scrollbars="none" />
     </RelativeLayout>
 </FrameLayout>

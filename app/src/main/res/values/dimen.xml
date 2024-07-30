@@ -33,6 +33,7 @@
     <dimen name="register_top_margin">10dp</dimen>
     <dimen name="register_container_margin">10dp</dimen>
     <dimen name="pest_detail_gallery_icon_margin_left">290dp</dimen>
+    <dimen name="margin_top">30dp</dimen>
 
 
     <!--HomeScreen-->

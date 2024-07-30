@@ -36,6 +36,7 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.pgro.R;
 import com.pgro.app.BaseActivity;
@@ -75,6 +76,7 @@ public class RegisterUpdateActivity extends BaseActivity implements View.OnClick
     public boolean isCheckedTerms = false;
     private boolean isPasswordVisible = false;
     private boolean isComfirmPasswordVisible = false;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
 
     @Override
@@ -83,9 +85,9 @@ public class RegisterUpdateActivity extends BaseActivity implements View.OnClick
         setContentView(R.layout.activity_register_update);
         mContext = RegisterUpdateActivity.this;
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             checkPermission();
-        }
+        }*/
 
         deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
         Log.e("DEVICEID", "deviceID: " + deviceId);
@@ -522,5 +524,14 @@ public class RegisterUpdateActivity extends BaseActivity implements View.OnClick
 
             }
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_REGISTER_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 }

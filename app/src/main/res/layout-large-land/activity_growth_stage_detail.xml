@@ -64,11 +64,13 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/footer_height"
+        android:visibility="gone"
         android:layout_alignParentBottom="true"
         android:background="@color/blue_dark" />
 
     <ImageView
         android:id="@+id/gsda_ivHelp"
+        android:visibility="gone"
         android:layout_width="@dimen/footer_help_icon_width"
         android:layout_height="@dimen/footer_help_icon_height"
         android:layout_alignParentBottom="true"

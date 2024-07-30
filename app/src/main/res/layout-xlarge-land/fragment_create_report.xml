@@ -232,6 +232,7 @@
                                 android:id="@+id/txtLocation"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:gravity="center_horizontal"
                                 android:text="Location"
                                 android:textAllCaps="true"
                                 android:textColor="@color/blue_light"
@@ -241,22 +242,25 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom">
+                                android:layout_marginBottom="@dimen/create_report_data_section_margin_top_bottom"
+                                android:gravity="center">
 
                                 <ImageView
                                     android:id="@+id/cra_ivGps"
                                     android:layout_width="@dimen/create_report_gps_big_icon_width"
                                     android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                    android:layout_marginRight="30dp"
                                     android:src="@drawable/svg_gps" />
 
                                 <com.pgro.customview.CustomTextView
                                     android:id="@+id/ctvGPSLocation"
-                                    android:layout_width="60dp"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_below="@+id/cra_ivGps"
                                     android:layout_marginTop="@dimen/create_report_edittext_margin_top"
+                                    android:layout_marginRight="30dp"
                                     android:gravity="center"
-                                    android:text="GPS LOCATION"
+                                    android:text="GPS \nLOCATION"
                                     android:textColor="@color/report_parms_denom_color"
                                     android:textSize="@dimen/drawer_subtext_size" />
 
@@ -270,14 +274,14 @@
 
                                 <com.pgro.customview.CustomTextView
                                     android:id="@+id/ctvEnterPostCode"
-                                    android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_below="@+id/cra_ivPostCode"
                                     android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
                                     android:layout_marginTop="@dimen/create_report_edittext_margin_top"
                                     android:layout_toRightOf="@+id/cra_ivGps"
                                     android:gravity="center"
-                                    android:text="ENTER POSTCODE"
+                                    android:text="ENTER \nPOSTCODE"
                                     android:textColor="@color/report_parms_denom_color"
                                     android:textSize="@dimen/drawer_subtext_size" />
 
@@ -427,6 +431,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_marginLeft="17dp"
                                 android:text="Add photo"
+                                android:gravity="center"
                                 android:textAllCaps="true"
                                 android:textColor="@color/blue_light"
                                 android:textSize="14sp" />
@@ -435,22 +440,24 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:gravity="right">
+                               android:gravity="center">
 
                                 <ImageView
                                     android:id="@+id/cra_ivCamera"
                                     android:layout_width="@dimen/create_report_gps_big_icon_width"
                                     android:layout_height="@dimen/create_report_gps_big_icon_width"
+                                    android:layout_marginRight="30dp"
                                     android:src="@drawable/svg_take_photo" />
 
                                 <com.pgro.customview.CustomTextView
                                     android:id="@+id/ctvTakePhoto"
-                                    android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_below="@+id/cra_ivCamera"
                                     android:layout_marginTop="@dimen/create_report_edittext_margin_top"
                                     android:gravity="center"
-                                    android:text="TAKE A PHOTO"
+                                    android:layout_marginRight="30dp"
+                                    android:text="TAKE A \nPHOTO"
                                     android:textColor="@color/report_parms_denom_color"
                                     android:textSize="@dimen/drawer_subtext_size" />
 
@@ -464,14 +471,14 @@
 
                                 <com.pgro.customview.CustomTextView
                                     android:id="@+id/ctvAddPhoto"
-                                    android:layout_width="@dimen/create_report_gps_big_icon_width"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_below="@+id/cra_ivGallery"
                                     android:layout_marginLeft="@dimen/create_report_postcode_big_icon_margin_left"
                                     android:layout_marginTop="@dimen/create_report_edittext_margin_top"
                                     android:layout_toRightOf="@+id/cra_ivCamera"
                                     android:gravity="center"
-                                    android:text="ADD A PHOTO"
+                                    android:text="ADD A \nPHOTO"
                                     android:textColor="@color/report_parms_denom_color"
                                     android:textSize="@dimen/drawer_subtext_size" />
 

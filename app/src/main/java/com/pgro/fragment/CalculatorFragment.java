@@ -58,6 +58,7 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
 
         FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
         mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_CALCULATOR, null);
+
     }
 
     @Override

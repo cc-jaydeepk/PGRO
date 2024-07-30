@@ -41,7 +41,10 @@ public class GrowthStageLookupFragment extends Fragment {
         categoryDao = new CategoryDao(getActivity());
 
         FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
-        mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_GROWTH_STAGE_LOOKUP, null);
+//        mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_GROWTH_STAGE_LOOKUP, null);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "GrowthStageLookup");
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
 

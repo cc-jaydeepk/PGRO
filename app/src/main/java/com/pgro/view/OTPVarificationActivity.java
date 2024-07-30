@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.ProgressDialog;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -15,20 +14,18 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.pgro.R;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
-import com.pgro.requestVo.ForgotPassRequestVo;
 import com.pgro.requestVo.OTPVerifyRequestVo;
-import com.pgro.responseVo.ForgotPassResponseVo;
 import com.pgro.responseVo.VerifyOTPResponseVo;
 import com.pgro.util.Utils;
 
@@ -45,8 +42,8 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
     private TextView mTxtVerifyOTP;
     private ProgressDialog mProgressDialog;
     private Context mContext;
-    String emailId = "";
     String storedEmail;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,8 +86,6 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
         switch (view.getId()) {
             case R.id.btnCodeSubmit:
                 validateInputs();
-               /* Intent intent = new Intent(OTPVarificationActivity.this, ResetPasswordactivity.class);
-                startActivity(intent);*/
                 break;
             case R.id.btnCancel:
                 finish();
@@ -136,8 +131,6 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
         otpVerifyRequestVo.setOtp(verifyCode);
         otpVerifyRequestVo.setEmail(storedEmail);
 
-        //forgotVo.setEmail(mEdtEMail.getText().toString().trim());
-
 
         Log.d(TAG, "forgot" + otpVerifyRequestVo.toString());
 
@@ -170,14 +163,10 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
-                        //Toast.makeText(mContext, "Success", Toast.LENGTH_SHORT).show();
 
                         Gson gson = new Gson();
                         VerifyOTPResponseVo verifyOTPResponseVo;
                         verifyOTPResponseVo = gson.fromJson(response.toString(), VerifyOTPResponseVo.class);
-
-                        Log.d("forgotPassword", "Message: " + verifyOTPResponseVo.getMessage());
-                        Log.d("forgotPassword", "Message: " + verifyOTPResponseVo.getStatusCode());
 
 
                         try {
@@ -191,7 +180,7 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                                 Utils.showDialog(mContext, getString(R.string.otp_title), verifyOTPResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
-                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                            e.printStackTrace();
                         }
 
 
@@ -203,7 +192,6 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
                             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                             mProgressDialog.dismiss();
                         }
-                       // Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
                         Log.e("error", error.getErrorBody());
                         if (null != mProgressDialog && mProgressDialog.isShowing()) {
                             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
@@ -213,5 +201,14 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
 
                     }
                 });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_OTP_VERIFY_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 }

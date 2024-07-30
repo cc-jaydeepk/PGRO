@@ -18,6 +18,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.pgro.R;
 import com.pgro.adapter.SubCategoryAdapter;
 import com.pgro.app.Constants;
@@ -51,11 +52,13 @@ public class SubCategoryFragment extends Fragment {
     String weedControl;
     Boolean isWeedControl = false;
     int userId;
+    FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         categoryDao = new CategoryDao(getActivity());
+
 
     }
 
@@ -79,6 +82,9 @@ public class SubCategoryFragment extends Fragment {
             receivedIntData = bundle.getInt("myIntKey", -1); // Default value is -1 if the key doesn't exist
             categoryName = bundle.getString(Constants.CATEGORY_NAME, "");
             // Use the receivedIntData as needed
+            mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+            bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, categoryName);
+            mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
         }
 
         //Log.e("sdd", "onCreateView: " + isWeedControl);
@@ -247,8 +253,6 @@ public class SubCategoryFragment extends Fragment {
 
         } else {
             if (hasChild) {
-                //Toast.makeText(getActivity(), "click", Toast.LENGTH_SHORT).show();
-
                 Bundle bundle = new Bundle();
                 bundle.putInt("categoryId", categoryId);
                 bundle.putString("title", categoryName);

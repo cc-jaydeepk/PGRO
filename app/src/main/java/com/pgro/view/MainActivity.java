@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 
@@ -51,24 +50,18 @@ import com.pgro.dataBean.ViningPeasWsVo;
 import com.pgro.fragment.CalculatorFragment;
 import com.pgro.fragment.FieldBeansFragment;
 import com.pgro.fragment.GrowthStageLookupFragment;
-import com.pgro.fragment.HomeFragment;
 import com.pgro.fragment.HomeUpdateFragment;
-import com.pgro.fragment.NotesFragment;
 import com.pgro.fragment.OtherLegumesFragment;
 import com.pgro.fragment.OtherPulsesFragment;
 import com.pgro.fragment.PeasFragment;
 import com.pgro.fragment.PestsAndDiseaseFragment;
-import com.pgro.fragment.ProfileFragment;
 import com.pgro.fragment.ReportsFragment;
 import com.pgro.fragment.SubCategoryFragment;
 import com.pgro.fragment.ViningPeasFragment;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.GetUpdateRequestVo;
-import com.pgro.requestVo.LoginRequestVo;
 import com.pgro.requestVo.LogoutRequestVo;
-import com.pgro.requestVo.RegisterUpdateVo;
 import com.pgro.responseVo.LogoutResponseVo;
-import com.pgro.responseVo.RegisterUpdateResponseVo;
 import com.pgro.responseVo.UpdateResponseVo;
 import com.pgro.util.Utils;
 
@@ -153,8 +146,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         slidingmenu.setMode(SlidingMenu.LEFT_RIGHT);
         //slidingmenu.setTouchModeAbove(SlidingMenu.TOUCHMODE_FULLSCREEN);
         slidingmenu.setShadowWidthRes(R.dimen.shadow);
-        slidingmenu.setShadowDrawable(R.drawable.shadow);
-        slidingmenu.setSecondaryShadowDrawable(R.drawable.right_shadow);
+        slidingmenu.setShadowDrawable(getResources().getDrawable(R.drawable.shadow));
+        slidingmenu.setSecondaryShadowDrawable(getResources().getDrawable(R.drawable.right_shadow));
         slidingmenu.setBehindOffsetRes(R.dimen.behindres);
         slidingmenu.setFadeDegree(0.35f);
 
@@ -667,16 +660,13 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                             if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
 
                                 Utils.clearAllPreferences(mContext);
-
-                                /*slidingmenu.toggle(false);
-                                isSecondaryMenuOpen = false;
-                                ivDrawer.setImageResource(R.drawable.ic_hamburger);
-                                ivSettings.setImageResource(R.drawable.ic_settings);  */                              // Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
+                                clearBackStack();
                                 Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_LOGOUT_USER, false);
-                            } else if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
 
+                            } else if (logoutResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 Utils.showDialog(mContext, mContext.getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             } else if (logoutResponseVo.getStatusCode() == 2) {
+                                Utils.clearAllPreferences(mContext);
                                 Utils.showDialog(mContext, getString(R.string.logout_title), logoutResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
@@ -707,6 +697,24 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         }
                     }
                 });
+    }
+
+    private void clearBackStack() {
+        FragmentManager manager = getSupportFragmentManager();
+        manager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+
+        /*FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+        fragmentTransaction.replace(R.id.container_body, new HomeUpdateFragment());
+        fragmentTransaction.commit();*/
+
+        Fragment fragment = new HomeUpdateFragment();
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+        fragmentTransaction.setCustomAnimations(R.anim.enter_from_left, R.anim.exit_to_right, R.anim.enter_from_right, R.anim.exit_to_left);
+        fragmentTransaction.replace(R.id.container_body, fragment);
+        fragmentTransaction.addToBackStack("Home");
+        fragmentTransaction.commit();
     }
 
 
@@ -1065,8 +1073,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                         llParent.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
-                               if(slidingmenu.isMenuShowing()) {
-                                   slidingmenu.toggle(true);
+                                if (slidingmenu.isMenuShowing()) {
+                                    slidingmenu.toggle(true);
                                     //Toast.makeText(mContext, "DENISHAJSIKDHc", Toast.LENGTH_LONG).show();
                                 }
                                 setHomeFragment();
@@ -1126,7 +1134,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                                         if (slidingmenu.isSecondaryMenuShowing()) {
                                             slidingmenu.toggle(true);
                                         }
-                                        if(slidingmenu.isMenuShowing()) {
+                                        if (slidingmenu.isMenuShowing()) {
                                             slidingmenu.toggle(true);
                                             //Toast.makeText(mContext, "DENISHAJSIKDHc", Toast.LENGTH_LONG).show();
                                         }

@@ -42,14 +42,17 @@ public class HomeUpdateFragment extends Fragment {
     public FrameLayout mFragmeLayout;
     public RelativeLayout mRlCreateReport;
     int userId;
+    FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         categoryDao = new CategoryDao(getActivity());
 
-        FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
-        mFirebaseAnalytics.setCurrentScreen(getActivity(), Constants.ANALYTICS_PEST_AND_DISEASE, null);
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_CROPTYPES_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 
 
@@ -63,11 +66,15 @@ public class HomeUpdateFragment extends Fragment {
         faceRegular = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Regular.ttf");
         faceBold = Typeface.createFromAsset(getActivity().getAssets(), "font/Montserrat-Bold.ttf");
 
-        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
-
         initView(rootView);
 
         return rootView;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        userId = Utils.readIntFromSharedPref(getActivity(), Constants.KEY_USER_ID, 0);
     }
 
     private void initView(View rootView) {

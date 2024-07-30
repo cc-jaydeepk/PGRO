@@ -28,6 +28,7 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.jeremyfeinstein.slidingmenu.lib.SlidingMenu;
 import com.pgro.R;
@@ -55,6 +56,7 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
     private ProgressDialog mProgressDialog;
     private SlidingMenu slidingmenu;
     private boolean isSecondaryMenuOpen = false;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     private ImageView ivDrawer, ivSettings, ivSearch, mIvHelp;
     public TextView mTxtMyAccount, mTxtCommuPref, mTxtCustome, mTxtEmailMe, mTxtCallMe, mTextMe;
@@ -592,5 +594,14 @@ public class MyProfileActivity extends AppCompatActivity implements View.OnClick
                         }
                     }
                 });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        Bundle bundle = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.ANALYTICS_MY_PROFILE_SCREEN);
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 }

@@ -22,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
@@ -60,6 +61,7 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
     private String mAnalyticsTitle = "";
     String storedCategoryNam;
     int userId;
+    FirebaseAnalytics mFirebaseAnalytics;
 
 
     @Override
@@ -102,7 +104,12 @@ public class PetsAndDiseaseDetailFragment extends Fragment {
             imageUrls = bundle.getString("urls");
             cropType = bundle.getString("cropType");
             pestOrDisease = bundle.getString("pestOrDisease");
-            mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
+            //mAnalyticsTitle = bundle.getString(Constants.KEY_ANALYTICS_TITLE);
+
+            Bundle analyticsBundle = new Bundle();
+            mFirebaseAnalytics = FirebaseAnalytics.getInstance(getActivity());
+            analyticsBundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, pestOrDisease+ " " +mTitle);
+            mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, analyticsBundle);
 
         }
 

@@ -87,6 +87,14 @@ public class Constants {
 
     /*New Analytics strings*/
     public static final String ANALYTICS_LANDING_SCREEN = "LANDING_SCREEN";
+    public static final String ANALYTICS_REGISTER_SCREEN = "REGISTER_SCREEN";
+    public static final String ANALYTICS_LOGIN_SCREEN = "LOGIN_SCREEN";
+    public static final String ANALYTICS_FORGOT_PASSWORD_SCREEN = "FORGOT_PASSWORD_SCREEN";
+    public static final String ANALYTICS_OTP_VERIFY_SCREEN = "OTP_VERIFY_SCREEN";
+    public static final String ANALYTICS_RESET_PASSWORD_SCREEN = "RESET_PASSWORD_SCREEN";
+    public static final String ANALYTICS_MY_PROFILE_SCREEN = "MY_PROFILE_SCREEN";
+    public static final String ANALYTICS_CHANGE_PASSWORD_SCREEN = "CHANGE_PASSWORD_SCREEN";
+    public static final String ANALYTICS_CROPTYPES_SCREEN = "CROPTYPES_SCREEN";
     public static final String CALCULATOR_LINK = "http://calculatorScreen";
 
     public static final int SEED_RATE_CALCULATOR_TYPE = 0;

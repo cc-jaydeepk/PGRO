@@ -152,7 +152,19 @@ public class ReportDetailFragment extends Fragment {
 
         if (reportResponseVo != null) {
 
-            mTvDate.setText(reportResponseVo.getDatetime());
+
+            DateFormat inputFormat = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat d = new SimpleDateFormat("dd-MM-yyyy");
+
+            String datetimeReport = null;
+            try {
+                Date convertedDate = inputFormat.parse(reportResponseVo.getDatetime());
+                datetimeReport = d.format(convertedDate);
+            } catch (ParseException e) {
+
+            }
+
+            mTvDate.setText(datetimeReport);
 
             if (!reportResponseVo.getPostcode().trim().equalsIgnoreCase("")) {
                 tvLocationTag.setText("Postcode:");

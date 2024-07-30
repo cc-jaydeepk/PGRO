@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent"
+    android:background="@color/white"
     tools:context="com.pgro.fragment.PeasFragment">
 
     <RelativeLayout
@@ -29,6 +29,7 @@
             android:gravity="center"
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
+            android:visibility="gone"
             android:text="@string/report_list_title_desc"
             android:textColor="@color/white"
             android:textSize="@dimen/drawer_subtext_size"
@@ -42,8 +43,8 @@
             android:layout_centerHorizontal="true"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="@dimen/footer_height"
-            android:layout_marginTop="20dp"
             android:divider="@null"
+            android:layout_marginTop="8dp"
             android:scrollbars="none" />
     </RelativeLayout>
 </FrameLayout>

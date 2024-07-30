@@ -3,7 +3,7 @@
     xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/main_bg">
+    android:background="@color/white">
 
 
     <include
@@ -46,11 +46,13 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/footer_height"
+        android:visibility="gone"
         android:layout_alignParentBottom="true"
         android:background="@color/blue_dark" />
 
     <ImageView
         android:id="@+id/vpma_ivHelp"
+        android:visibility="gone"
         android:layout_width="@dimen/footer_help_icon_width"
         android:layout_height="@dimen/footer_help_icon_height"
         android:layout_alignParentBottom="true"

@@ -74,7 +74,7 @@
                         android:weightSum="1">
 
                         <com.pgro.customview.CustomTextView
-                            android:id="@+id/txtPestDisease"
+                            android:id="@+id/txt_pest_disease"
                             style="@style/text_type_style"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -82,7 +82,35 @@
                             android:text="Pest/Disease:" />
 
                         <com.pgro.customview.CustomTextView
-                            android:id="@+id/rda_tvPestDiseseName"
+                            android:id="@+id/rda_tvpest_disese"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp"
+
+                            />
+
+                    </LinearLayout>
+
+                   <!-- Edittext value-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtPestDiseaseName"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Pest/Disease\nname:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvPestDiseseEdt"
                             style="@style/text_type_name_style"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"

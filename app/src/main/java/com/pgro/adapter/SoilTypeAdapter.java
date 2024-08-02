@@ -21,31 +21,31 @@ public class SoilTypeAdapter extends ArrayAdapter<SoilTypeVo> {
 
     LayoutInflater flater;
 
-    public SoilTypeAdapter(Activity context, int resouceId, int textviewId, List<SoilTypeVo> list){
+    public SoilTypeAdapter(Activity context, int resouceId, int textviewId, List<SoilTypeVo> list) {
 
-        super(context,resouceId,textviewId, list);
+        super(context, resouceId, textviewId, list);
 //        flater = context.getLayoutInflater();
     }
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 
-        return rowview(convertView,position);
+        return rowview(convertView, position);
     }
 
     @Override
     public View getDropDownView(int position, View convertView, ViewGroup parent) {
-        return rowview(convertView,position);
+        return rowview(convertView, position);
     }
 
     //@SuppressLint("ResourceAsColor")
-    private View rowview(View convertView , int position){
+    private View rowview(View convertView, int position) {
 
         SoilTypeVo rowItem = getItem(position);
 
-        viewHolder holder ;
+        viewHolder holder;
         View rowview = convertView;
-        if (rowview==null) {
+        if (rowview == null) {
 
             holder = new viewHolder();
             flater = (LayoutInflater) getContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
@@ -56,21 +56,18 @@ public class SoilTypeAdapter extends ArrayAdapter<SoilTypeVo> {
             if (position == 0) {
                 // Set the hint text color gray
                 holder.txtTitle.setTextColor(Color.GRAY);
-
-            } /*else {
-                holder.txtTitle.setTextColor(Color.BLUE);
-            }*/
+            }
             rowview.setTag(holder);
-        }else{
+        } else {
             holder = (viewHolder) rowview.getTag();
         }
-       // holder.imageView.setImageResource(rowItem.getmCategoryName());
+        // holder.imageView.setImageResource(rowItem.getmCategoryName());
         holder.txtTitle.setText(rowItem.getmCategoryName());
 
         return rowview;
     }
 
-    private class viewHolder{
+    private class viewHolder {
         TextView txtTitle;
         ImageView imageView;
     }

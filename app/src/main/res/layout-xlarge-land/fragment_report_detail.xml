@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:custom_textview="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".fragment.ReportDetailFragment">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+
+        <com.pgro.customview.CustomTextView
+            android:id="@+id/rda_tvTitle"
+            style="@style/screen_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rda_header_layout"
+            android:layout_marginTop="@dimen/screen_title_margin_top"
+            android:maxLines="2"
+            android:paddingLeft="@dimen/calc_individual_input_edittext_padding"
+            android:paddingRight="@dimen/calc_individual_input_edittext_padding"
+            android:text="@string/my_reports"
+            custom_textview:fonttype="light" />
+
+
+        <LinearLayout
+            android:id="@+id/rda_llContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/rda_tvDate"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="@dimen/footer_height"
+            android:orientation="horizontal"
+            android:weightSum="1">
+
+
+            <!--<View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="#CAC2C2" />-->
+
+            <ImageView
+                android:id="@+id/rda_ivPestImage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="30dp"
+                android:layout_weight="0.50" />
+
+
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:layout_weight="0.50"
+                android:background="@color/white">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txt_pest_disease"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Pest/Disease:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvpest_disese"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <!-- Edittext value-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtPestDiseaseName"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Pest/Disease\nname:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvPestDiseseEdt"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtDate"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Date:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvDate"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvLocationTag"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Location:" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:orientation="vertical"
+                            android:paddingLeft="8dp"
+                            android:weightSum="1">
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/rda_tvPostCode"
+                                style="@style/text_type_name_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="18sp"
+                                android:visibility="gone" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/rda_tvLatLong"
+                                style="@style/text_type_name_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:visibility="visible" />
+
+                            <com.pgro.customview.CustomTextView
+                                android:id="@+id/rda_tvLocationName"
+                                style="@style/text_type_name_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:visibility="visible" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtFarmType"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Farm Name:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvFarmName"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtFieldType"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Field Name:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvFieldName"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtSentTO"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Sent to:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvEmail"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtNotesType"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Notes:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvNotes"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtSoilType"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Soil type:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvSoilType"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtSoilDeatil"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Soil detail:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvSoilDetail"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtDrillDate"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Drilling date:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvDrillDate"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtSprayTreat"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Sprays/\ntreatments:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvSprayTreat"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/txtOtherInfo"
+                            style="@style/text_type_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:text="Other info:" />
+
+                        <com.pgro.customview.CustomTextView
+                            android:id="@+id/rda_tvOtherInfo"
+                            style="@style/text_type_name_style"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:paddingLeft="8dp" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="17dp" />
+
+                </LinearLayout>
+            </ScrollView>
+
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+</RelativeLayout>

@@ -135,6 +135,21 @@
 
                     </RelativeLayout>
 
+                    <EditText
+                        android:id="@+id/cra_etPestDieasesName"
+                        style="@style/create_report_edt_style"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:gravity="top"
+                        android:hint="Pest/Disease name if known"
+                        android:inputType="textMultiLine"
+                        android:maxLines="4"
+                        android:overScrollMode="always"
+                        android:padding="10dp"
+                        android:scrollbarStyle="insideInset"
+                        android:scrollbars="vertical" />
+
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -622,21 +637,7 @@
                         android:inputType="textPersonName"
                         android:padding="10dp" />
 
-                    <EditText
-                        android:id="@+id/cra_etPestDieasesName"
-                        style="@style/create_report_edt_style"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/my_acc_edittext_bg"
-                        android:gravity="top"
-                        android:hint="If you are unable to identify the pest, disease or deficiency, please leave field blank."
-                        android:inputType="textMultiLine"
-                        android:lines="2"
-                        android:maxLines="4"
-                        android:overScrollMode="always"
-                        android:padding="@dimen/calc_individual_input_edittext_padding"
-                        android:scrollbarStyle="insideInset"
-                        android:scrollbars="vertical" />
+
 
 
                     <RelativeLayout
@@ -710,6 +711,7 @@
                             android:layout_marginTop="@dimen/register_btn_margin_top"
                             android:background="@drawable/button_bg_blue"
                             android:text="Cancel"
+                            android:layout_marginLeft="10dp"
                             android:textAllCaps="true"
                             android:textColor="@color/offwhite"
                             android:textSize="@dimen/register_btn_text_size" />
@@ -721,6 +723,7 @@
                             android:layout_alignParentRight="true"
                             android:layout_gravity="center_horizontal"
                             android:layout_marginTop="@dimen/register_btn_margin_top"
+                            android:layout_marginRight="10dp"
                             android:background="@drawable/button_backgrund_green"
                             android:text="Submit"
                             android:textAllCaps="true"

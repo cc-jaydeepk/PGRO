@@ -135,6 +135,21 @@
 
                     </RelativeLayout>
 
+                    <EditText
+                        android:id="@+id/cra_etPestDieasesName"
+                        style="@style/create_report_edt_style"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/my_acc_edittext_bg"
+                        android:gravity="top"
+                        android:hint="Pest/Disease name if known"
+                        android:inputType="textMultiLine"
+                        android:maxLines="4"
+                        android:overScrollMode="always"
+                        android:padding="10dp"
+                        android:scrollbarStyle="insideInset"
+                        android:scrollbars="vertical" />
+
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -615,21 +630,7 @@
                         android:inputType="textPersonName"
                         android:padding="10dp" />
 
-                    <EditText
-                        android:id="@+id/cra_etPestDieasesName"
-                        style="@style/create_report_edt_style"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/my_acc_edittext_bg"
-                        android:gravity="top"
-                        android:hint="If you are unable to identify the pest, disease or deficiency, please leave field blank."
-                        android:inputType="textMultiLine"
-                        android:lines="2"
-                        android:maxLines="4"
-                        android:overScrollMode="always"
-                        android:padding="@dimen/calc_individual_input_edittext_padding"
-                        android:scrollbarStyle="insideInset"
-                        android:scrollbars="vertical" />
+
 
 
                     <RelativeLayout

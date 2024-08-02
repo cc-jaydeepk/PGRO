@@ -88,6 +88,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -150,6 +151,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     String selectedCropType;
     String selectedCropTypeValue;
     String selectedPestDieasesType;
+    String selectedSoilTypeValue = "";
 
     private List<String> dataList;
 
@@ -418,7 +420,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         SoilTypeAdapter soilTypeAdapter = new SoilTypeAdapter(getActivity(),
                 R.layout.simple_spinner_dropdown_item, R.id.title, mSoilTypeList);
         mSoilTypeSpinner.setAdapter(soilTypeAdapter);
-        mSoilTypeSpinner.setSelection(0);
+        //mSoilTypeSpinner.setId(0);
+        //mSoilTypeSpinner.setSelection(0);
 
 
         //https://stackoverflow.com/questions/35983176/how-to-create-spinner-list-using-customadapter-in-android
@@ -437,6 +440,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 if (position > 0) {
                     selectedPestDieasesType = pestItem.getTitle();
                     Log.e("FGDST", "onItemSelected: " + selectedPestDieasesType);
+                } else {
+                    selectedPestDieasesType = null;
                 }
 
             }
@@ -454,8 +459,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 // selectedItem.getmCategoryName()
 
                 if (position > 0) {
-                    //selectedCropType = parent.getItemAtPosition(position).toString();
                     selectedCropType = selectedItem.getmCategoryName();
+                } else {
+                    selectedCropType = null;
                 }
             }
 
@@ -468,10 +474,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mSoilTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                SoilTypeVo selectedItem = (SoilTypeVo) parent.getItemAtPosition(position);
-                Log.e("ssdddddss", "onItemSelected: " + selectedItem);
-                //Toast.makeText(getActivity(), "Selected: " + selectedItem, Toast.LENGTH_SHORT).show();
-                if (selectedItem.getmCategoryName().toLowerCase().contains("other")) {
+                SoilTypeVo selectedSoilItem = (SoilTypeVo) parent.getItemAtPosition(position);
+
+                if (selectedSoilItem.getmCategoryName().toLowerCase().contains("other")) {
                     mEdtSpoilDetail.setEnabled(true);
                 } else {
                     mEdtSpoilDetail.setEnabled(false);
@@ -479,13 +484,19 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
                 if (position > 0) {
                     // Notify the selected item text
-                    if (selectedItem.getmCategoryName().toLowerCase().contains("other")) {
+                    //selectedCropType = selectedItem.getmCategoryName();
+                    selectedSoilTypeValue = selectedSoilItem.getmCategoryName();
+                    Log.e("SOIL", "onItemSelected: " + selectedSoilTypeValue);
+
+                    if (selectedSoilItem.getmCategoryName().toLowerCase().contains("other")) {
                         mEdtSpoilDetail.setEnabled(true);
                     } else {
                         mEdtSpoilDetail.setEnabled(false);
                     }
-                    //Toast.makeText(getActivity(), "Selected : " + selectedItem, Toast.LENGTH_SHORT).show();
-                }
+
+                } /*else {
+                    selectedSoilTypeValue = null;
+                }*/
             }
 
             @Override
@@ -529,6 +540,22 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mSoilTypeList = soilTypeDao.getAllSoilTypes();
 
     }
+
+    /*public String formatdate(String fdate) {
+
+        DateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat d = new SimpleDateFormat("dd-MM-yyyy");
+        try {
+            Date convertedDate = inputFormat.parse(fdate);
+            datetime = d.format(convertedDate);
+            Log.e("DDDDD", "formatdate: " + datetime);
+
+        } catch (ParseException e) {
+
+        }
+        return datetime;
+
+    }*/
 
     @Override
     public void onClick(View view) {
@@ -701,6 +728,10 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             } else if (rlPictureDataContainer.getVisibility() != View.VISIBLE) {
                 // DENISHA
                 Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.capture_or_add_picture), false, Constants.DLG_NO_ACTION, true);
+            } else if (TextUtils.isEmpty(selectedPestDieasesType)) {
+                Toast.makeText(getActivity(), "Please select Pest/Disease", Toast.LENGTH_SHORT).show();
+            } else if (TextUtils.isEmpty(selectedCropType)) {
+                Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
             } else {
                 uploadData();
             }
@@ -753,25 +784,25 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         }
 
 
-        if (selectedCropType != null) {
+       /* if (selectedCropType != null) {
             //selectedCropTypeValue = mSpinnercroptop.getSelectedItem().toString();
             selectedCropTypeValue = selectedCropType;
         } else {
-            // Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
-        }
+            Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
+        }*/
 
 
-        // String selectedCropValue = mSpinnercroptop.getSelectedItem().toString();
-        //String selectedDieaseValue = spinner.getSelectedItem().toString();
+        selectedCropTypeValue = selectedCropType;
         String selectedDieaseValue = selectedPestDieasesType;
 
         Log.e("dfg", "1st: " + selectedDieaseValue);
         Log.e("dfg", "2nd: " + selectedCropTypeValue);
 
         String selectSoilTypeText = "";
-        String selectSoilType = "";
+        //String selectSoilType = "";
+        String selectSoilType = selectedSoilTypeValue;
         if (mSoilTypeSpinner.getSelectedItem() != null) {
-            selectSoilType = "" + ((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName();
+           // selectSoilType = "" + ((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName();
             if (((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other")) {
                 selectSoilTypeText = mEdtSpoilDetail.getText().toString();
             }
@@ -787,14 +818,25 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         } else {
             createReportRequestVo.setPest_disease("Unknown");
         }
+
+        //dropdown value
+        /*if (selectSoilType.equalsIgnoreCase("Select Soil Type")){
+            createReportRequestVo.setSoil_type("");
+        }else {
+            createReportRequestVo.setSoil_type(selectSoilType);
+        }*/
         createReportRequestVo.setSoil_type(selectSoilType);
+       // createReportRequestVo.setSoil_type(selectedSoilTypeValue);
+
+
         createReportRequestVo.setSoil_type_text(selectSoilTypeText);
         String date = "";
-        if (mTxtDate.getText().toString() != null) {
+        if (!TextUtils.isEmpty(mTxtDate.getText().toString())) {
 //            date = mTxtDate.getText().toString();
             try {
                 Date mDate = new SimpleDateFormat("dd/MM/yyyy").parse(mTxtDate.getText().toString());
                 date = drilldateformatter.format(mDate);
+                Log.e("DDATE", "uploadReportToServer: "+ date);
             } catch (Throwable e) {
                 e.printStackTrace();
             }
@@ -916,7 +958,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             if (baseResponseVo.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS, true);
 //                FragmentManager fragmentManager = getSupportFragmentManager();
-            }else if (baseResponseVo.getStatusCode() == 2) {
+            } else if (baseResponseVo.getStatusCode() == 2) {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
             } else {
                 Utils.showDialog(getActivity(), getString(R.string.app_name), baseResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);

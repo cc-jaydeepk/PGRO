@@ -41,12 +41,12 @@ public class ReportDetailFragment extends Fragment {
 
     private ImageView ivBack, ivPestImage;
     private TextView mTvDate, tvLocationTag, tvPostCode, tvLatLong, tvLocationName, tvPestDiseaseName, tvFarmName, tvFieldName, tvEmail, tvNotes, tvSoilType, tvSoilDetail,
-            tvDrillDate, tvSprayTreat, tvOtherInfo;
+            tvDrillDate, tvSprayTreat, tvOtherInfo, tvPestDiseseEdt;
     private CreateReportRequestVo reportResponseVo;
     private DisplayImageOptions options;
 
     public CustomTextView mTxtPestDisease, mTxtDate, mTxtFarmType, mTxtFieldType, mTxtSentTO, mTxtNotesType, mTxtSoilType, mTxtSoilDeatil,
-            mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo;
+            mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo, mTxtPestDiseaseName;
 
     private SoilTypeDao soilTypeDao;
     String datetime = null;
@@ -97,7 +97,8 @@ public class ReportDetailFragment extends Fragment {
         tvLocationName = (TextView) rootView.findViewById(R.id.rda_tvLocationName);
         tvLocationTag = (TextView) rootView.findViewById(R.id.rda_tvLocationTag);
         tvPostCode = (TextView) rootView.findViewById(R.id.rda_tvPostCode);
-        tvPestDiseaseName = (TextView) rootView.findViewById(R.id.rda_tvPestDiseseName);
+        tvPestDiseaseName = (TextView) rootView.findViewById(R.id.rda_tvpest_disese);
+        tvPestDiseseEdt = (TextView) rootView.findViewById(R.id.rda_tvPestDiseseEdt);
         tvFarmName = (TextView) rootView.findViewById(R.id.rda_tvFarmName);
         tvFieldName = (TextView) rootView.findViewById(R.id.rda_tvFieldName);
         tvEmail = (TextView) rootView.findViewById(R.id.rda_tvEmail);
@@ -107,7 +108,8 @@ public class ReportDetailFragment extends Fragment {
         tvDrillDate = (TextView) rootView.findViewById(R.id.rda_tvDrillDate);
         tvSprayTreat = (TextView) rootView.findViewById(R.id.rda_tvSprayTreat);
         tvOtherInfo = (TextView) rootView.findViewById(R.id.rda_tvOtherInfo);
-        mTxtPestDisease = (CustomTextView) rootView.findViewById(R.id.txtPestDisease);
+        mTxtPestDisease = (CustomTextView) rootView.findViewById(R.id.txt_pest_disease);
+        mTxtPestDiseaseName = (CustomTextView) rootView.findViewById(R.id.txtPestDiseaseName);
         mTxtDate = (CustomTextView) rootView.findViewById(R.id.txtDate);
         mTxtFarmType = (CustomTextView) rootView.findViewById(R.id.txtFarmType);
         mTxtFieldType = (CustomTextView) rootView.findViewById(R.id.txtFieldType);
@@ -120,12 +122,14 @@ public class ReportDetailFragment extends Fragment {
         mTxtOtherInfo = (CustomTextView) rootView.findViewById(R.id.txtOtherInfo);
 
         mTxtPestDisease.setTypeface(face);
+        mTxtPestDiseaseName.setTypeface(face);
         mTxtDate.setTypeface(face);
         tvLocationTag.setTypeface(face);
         tvPostCode.setTypeface(face);
         tvLocationName.setTypeface(face);
         mTxtFarmType.setTypeface(face);
         tvPestDiseaseName.setTypeface(faceBold);
+        tvPestDiseseEdt.setTypeface(faceBold);
         mTvDate.setTypeface(faceBold);
         tvLatLong.setTypeface(faceBold);
         tvFarmName.setTypeface(face);
@@ -151,6 +155,7 @@ public class ReportDetailFragment extends Fragment {
 //        ImageLoader.getInstance().displayImage(reportResponseVo.getImage(), ivPestImage, options);
 
         if (reportResponseVo != null) {
+            Log.e("SSS", "initView: " + reportResponseVo);
 
 
             DateFormat inputFormat = new SimpleDateFormat("dd/MM/yyyy");
@@ -178,13 +183,13 @@ public class ReportDetailFragment extends Fragment {
                 tvLocationName.setText(locality);
             }
 
-            tvPestDiseaseName.setText(reportResponseVo.getPest_disease());
+            tvPestDiseaseName.setText(reportResponseVo.getPestOrDisease());
+            tvPestDiseseEdt.setText(reportResponseVo.getPest_disease());
             tvFarmName.setText(reportResponseVo.getFarmName());
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
             tvNotes.setText(reportResponseVo.getNotes());
             //tvDrillDate.setText(reportResponseVo.getDrilling_date());
-            Log.e("DSSS", "DRillDte: " + reportResponseVo.getDrilling_date());
             /*try {
 
                 int soilTypeID = Integer.parseInt(reportResponseVo.getSoil_type_id());
@@ -196,12 +201,31 @@ public class ReportDetailFragment extends Fragment {
             }*/
 //            tvSoilType.setText(reportResponseVo.getSoil_type_id());
             tvSoilType.setText(reportResponseVo.getSoil_type());
+            Log.e("ds", "initView: " + reportResponseVo.getSoil_type());
             tvSoilDetail.setText(reportResponseVo.getSoil_type_text());
 
+            /*if (reportResponseVo.getDrilling_date().equalsIgnoreCase("0000-00-00")) {
+                formatdate(reportResponseVo.getDrilling_date());
+                tvDrillDate.setText("");
+            } else {
+                formatdate(reportResponseVo.getDrilling_date());
+                tvDrillDate.setText(datetime);
+            }*/
 
-            formatdate(reportResponseVo.getDrilling_date());
+            Log.e("DRILL", "initView: "+ reportResponseVo.getDrilling_date() );
 
-            tvDrillDate.setText(datetime);
+            String drillDateValue = reportResponseVo.getDrilling_date();
+
+            if (reportResponseVo.getDrilling_date().contains("0000-00-00")) {
+                //formatdate(reportResponseVo.getDrilling_date());
+                tvDrillDate.setText("");
+            } else {
+                formatdate(reportResponseVo.getDrilling_date());
+                tvDrillDate.setText(datetime);
+            }
+
+            /*formatdate(reportResponseVo.getDrilling_date());
+            tvDrillDate.setText(datetime);*/
 
             tvSprayTreat.setText(reportResponseVo.getSprays_treatments());
             tvOtherInfo.setText(reportResponseVo.getOther_useful());
@@ -218,7 +242,7 @@ public class ReportDetailFragment extends Fragment {
             Log.e("DDDDD", "formatdate: " + datetime);
 
         } catch (ParseException e) {
-
+            e.printStackTrace();
         }
         return datetime;
 

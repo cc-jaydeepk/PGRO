@@ -262,6 +262,7 @@ public class CreateReportRequestVo implements Serializable {
         sb.append(", drilling_date='").append(drilling_date).append('\'');
 //        sb.append(", soil_type_id='").append(soil_type_id).append('\'');
         sb.append(", soil_type='").append(soil_type).append('\'');
+        sb.append(", cropType='").append(cropType).append('\'');
         sb.append(", soil_type_text='").append(soil_type_text).append('\'');
         sb.append(", sprays_treatments='").append(sprays_treatments).append('\'');
         sb.append(", other_useful='").append(other_useful).append('\'');

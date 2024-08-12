@@ -14,7 +14,6 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.location.Location;
 import android.location.LocationListener;
@@ -42,8 +41,8 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -65,9 +64,11 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationServices;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.pgro.R;
 import com.pgro.adapter.CropTypeAdapter;
 import com.pgro.adapter.PestDieaseDropDownAdapter;
+import com.pgro.adapter.PestDiseasAdapter;
 import com.pgro.adapter.SoilTypeAdapter;
 import com.pgro.app.Constants;
 import com.pgro.customview.CustomTextView;
@@ -77,10 +78,14 @@ import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.CreateReportRequestVo;
+import com.pgro.requestVo.GetPestDiseaseReqVo;
 import com.pgro.requestVo.RowItem;
 import com.pgro.responseVo.BaseResponseVo;
+import com.pgro.responseVo.GetPestDiseaseResVo;
+import com.pgro.responseVo.PestDiseaseVo;
 import com.pgro.util.Utils;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -88,7 +93,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.DateFormat;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -140,15 +144,18 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     public ImageView ivPicture;
     private RelativeLayout rlPostCodeDataContainer, rlGpsDataContainer, rlPictureDataContainer, rlPostCodeInputContainer;
     private TextView tvLatLong, tvLocationName, tvPostCode;
-    public Spinner spinner, mSpinnercroptop, mSoilTypeSpinner;
+    public Spinner spinner, mSpinnercroptop, mSoilTypeSpinner, mSpinnerPestDiseasList;
     private ScrollView scrollView;
     public ArrayList<CategoryVo> mCategoryList;
     public ArrayList<SoilTypeVo> mSoilTypeList;
+    public ArrayList<PestDiseaseVo> mPestDiseaseList = new ArrayList<>();
     private CategoryDao categoryDao;
     private SoilTypeDao soilTypeDao;
     private DateFormat drilldateformatter = new SimpleDateFormat("yyyy-MM-dd");
     public RelativeLayout mPestSpinner, mEdtSpinner;
     String selectedCropType;
+    // int selectedCategoryID;
+    String selectedPestDiseasNameValue = "";
     String selectedCropTypeValue;
     String selectedPestDieasesType;
     String selectedSoilTypeValue = "";
@@ -262,6 +269,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
         spinner = rootView.findViewById(R.id.spinner);
         mSpinnercroptop = rootView.findViewById(R.id.spinnercroptop);
+        mSpinnerPestDiseasList = rootView.findViewById(R.id.spinnerPestDiseasList);
         mSoilTypeSpinner = rootView.findViewById(R.id.soilTypeSpinner);
 
 
@@ -365,11 +373,6 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             }
         });
 
-       /* List<String> items = new ArrayList<>();
-        items.add("Select an item"); // Hint or first item
-        items.add("Pest");
-        items.add("Disease");*/
-
         setData();
         setSoilType();
 
@@ -423,6 +426,14 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         //mSoilTypeSpinner.setId(0);
         //mSoilTypeSpinner.setSelection(0);
 
+        PestDiseaseVo pestDiseaseVo = new PestDiseaseVo();
+        pestDiseaseVo.setId(0);
+        pestDiseaseVo.setName("Pest/Disease name if known");
+        mPestDiseaseList.add(0, pestDiseaseVo);
+        PestDiseasAdapter pestDiseasAdapter = new PestDiseasAdapter(getActivity(),
+                R.layout.simple_spinner_dropdown_item, R.id.title, mPestDiseaseList);
+        mSpinnerPestDiseasList.setAdapter(pestDiseasAdapter);
+
 
         //https://stackoverflow.com/questions/35983176/how-to-create-spinner-list-using-customadapter-in-android
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -460,6 +471,12 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
                 if (position > 0) {
                     selectedCropType = selectedItem.getmCategoryName();
+                    int categoryId = selectedItem.getmCategoryId();
+
+                    Log.e("dfggg", "selectedCategoryID: " + categoryId);
+
+                    getPestDiseaseList(categoryId);
+
                 } else {
                     selectedCropType = null;
                 }
@@ -505,7 +522,27 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             }
         });
 
-//jkooikmnhhyjyjuhjngbvtghgyukj
+        mSpinnerPestDiseasList.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                PestDiseaseVo selectedItem = (PestDiseaseVo) parent.getItemAtPosition(position);
+               // selectedPestDiseasNameValue = selectedItem.getName();
+                if (position > 0) {
+                    selectedPestDiseasNameValue = selectedItem.getName();
+                    Log.e("FDSSSS", "itemName: " + selectedPestDiseasNameValue);
+                }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Another interface callback
+            }
+        });
+
+        if (!TextUtils.isEmpty(pestDiseaseName)) {
+            mEtPestDieasesName.setText(pestDiseaseName);
+        }
 
         mTxtDate.setOnClickListener(this);
         mBtnSubmit.setOnClickListener(this);
@@ -518,6 +555,117 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         ivPostCodeCancel.setOnClickListener(this);
 
 
+    }
+
+    private void getPestDiseaseList(int selectedCategoryID) {
+
+        if (Utils.isNetworkAvailable(getActivity())) {
+
+            mProgressDialog = Utils.showProgressDialog(getActivity(), getString(R.string.app_name), getString(R.string.please_wait));
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+
+            getPestDiseaseWS(selectedCategoryID);
+
+        } else {
+            Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
+
+        }
+    }
+
+    private void getPestDiseaseWS(int selectedCategoryID) {
+
+        // fjdkgifihjitfhjgoifuyorikjgodvdoljdf
+
+        GetPestDiseaseReqVo pestDiseaseReqVo = new GetPestDiseaseReqVo();
+        pestDiseaseReqVo.setCategory_id(selectedCategoryID);
+
+        String storedAuthToken = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_AUTH_TOKEN, "");
+
+
+        Log.d(TAG, "loginVo" + pestDiseaseReqVo.toString());
+
+        JSONObject pestDiseaseJson = null;
+
+
+        try {
+            pestDiseaseJson = new JSONObject(pestDiseaseReqVo.toString());
+        } catch (JSONException e) {
+            Log.d(TAG, "json Parse ex = " + e.getMessage());
+        }
+
+
+        AndroidNetworking.post(ApiConstants.WS_BASE_URL + ApiConstants.API_GET_PEST_DISEASE)
+                .addJSONObjectBody(pestDiseaseJson)
+                .addHeaders(ApiConstants.KEY_AUH_TOKEN, storedAuthToken)
+                .setTag(this)
+                .setPriority(Priority.MEDIUM)
+                .build()
+                .setAnalyticsListener(new AnalyticsListener() {
+                    @Override
+                    public void onReceived(long timeTakenInMillis, long bytesSent, long bytesReceived, boolean isFromCache) {
+                        Log.d(TAG, " timeTakenInMillis : " + timeTakenInMillis);
+                        Log.d(TAG, " bytesSent : " + bytesSent);
+                        Log.d(TAG, " bytesReceived : " + bytesReceived);
+                        Log.d(TAG, " isFromCache : " + isFromCache);
+                    }
+                })
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
+
+                        Gson gson = new GsonBuilder().create();
+                        GetPestDiseaseResVo pestDiseaseRes = gson.fromJson(response.toString(), GetPestDiseaseResVo.class);
+
+
+                        try {
+                            if (pestDiseaseRes.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {
+
+                                mPestDiseaseList.clear();
+                                mPestDiseaseList.addAll(pestDiseaseRes.getPestDiseaseVo());
+                                PestDiseaseVo pestDiseaseVo = new PestDiseaseVo();
+                                pestDiseaseVo.setId(0);
+                                pestDiseaseVo.setName("Pest/Disease name if known");
+                                mPestDiseaseList.add(0, pestDiseaseVo);
+                                PestDiseasAdapter pestDiseasAdapter = new PestDiseasAdapter(getActivity(),
+                                        R.layout.simple_spinner_dropdown_item, R.id.title, mPestDiseaseList);
+                                mSpinnerPestDiseasList.setAdapter(pestDiseasAdapter);
+
+
+                            } else if (pestDiseaseRes.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
+                                Toast.makeText(getActivity(), "fail", Toast.LENGTH_SHORT).show();
+
+                                //Toast.makeText(mContext, "Error", Toast.LENGTH_SHORT).show();
+                                Utils.showDialog(getActivity(), getString(R.string.app_name), pestDiseaseRes.getMessage(), false, Constants.DLG_NO_ACTION, true);
+                            }
+                        } catch (Exception e) {
+                            // Log.d(TAG, "response jsonEx = " + e.getMessage());
+                            Toast.makeText(getActivity(), "catch", Toast.LENGTH_SHORT).show();
+                            e.printStackTrace();
+                        }
+
+                    }
+
+                    @Override
+                    public void onError(ANError error) {
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
+                        Toast.makeText(getActivity(), "Error", Toast.LENGTH_SHORT).show();
+                        //Log.e("error", error.getErrorBody());
+                        if (null != mProgressDialog && mProgressDialog.isShowing()) {
+                            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                            mProgressDialog.dismiss();
+                        }
+                        Utils.showDialog(getActivity(), getString(R.string.app_name), error.getMessage(), false, Constants.DLG_NO_ACTION, true);
+
+                    }
+                });
     }
 
     private void setData() {
@@ -533,29 +681,9 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     private void setSoilType() {
 
         mSoilTypeList = new ArrayList<>();
-
-        //mCategoryList = categoryDao.getCategoryParentIDVo(Constants.GROWTH_STAGE_CATEGORY_ID);
-        //mCategoryList = categoryDao.getCryptoCategories(Constants.CRYPTO_CATEGORY_ID);
-
         mSoilTypeList = soilTypeDao.getAllSoilTypes();
 
     }
-
-    /*public String formatdate(String fdate) {
-
-        DateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd");
-        SimpleDateFormat d = new SimpleDateFormat("dd-MM-yyyy");
-        try {
-            Date convertedDate = inputFormat.parse(fdate);
-            datetime = d.format(convertedDate);
-            Log.e("DDDDD", "formatdate: " + datetime);
-
-        } catch (ParseException e) {
-
-        }
-        return datetime;
-
-    }*/
 
     @Override
     public void onClick(View view) {
@@ -759,9 +887,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
         } else {
             Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.check_internet), false, Constants.DLG_NO_ACTION, true);
-
         }
-
 
     }
 
@@ -783,26 +909,14 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             createReportRequestVo.setDeviceType(Constants.IS_PHONE);
         }
 
-
-       /* if (selectedCropType != null) {
-            //selectedCropTypeValue = mSpinnercroptop.getSelectedItem().toString();
-            selectedCropTypeValue = selectedCropType;
-        } else {
-            Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
-        }*/
-
-
         selectedCropTypeValue = selectedCropType;
         String selectedDieaseValue = selectedPestDieasesType;
-
-        Log.e("dfg", "1st: " + selectedDieaseValue);
-        Log.e("dfg", "2nd: " + selectedCropTypeValue);
 
         String selectSoilTypeText = "";
         //String selectSoilType = "";
         String selectSoilType = selectedSoilTypeValue;
         if (mSoilTypeSpinner.getSelectedItem() != null) {
-           // selectSoilType = "" + ((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName();
+            // selectSoilType = "" + ((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName();
             if (((SoilTypeVo) mSoilTypeSpinner.getSelectedItem()).getmCategoryName().toLowerCase().contains("other")) {
                 selectSoilTypeText = mEdtSpoilDetail.getText().toString();
             }
@@ -813,11 +927,20 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         createReportRequestVo.setEmail(etEmail.getText().toString().trim());
         createReportRequestVo.setNotes(etNotes.getText().toString().trim());
         createReportRequestVo.setPestOrDisease(selectedDieaseValue);
+
+        /*gggggfhhh
         if (!TextUtils.isEmpty(mEtPestDieasesName.getText().toString().trim())) {
             createReportRequestVo.setPest_disease(mEtPestDieasesName.getText().toString().trim());
         } else {
             createReportRequestVo.setPest_disease("Unknown");
+        }*/
+
+        if (!TextUtils.isEmpty(selectedPestDiseasNameValue)) {
+            createReportRequestVo.setPest_disease(selectedPestDiseasNameValue);
+        } else {
+            createReportRequestVo.setPest_disease("Unknown");
         }
+
 
         //dropdown value
         /*if (selectSoilType.equalsIgnoreCase("Select Soil Type")){
@@ -826,7 +949,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             createReportRequestVo.setSoil_type(selectSoilType);
         }*/
         createReportRequestVo.setSoil_type(selectSoilType);
-       // createReportRequestVo.setSoil_type(selectedSoilTypeValue);
+        // createReportRequestVo.setSoil_type(selectedSoilTypeValue);
 
 
         createReportRequestVo.setSoil_type_text(selectSoilTypeText);
@@ -836,7 +959,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             try {
                 Date mDate = new SimpleDateFormat("dd/MM/yyyy").parse(mTxtDate.getText().toString());
                 date = drilldateformatter.format(mDate);
-                Log.e("DDATE", "uploadReportToServer: "+ date);
+                Log.e("DDATE", "uploadReportToServer: " + date);
             } catch (Throwable e) {
                 e.printStackTrace();
             }

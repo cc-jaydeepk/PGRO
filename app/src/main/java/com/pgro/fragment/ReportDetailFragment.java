@@ -41,12 +41,12 @@ public class ReportDetailFragment extends Fragment {
 
     private ImageView ivBack, ivPestImage;
     private TextView mTvDate, tvLocationTag, tvPostCode, tvLatLong, tvLocationName, tvPestDiseaseName, tvFarmName, tvFieldName, tvEmail, tvNotes, tvSoilType, tvSoilDetail,
-            tvDrillDate, tvSprayTreat, tvOtherInfo, tvPestDiseseEdt;
+            tvDrillDate, tvSprayTreat, tvOtherInfo, tvPestDiseseEdt, tvCropTypeEdt;
     private CreateReportRequestVo reportResponseVo;
     private DisplayImageOptions options;
 
     public CustomTextView mTxtPestDisease, mTxtDate, mTxtFarmType, mTxtFieldType, mTxtSentTO, mTxtNotesType, mTxtSoilType, mTxtSoilDeatil,
-            mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo, mTxtPestDiseaseName;
+            mTxtDrillDate, mTxtSprayTreat, mTxtOtherInfo, mTxtPestDiseaseName, mTxtCropType;
 
     private SoilTypeDao soilTypeDao;
     String datetime = null;
@@ -99,6 +99,7 @@ public class ReportDetailFragment extends Fragment {
         tvPostCode = (TextView) rootView.findViewById(R.id.rda_tvPostCode);
         tvPestDiseaseName = (TextView) rootView.findViewById(R.id.rda_tvpest_disese);
         tvPestDiseseEdt = (TextView) rootView.findViewById(R.id.rda_tvPestDiseseEdt);
+        tvCropTypeEdt = (TextView) rootView.findViewById(R.id.rda_tvCropTypeEdt);
         tvFarmName = (TextView) rootView.findViewById(R.id.rda_tvFarmName);
         tvFieldName = (TextView) rootView.findViewById(R.id.rda_tvFieldName);
         tvEmail = (TextView) rootView.findViewById(R.id.rda_tvEmail);
@@ -110,6 +111,7 @@ public class ReportDetailFragment extends Fragment {
         tvOtherInfo = (TextView) rootView.findViewById(R.id.rda_tvOtherInfo);
         mTxtPestDisease = (CustomTextView) rootView.findViewById(R.id.txt_pest_disease);
         mTxtPestDiseaseName = (CustomTextView) rootView.findViewById(R.id.txtPestDiseaseName);
+        mTxtCropType = (CustomTextView) rootView.findViewById(R.id.txtCropType);
         mTxtDate = (CustomTextView) rootView.findViewById(R.id.txtDate);
         mTxtFarmType = (CustomTextView) rootView.findViewById(R.id.txtFarmType);
         mTxtFieldType = (CustomTextView) rootView.findViewById(R.id.txtFieldType);
@@ -123,6 +125,7 @@ public class ReportDetailFragment extends Fragment {
 
         mTxtPestDisease.setTypeface(face);
         mTxtPestDiseaseName.setTypeface(face);
+        mTxtCropType.setTypeface(face);
         mTxtDate.setTypeface(face);
         tvLocationTag.setTypeface(face);
         tvPostCode.setTypeface(face);
@@ -130,6 +133,7 @@ public class ReportDetailFragment extends Fragment {
         mTxtFarmType.setTypeface(face);
         tvPestDiseaseName.setTypeface(faceBold);
         tvPestDiseseEdt.setTypeface(faceBold);
+        tvCropTypeEdt.setTypeface(faceBold);
         mTvDate.setTypeface(faceBold);
         tvLatLong.setTypeface(faceBold);
         tvFarmName.setTypeface(face);
@@ -185,6 +189,7 @@ public class ReportDetailFragment extends Fragment {
 
             tvPestDiseaseName.setText(reportResponseVo.getPestOrDisease());
             tvPestDiseseEdt.setText(reportResponseVo.getPest_disease());
+            tvCropTypeEdt.setText(reportResponseVo.getCropType());
             tvFarmName.setText(reportResponseVo.getFarmName());
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
@@ -212,7 +217,7 @@ public class ReportDetailFragment extends Fragment {
                 tvDrillDate.setText(datetime);
             }*/
 
-            Log.e("DRILL", "initView: "+ reportResponseVo.getDrilling_date() );
+            Log.e("DRILL", "initView: " + reportResponseVo.getDrilling_date());
 
             String drillDateValue = reportResponseVo.getDrilling_date();
 

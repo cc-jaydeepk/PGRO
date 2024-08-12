@@ -169,9 +169,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
         loginVo.setEmail(mEdtEMail.getText().toString().trim());
         loginVo.setPassword(mEdtPassword.getText().toString().trim());
 
-        //registerVo.setBusinessname(mEtBusiness.getText().toString().trim());
-        // registerVo.setDeviceId(deviceId);
-
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String instanceId = prefs.getString(Constants.KEY_INSTANCE_ID, deviceId);
         loginVo.setDeviceId(instanceId);

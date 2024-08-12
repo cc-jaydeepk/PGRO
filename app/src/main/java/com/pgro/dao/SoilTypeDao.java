@@ -10,6 +10,7 @@ import android.util.Log;
 import com.pgro.dataBean.CropTypeVo;
 import com.pgro.dataBean.SoilTypeVo;
 import com.pgro.database.DataBaseHelper;
+import com.pgro.responseVo.PestDiseaseVo;
 
 import java.io.IOException;
 import java.util.ArrayList;

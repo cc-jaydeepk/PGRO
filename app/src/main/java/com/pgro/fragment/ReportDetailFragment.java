@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
@@ -155,8 +156,12 @@ public class ReportDetailFragment extends Fragment {
         tvOtherInfo.setTypeface(face);
 
 
-        ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
+        //ImageLoader.getInstance().displayImage(reportResponseVo.getImageUrl(), ivPestImage, options);
 //        ImageLoader.getInstance().displayImage(reportResponseVo.getImage(), ivPestImage, options);
+        Glide.with(getActivity())
+                .load(reportResponseVo.getImageUrl())
+                .error(R.drawable.iv_default_img)
+                .into(ivPestImage);
 
         if (reportResponseVo != null) {
             Log.e("SSS", "initView: " + reportResponseVo);

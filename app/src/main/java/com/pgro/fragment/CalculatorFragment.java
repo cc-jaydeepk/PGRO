@@ -159,6 +159,8 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         mTvLable2.setText(getContext().getResources().getString(R.string.calc_lable_target_population));
         mTvLable3.setText(getContext().getResources().getString(R.string.calc_lable_germination));
         mTvLable4.setText(getContext().getResources().getString(R.string.calc_label_field_losses));
+        mTvCalculate.setText(getString(R.string.submit));
+        mTvClearAll.setVisibility(View.GONE);
 
         mTvUnit1.setText("Sq/m");
         mTvUnit2.setText("%");

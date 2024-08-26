@@ -89,8 +89,13 @@ public class ProductCategoryUpdateAdapter extends BaseAdapter {
         viewHolder.mTxtCategoryName.setText(getItem(position).getmCategoryName().toUpperCase());
         viewHolder.mTxtCategoryId.setText("" + getItem(position).getmCategoryId());
         //viewHolder.mIvCategoryLogo.se
+        /*Glide.with(mContext)
+                .load(getItem(position).getImageUrls())
+                .into(viewHolder.mIvCategoryLogo);*/
+
         Glide.with(mContext)
                 .load(getItem(position).getImageUrls())
+                .error(R.drawable.iv_default_img)
                 .into(viewHolder.mIvCategoryLogo);
 
 

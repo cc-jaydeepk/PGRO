@@ -105,8 +105,7 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
 
             //viewHolder.tvCategoryTitle.setPadding(0, 0, 0, 0);
 
-
-            viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
+           // viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
             viewHolder.llContainer.setVisibility(View.GONE);
             viewHolder.linearList.setVisibility(View.GONE);
             viewHolder.mIvPeaseImage.setVisibility(View.GONE);
@@ -130,6 +129,15 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
                 } else {
                     imageurl = getItem(position).getImageUrls();
                 }
+            }
+
+            if (position % 2 == 0)
+            {
+                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.list_color));
+            }
+            else
+            {
+                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
             }
 
             // ImageView imageView = (ImageView) findViewById(R.id.imageView);

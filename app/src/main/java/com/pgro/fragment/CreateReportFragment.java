@@ -157,7 +157,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
     // int selectedCategoryID;
     String selectedPestDiseasNameValue = "";
     String selectedCropTypeValue;
-    String selectedPestDieasesType;
+    //Kept it static, as it is hidden from the form as discussed with client
+    String selectedPestDieasesType = "Pest";
     String selectedSoilTypeValue = "";
 
     private List<String> dataList;
@@ -401,6 +402,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         PestDieaseDropDownAdapter adapter = new PestDieaseDropDownAdapter(getActivity(),
                 R.layout.drop_down_item, R.id.title, rowItems);
         spinner.setAdapter(adapter);
+        mPestSpinner.setVisibility(View.GONE);
 
         //Crop type drop down
         CategoryVo ccc = new CategoryVo();
@@ -554,7 +556,16 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         ivPostCodeSubmit.setOnClickListener(this);
         ivPostCodeCancel.setOnClickListener(this);
 
+        ivPostLocation.setVisibility(View.GONE);
+        mCtvEnterPostCode.setVisibility(View.GONE);
 
+        RelativeLayout.LayoutParams gpsParams = (RelativeLayout.LayoutParams) ivGps.getLayoutParams();
+        gpsParams.addRule(RelativeLayout.CENTER_HORIZONTAL);
+        ivGps.setLayoutParams(gpsParams);
+
+        RelativeLayout.LayoutParams gpsTextParams = (RelativeLayout.LayoutParams) mCtvGPSLocation.getLayoutParams();
+        gpsTextParams.addRule(RelativeLayout.CENTER_HORIZONTAL);
+        mCtvGPSLocation.setLayoutParams(gpsTextParams);
     }
 
     private void getPestDiseaseList(int selectedCategoryID) {
@@ -852,7 +863,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 etNotes.setError(getString(R.string.enter_notes));
                 etNotes.requestFocus();
             } else if (rlGpsDataContainer.getVisibility() != View.VISIBLE && rlPostCodeDataContainer.getVisibility() != View.VISIBLE) {
-                Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.provide_gps_or_postcode), false, Constants.DLG_NO_ACTION, true);
+                Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.provide_gps), false, Constants.DLG_NO_ACTION, true);
             } else if (rlPictureDataContainer.getVisibility() != View.VISIBLE) {
                 // DENISHA
                 Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.capture_or_add_picture), false, Constants.DLG_NO_ACTION, true);

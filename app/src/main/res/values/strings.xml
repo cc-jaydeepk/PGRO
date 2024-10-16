@@ -31,6 +31,7 @@
     <string name="enter_email_id">Please enter email id.</string>
     <string name="enter_notes">Please enter notes.</string>
     <string name="provide_gps_or_postcode">Please provide either Location or Postcode.</string>
+    <string name="provide_gps">Please provide Location of the report.</string>
     <string name="capture_or_add_picture">Please either capture or add a picture.</string>
 
 
@@ -129,13 +130,17 @@
 
     <!--Create report page-->
     <string name="farm_nm">Farm Name<font color="#A19F9F">*</font></string>
-    <string name="field_nm">Field Name<font color="#A19F9F">*</font></string>
-    <string name="email_to">Email To:<font color="#A19F9F">*</font></string>
+    <!--<string name="field_nm">Field Name<font color="#A19F9F">*</font></string>-->
+    <string name="field_nm">Field reference<font color="#A19F9F">*</font></string>
+    <!--<string name="email_to">Email To:<font color="#A19F9F">*</font></string>-->
+    <string name="email_to">Copy report to…<font color="#A19F9F">*</font></string>
     <string name="note">Note</string>
+    <string name="notes_hint">Notes and questions</string>
     <string name="drilling_date">Drilling date</string>
     <string name="detail">If your soil type isn\'t listed give detail</string>
     <string name="dates_if_possible">Sprays/treatments. \n Include dates if possible</string>
-    <string name="other_info">Other useful infomation. \n Cultivations etc</string>
+    <!--<string name="other_info">Other useful infomation. \n Cultivations etc</string>-->
+    <string name="other_info">Other useful agronomy information.</string>
     <string name="pest_diease">Pest/Disease</string>
 
     <!--registration page-->

@@ -177,8 +177,6 @@
                             style="@style/create_report_spinner_style"
                             android:autofillHints="pest"
                             android:prompt="@string/spinner_hint"
-                            android:layout_marginRight="5dp"
-                            android:layout_toLeftOf="@+id/ivDownArraw"
                             android:spinnerMode="dropdown"
                             android:visibility="visible" />
 

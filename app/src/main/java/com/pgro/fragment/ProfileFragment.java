@@ -474,6 +474,9 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
                             } else if (updateProfileResponseVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 Utils.showDialog(getActivity(), getString(R.string.update_profile_title), updateProfileResponseVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
                             }
+                            else if (updateProfileResponseVo.getStatusCode() == 2) {
+                                Utils.showDialog(getActivity(), getString(R.string.update_profile_title), updateProfileResponseVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
+                            }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());
                         }

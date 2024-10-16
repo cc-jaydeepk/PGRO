@@ -171,8 +171,6 @@
                         android:autofillHints="pest"
                         android:theme="@style/MatchSpinnerTheme"
                         android:prompt="@string/spinner_hint"
-                        android:layout_marginRight="5dp"
-                        android:layout_toLeftOf="@+id/ivDownArraw"
                         android:spinnerMode="dropdown"
                         android:visibility="visible" />
 
@@ -247,7 +245,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/my_acc_edittext_bg"
                     android:gravity="top"
-                    android:hint="Notes"
+                    android:hint="@string/notes_hint"
                     android:inputType="textMultiLine"
                     android:lines="4"
                     android:overScrollMode="always"

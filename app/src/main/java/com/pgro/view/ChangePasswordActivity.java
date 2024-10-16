@@ -205,7 +205,9 @@ public class ChangePasswordActivity extends AppCompatActivity implements View.On
                             } else if (changePasswordResVo.getStatusCode() == ApiConstants.RESPONSE_FAILURE) {
                                 //showProgressDialog(getString(R.string.change_psw), changePasswordResVo.getMessage());
                                 Utils.showDialog(ChangePasswordActivity.this, getString(R.string.change_psw), changePasswordResVo.getMessage(), false, Constants.DLG_NO_ACTION, true);
-
+                            }
+                            else if (changePasswordResVo.getStatusCode() == 2) {
+                                Utils.showDialog(ChangePasswordActivity.this, getString(R.string.change_psw), changePasswordResVo.getMessage(), false, Constants.DLG_ACTION_MAX_TRY, true);
                             }
                         } catch (Exception e) {
                             // Log.d(TAG, "response jsonEx = " + e.getMessage());

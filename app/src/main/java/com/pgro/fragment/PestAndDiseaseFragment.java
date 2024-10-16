@@ -34,7 +34,7 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
     private Typeface faceBold = null;
 
     public ListView mLvVarieties;
-    public TextView mTxtCategoryName, mTxtMonitor, mTctCreateReport;
+    public TextView mTxtCategoryName, mTxtMonitor, mTctCreateReport,mTxtCropType;
     public RelativeLayout mRlCreateReport;
 
     int categoryId;
@@ -87,6 +87,7 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
     private void initView(View rootView) {
         mLvVarieties = rootView.findViewById(R.id.pda_lvVarieties);
         mTxtCategoryName = rootView.findViewById(R.id.txtCategoryName);
+        mTxtCropType = rootView.findViewById(R.id.txtCropType);
         mTxtMonitor = rootView.findViewById(R.id.txtMonitor);
         mRlCreateReport = rootView.findViewById(R.id.rlCreateReport);
         mTctCreateReport = rootView.findViewById(R.id.tctCreateReport);
@@ -94,8 +95,11 @@ public class PestAndDiseaseFragment extends Fragment implements OnItemPestDiease
         mTxtMonitor.setTypeface(face);
         mTxtCategoryName.setTypeface(face);
         mTctCreateReport.setTypeface(faceRegular);
+        mTxtCropType.setTypeface(face);
 
         mTxtCategoryName.setText(categoryName);
+        String storedCategoryNam = Utils.readStringFromSharedPref(getActivity(), Constants.KEY_CATEGORY_NAME, "");
+        mTxtCropType.setText(storedCategoryNam);
 
         setData();
 

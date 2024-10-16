@@ -175,8 +175,6 @@
                         <Spinner
                             android:id="@+id/spinnerPestDiseasList"
                             style="@style/create_report_spinner_style"
-                            android:layout_marginRight="5dp"
-                            android:layout_toLeftOf="@+id/ivDownArraw"
                             android:autofillHints="pest"
                             android:prompt="@string/spinner_hint"
                             android:spinnerMode="dropdown"

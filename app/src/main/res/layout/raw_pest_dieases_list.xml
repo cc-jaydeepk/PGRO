@@ -11,7 +11,9 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:textColor="@color/green_1"
-        android:textSize="@dimen/content_text_size"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_margin="10dp"
         android:text="Header" />
 
 

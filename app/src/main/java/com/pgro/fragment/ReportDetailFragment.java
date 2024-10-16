@@ -199,6 +199,9 @@ public class ReportDetailFragment extends Fragment {
             tvFieldName.setText(reportResponseVo.getFieldName());
             tvEmail.setText(reportResponseVo.getEmail());
             tvNotes.setText(reportResponseVo.getNotes());
+
+            mTxtPestDisease.setVisibility(View.GONE);
+            tvPestDiseaseName.setVisibility(View.GONE);
             //tvDrillDate.setText(reportResponseVo.getDrilling_date());
             /*try {
 

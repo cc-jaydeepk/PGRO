@@ -27,6 +27,13 @@
             android:layout_marginRight="@dimen/homescreen_side_margin"
             android:gravity="center" />
 
+        <TextView
+            android:id="@+id/txtCropType"
+            style="@style/crop_monitor_text"
+            android:layout_marginLeft="@dimen/homescreen_side_margin"
+            android:layout_marginRight="@dimen/homescreen_side_margin"
+            android:gravity="center" />
+
         <RelativeLayout
             android:id="@+id/rlCreateReport"
             android:layout_width="match_parent"

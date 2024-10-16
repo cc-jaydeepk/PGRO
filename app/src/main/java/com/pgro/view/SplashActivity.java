@@ -32,6 +32,7 @@ public class SplashActivity extends AppCompatActivity {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         }
 
+
         try {
             new Handler().postDelayed(new Runnable() {
                 /*

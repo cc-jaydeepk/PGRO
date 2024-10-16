@@ -127,7 +127,8 @@ public class CategoryDao {
 
         try {
 
-            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'", null);
+            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'"
+                    + "ORDER BY " + COLUMN_SORT_ORDER + " DESC" , null);
             cursor.moveToFirst();
 
             while (!cursor.isAfterLast()) {
@@ -216,7 +217,9 @@ public class CategoryDao {
             //SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0
             //"SELECT * FROM "  + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_NAME + in (SELECT name FROM CropType) AND CategoryParentID = 0
             // Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES, null);
-            String queryString = "SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0";
+//            String queryString = "SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0";
+            String queryString = "SELECT * FROM Categories WHERE CategoryName in (SELECT name FROM CropType) AND CategoryParentID = 0 " +
+             "ORDER BY " + COLUMN_SORT_ORDER + " DESC";
 //            Cursor cursor = database.rawQuery("SELECT * FROM "  + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_NAME + IN ("SELECT name FROM CropType") AND CategoryParentID = 0);
             Cursor cursor = database.rawQuery(queryString, null);
 
@@ -275,7 +278,8 @@ public class CategoryDao {
 
         try {
 
-            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'", null);
+            Cursor cursor = database.rawQuery("SELECT * FROM " + TABLE_CATEGORIES + " WHERE " + COLUMN_CATEGORY_PARENT_ID + " = '" + categoryParentId + "'"
+                    + "ORDER BY " + COLUMN_SORT_ORDER + " DESC", null);
             cursor.moveToFirst();
 
             while (!cursor.isAfterLast()) {

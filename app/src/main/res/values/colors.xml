@@ -21,6 +21,9 @@
     <color name="gray_100">#A19C9C</color>
     <color name="black">#000000</color>
 
+    <color name="list_even">#FAFAFA</color>
+    <color name="list_odd">#F2F2F2</color>
+
     <!-- green colorband -->
     <color name="green_1">#98B76F</color>
     <color name="green_2">#88AF64</color>

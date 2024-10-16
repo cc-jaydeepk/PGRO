@@ -18,7 +18,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     private String TAG = this.getClass().getSimpleName();
     private Context mContext;
     private static final int PREVIOUS_DATABASE_VERSION = 1;
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     private String DB_PATH = "";
     private static String DB_NAME = "pgrodb.sqlite";//the extension may be .sqlite or .db
     public SQLiteDatabase myDataBase;
@@ -177,7 +177,13 @@ public class DataBaseHelper extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE CombiningPeas ADD COLUMN ResistancetoPowderymildew");
             db.execSQL("ALTER TABLE FieldBeans ADD COLUMN ResistancetoRust");
         }*/
+        if (oldVersion <= 2) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS CropType " +
+                    "(id INTEGER,name TEXT,created_at TEXT,updated_at TEXT,status TEXT,status_text TEXT)");
 
+            db.execSQL("CREATE TABLE IF NOT EXISTS SoilType " +
+                    "(id INTEGER,name TEXT,status_text TEXT)");
+        }
     }
 
     @Override

@@ -24,6 +24,7 @@ import com.pgro.dataBean.CategoryVo;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 
 public class PestAndDiseasCategoryAdapter extends BaseAdapter {
@@ -110,9 +111,9 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
             viewHolder.linearList.setVisibility(View.GONE);
             viewHolder.mIvPeaseImage.setVisibility(View.GONE);
 
-            viewHolder.tvHeaderTitle.setTextColor(mContext.getResources().getColor(R.color.blue_light));
+            viewHolder.tvHeaderTitle.setTextColor(mContext.getResources().getColor(R.color.dark_grey));
             viewHolder.tvHeaderTitle.setVisibility(View.VISIBLE);
-            viewHolder.tvHeaderTitle.setText(getItem(position).getmCategoryName());
+            viewHolder.tvHeaderTitle.setText(getItem(position).getmCategoryName().toUpperCase(Locale.ENGLISH));
 
 
         } else {
@@ -133,11 +134,11 @@ public class PestAndDiseasCategoryAdapter extends BaseAdapter {
 
             if (position % 2 == 0)
             {
-                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.list_color));
+                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.list_even));
             }
             else
             {
-                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.transparent));
+                viewHolder.llContainer.setBackgroundColor(mContext.getResources().getColor(R.color.list_odd));
             }
 
             // ImageView imageView = (ImageView) findViewById(R.id.imageView);

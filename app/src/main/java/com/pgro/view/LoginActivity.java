@@ -216,6 +216,8 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
                         Gson gson = new GsonBuilder().create();
                         LoginResponse loginResponse = gson.fromJson(response.toString(), LoginResponse.class);
 
+                        Log.e("SSS", "onResponse: "+ loginResponse );
+
 
                         try {
                             if (loginResponse.getStatusCode() == ApiConstants.RESPONSE_SUCCESS) {

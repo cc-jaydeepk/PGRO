@@ -19,7 +19,11 @@ public class ApiConstants {
    //public static final String WS_BASE_URL = "http://pgroapp.org/api/";
 
     //Staging URL
-   public static final String WS_BASE_URL = "http://14.194.129.238:6932/pgro_staging/api/";
+   //public static final String WS_BASE_URL = "http://14.194.129.238:6932/pgro_staging/api/";
+
+
+    //Live URL
+    public static final String WS_BASE_URL = "https://pgroapp.org/api/";
 
 
 

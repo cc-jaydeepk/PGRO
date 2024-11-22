@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
@@ -54,6 +55,7 @@ public class ReportsFragment extends Fragment {
     private ArrayList<CreateReportRequestVo> mReportVoList;
     private ProgressDialog mProgressDialog;
     public CustomTextView tvTitle;
+    private TextView txtNoreports;
 
     public ReportsFragment() {
         // Required empty public constructor
@@ -87,6 +89,7 @@ public class ReportsFragment extends Fragment {
 
         mLvReports = (ListView) rootView.findViewById(R.id.rf_lvCategories);
         tvTitle = rootView.findViewById(R.id.rf_tvTitle);
+        txtNoreports = rootView.findViewById(R.id.txtNoreports);
         tvTitle.setTypeface(face);
 
         getData();
@@ -136,6 +139,8 @@ public class ReportsFragment extends Fragment {
 
                     reportListAdapter = new ReportListAdapter(getActivity(), mReportVoList);
                     mLvReports.setAdapter(reportListAdapter);
+
+                    mLvReports.setEmptyView(txtNoreports);
                 }
 
             } else if (reportResponseVo.getStatusCode() == 2) {

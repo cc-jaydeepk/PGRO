@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "45386686055",
     "project_id": "pgro-crop-monitor",
-    "storage_bucket": "pgro-crop-monitor.appspot.com"
+    "storage_bucket": "pgro-crop-monitor.firebasestorage.app"
   },
   "client": [
     {
@@ -10,6 +10,25 @@
         "mobilesdk_app_id": "1:45386686055:android:a9d8660a7d9f40bbaefec2",
         "android_client_info": {
           "package_name": "com.pgro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOKDg7Tss-gsgd17A-MsdulWoGzQZnjCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45386686055:android:21137b430b994d30aefec2",
+        "android_client_info": {
+          "package_name": "com.pgro.app"
         }
       },
       "oauth_client": [],

@@ -528,7 +528,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 PestDiseaseVo selectedItem = (PestDiseaseVo) parent.getItemAtPosition(position);
-               // selectedPestDiseasNameValue = selectedItem.getName();
+                // selectedPestDiseasNameValue = selectedItem.getName();
                 if (position > 0) {
                     selectedPestDiseasNameValue = selectedItem.getName();
                     Log.e("FDSSSS", "itemName: " + selectedPestDiseasNameValue);
@@ -847,7 +847,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     private void validateInputs() {
         try {
-            if (etFarmName.getText().toString().trim().equalsIgnoreCase("")) {
+            if (TextUtils.isEmpty(selectedCropType)) {
+                Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
+            } else if (TextUtils.isEmpty(selectedPestDieasesType)) {
+                Toast.makeText(getActivity(), "Please select Pest/Disease", Toast.LENGTH_SHORT).show();
+            } else if (etFarmName.getText().toString().trim().equalsIgnoreCase("")) {
                 etFarmName.setError(getString(R.string.enter_farm_name));
                 etFarmName.requestFocus();
             } else if (etFieldName.getText().toString().trim().equalsIgnoreCase("")) {
@@ -867,11 +871,11 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             } else if (rlPictureDataContainer.getVisibility() != View.VISIBLE) {
                 // DENISHA
                 Utils.showDialog(getActivity(), getString(R.string.app_name), getString(R.string.capture_or_add_picture), false, Constants.DLG_NO_ACTION, true);
-            } else if (TextUtils.isEmpty(selectedPestDieasesType)) {
+            } /*else if (TextUtils.isEmpty(selectedPestDieasesType)) {
                 Toast.makeText(getActivity(), "Please select Pest/Disease", Toast.LENGTH_SHORT).show();
             } else if (TextUtils.isEmpty(selectedCropType)) {
                 Toast.makeText(getActivity(), "Please select crop type", Toast.LENGTH_SHORT).show();
-            } else {
+            }*/ else {
                 uploadData();
             }
 

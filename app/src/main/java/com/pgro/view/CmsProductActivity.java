@@ -12,7 +12,7 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 

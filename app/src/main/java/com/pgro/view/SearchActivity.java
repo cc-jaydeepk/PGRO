@@ -16,7 +16,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.adapter.SearchListAdapter;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;

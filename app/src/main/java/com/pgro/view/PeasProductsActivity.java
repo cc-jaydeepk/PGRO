@@ -10,7 +10,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.adapter.ExpandableListAdapter;
 import com.pgro.adapter.ProductCategoryAdapter;
 import com.pgro.app.BaseActivity;

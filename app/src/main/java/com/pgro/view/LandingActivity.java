@@ -20,7 +20,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.database.DataBaseHelper;
@@ -98,27 +98,22 @@ public class LandingActivity extends BaseActivity implements View.OnClickListene
     @Override
     public void onClick(View view) {
         final Intent intent;
-        switch (view.getId()) {
-            case R.id.btnRegister:
-                intent = new Intent(LandingActivity.this, RegisterUpdateActivity.class);
-                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-                break;
-
-            case R.id.btnLogin:
-               // Log.e("Crashtest","Result is-->"+1/0);
-                intent = new Intent(LandingActivity.this, LoginActivity.class);
-                // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-                break;
-            case R.id.btnSkip:
-                isSkipLogin = true;
-                intent = new Intent(LandingActivity.this, MainActivity.class);
-                //intent.putExtra("skip", isSkipLogin);
-                startActivity(intent);
-                break;
+        int id = view.getId();
+        if (id == R.id.btnRegister) {
+            intent = new Intent(LandingActivity.this, RegisterUpdateActivity.class);
+            // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } else if (id == R.id.btnLogin) {// Log.e("Crashtest","Result is-->"+1/0);
+            intent = new Intent(LandingActivity.this, LoginActivity.class);
+            // intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } else if (id == R.id.btnSkip) {
+            isSkipLogin = true;
+            intent = new Intent(LandingActivity.this, MainActivity.class);
+            //intent.putExtra("skip", isSkipLogin);
+            startActivity(intent);
         }
     }
 

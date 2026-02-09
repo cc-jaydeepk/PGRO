@@ -31,7 +31,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
 import com.jeremyfeinstein.slidingmenu.lib.SlidingMenu;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.dao.CategoryDao;
@@ -503,91 +503,56 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
 
         Fragment fragment = null;
 
-        switch (v.getId()) {
-            case R.id.llIntroduction:
-                fragment = new HomeUpdateFragment();
-                changeFragment(fragment);
+        int id = v.getId();
+        if (id == R.id.llIntroduction) {
+            fragment = new HomeUpdateFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemPeas) {
+            fragment = new PeasFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemBeans) {
+            fragment = new FieldBeansFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemViningPeas) {
+            fragment = new ViningPeasFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemOtherPulses) {
+            fragment = new OtherPulsesFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemOtherLegumes) {
+            fragment = new OtherLegumesFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemBeanSeedFly) {
+            fragment = new PestsAndDiseaseFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemPestsDisease) {
+            fragment = new PestsAndDiseaseFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemGrowthStage) {
+            fragment = new GrowthStageLookupFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemCalculator) {
+            fragment = new CalculatorFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemReports) {
+            fragment = new ReportsFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.llmenuItemLogout) {
+            String textStatus = mLlMenuTxtLogout.getText().toString();
+            if (textStatus.equalsIgnoreCase("Logout")) {
 
-                break;
+                showProgressDialog();
 
-            case R.id.llmenuItemPeas:
-                fragment = new PeasFragment();
-                changeFragment(fragment);
+            } else {
+                //slidingMenu.toggle();
+                Intent logoutIntent = new Intent(MainActivity.this, LandingActivity.class);
+                logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(logoutIntent);
+                finish();
+                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            }
 
-                break;
-
-            case R.id.llmenuItemBeans:
-                fragment = new FieldBeansFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemViningPeas:
-                fragment = new ViningPeasFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemOtherPulses:
-                fragment = new OtherPulsesFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemOtherLegumes:
-                fragment = new OtherLegumesFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemBeanSeedFly:
-                fragment = new PestsAndDiseaseFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemPestsDisease:
-                fragment = new PestsAndDiseaseFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemGrowthStage:
-                fragment = new GrowthStageLookupFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemCalculator:
-                fragment = new CalculatorFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemReports:
-                fragment = new ReportsFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.llmenuItemLogout:
-
-                String textStatus = mLlMenuTxtLogout.getText().toString();
-                if (textStatus.equalsIgnoreCase("Logout")) {
-
-                    showProgressDialog();
-
-                } else {
-                    //slidingMenu.toggle();
-                    Intent logoutIntent = new Intent(MainActivity.this, LandingActivity.class);
-                    logoutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(logoutIntent);
-                    finish();
-                    overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                }
-
-                // Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
-                break;
+            // Utils.showDialog(mContext, getString(R.string.register_title), registerResponseVo.getMessage(), false, Constants.DLG_ACTION_REGISTRATION_SUCCESS, false);
 
             /*case R.id.icMenuProfile:
 
@@ -595,14 +560,11 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 bottomMenuFragment(fragment);
 
                 break;*/
-
-            case R.id.rdl_llCheckUpdate:
-                if (slidingmenu.isSecondaryMenuShowing()) {
-                    slidingmenu.toggle(true);
-                }
-                updateData();
-
-                break;
+        } else if (id == R.id.rdl_llCheckUpdate) {
+            if (slidingmenu.isSecondaryMenuShowing()) {
+                slidingmenu.toggle(true);
+            }
+            updateData();
         }
     }
 

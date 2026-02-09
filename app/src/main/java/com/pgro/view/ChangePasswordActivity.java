@@ -20,7 +20,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.fragment.ChangePasswordFragment;
 import com.pgro.network.ApiConstants;
@@ -76,18 +76,14 @@ public class ChangePasswordActivity extends AppCompatActivity implements View.On
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnSubmit:
-                validateInputs();
+        int id = view.getId();
+        if (id == R.id.btnSubmit) {
+            validateInputs();
                /* Intent intent = new Intent(OTPVarificationActivity.this, ResetPasswordactivity.class);
                 startActivity(intent);*/
-                break;
-
-            case R.id.btnCancel:
-                overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                finish();
-
-                break;
+        } else if (id == R.id.btnCancel) {
+            overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            finish();
         }
     }
 

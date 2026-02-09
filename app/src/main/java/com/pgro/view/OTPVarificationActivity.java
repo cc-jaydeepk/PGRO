@@ -22,7 +22,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.OTPVerifyRequestVo;
@@ -83,13 +83,11 @@ public class OTPVarificationActivity extends AppCompatActivity implements View.O
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnCodeSubmit:
-                validateInputs();
-                break;
-            case R.id.btnCancel:
-                finish();
-
+        int id = view.getId();
+        if (id == R.id.btnCodeSubmit) {
+            validateInputs();
+        } else if (id == R.id.btnCancel) {
+            finish();
         }
     }
 

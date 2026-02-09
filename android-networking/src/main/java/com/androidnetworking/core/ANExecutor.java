@@ -43,7 +43,7 @@ public class ANExecutor extends ThreadPoolExecutor {
                 new PriorityBlockingQueue<Runnable>(), threadFactory);
     }
 
-
+    @SuppressWarnings("deprecation") // NetworkInfo and some TelephonyManager/ConnectivityManager constants are deprecated on newer SDKs
     void adjustThreadCount(NetworkInfo info) {
         if (info == null || !info.isConnectedOrConnecting()) {
             setThreadCount(DEFAULT_THREAD_COUNT);

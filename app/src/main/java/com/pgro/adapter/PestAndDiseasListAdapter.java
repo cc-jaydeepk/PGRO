@@ -13,7 +13,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.customview.CustomTextView;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.util.Utils;

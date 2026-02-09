@@ -26,7 +26,7 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.util.Utils;
 import com.pgro.view.CreateReportActivity;

@@ -32,7 +32,7 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.RegisterUpdateVo;
@@ -219,73 +219,64 @@ public class ProfileFragment extends Fragment implements View.OnClickListener {
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnUpdateDetails:
-                mBtnSave.setVisibility(view.VISIBLE);
+        int id = view.getId();
+        if (id == R.id.btnUpdateDetails) {
+            mBtnSave.setVisibility(view.VISIBLE);
 
-                mEdtName.setEnabled(true);
-                mEdtName.setFocusable(true);
-                mEdtName.setClickable(true);
-                mEdtName.setFocusableInTouchMode(true);
+            mEdtName.setEnabled(true);
+            mEdtName.setFocusable(true);
+            mEdtName.setClickable(true);
+            mEdtName.setFocusableInTouchMode(true);
 
-                mEdtEmail.setEnabled(true);
-                mEdtEmail.setFocusable(true);
-                mEdtEmail.setClickable(true);
-                mEdtEmail.setFocusableInTouchMode(true);
+            mEdtEmail.setEnabled(true);
+            mEdtEmail.setFocusable(true);
+            mEdtEmail.setClickable(true);
+            mEdtEmail.setFocusableInTouchMode(true);
 
-                mEdtPhone.setEnabled(true);
-                mEdtPhone.setFocusable(true);
-                mEdtPhone.setClickable(true);
-                mEdtPhone.setFocusableInTouchMode(true);
+            mEdtPhone.setEnabled(true);
+            mEdtPhone.setFocusable(true);
+            mEdtPhone.setClickable(true);
+            mEdtPhone.setFocusableInTouchMode(true);
 
-                mCbUpdateEmail.setEnabled(true);
-                mCbUpdateEmail.setClickable(true);
+            mCbUpdateEmail.setEnabled(true);
+            mCbUpdateEmail.setClickable(true);
 
-                mCbUpdateCall.setEnabled(true);
-                mCbUpdateCall.setClickable(true);
+            mCbUpdateCall.setEnabled(true);
+            mCbUpdateCall.setClickable(true);
 
-                mCbUpdateText.setEnabled(true);
-                mCbUpdateText.setClickable(true);
-                break;
-
-            case R.id.btnSave:
-                if (isEditTextEmpty(mEdtName)) {
-                    mEdtName.setError(getString(R.string.enter_name));
-                    mEdtName.requestFocus();
-                } else if (isEditTextEmpty(mEdtEmail)) {
-                    mEdtEmail.setError(getString(R.string.enter_email));
-                    mEdtEmail.requestFocus();
-                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
-                } else if (!Utils.isValidEmail(mEdtEmail.getText().toString().trim())) {
-                    mEdtEmail.setError(getString(R.string.enter_valid_email));
-                    mEdtEmail.requestFocus();
-                } else if (isEditTextEmpty(mEdtPhone)) {
-                    mEdtPhone.setError(getString(R.string.enter_phone));
-                    mEdtPhone.requestFocus();
-                    // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
-                } else if (mEdtPhone.length() < 10 || mEdtPhone.length() > 10) {
-                    mEdtPhone.setError(getString(R.string.password_max_length));
-                    mEdtPhone.requestFocus();
-                } else if (!mCbUpdateEmail.isChecked() && !mCbUpdateCall.isChecked() && !mCbUpdateText.isChecked()) {
-                    Toast.makeText(getActivity(), "Please select atleast one communication prefrences", Toast.LENGTH_SHORT).show();
-                } else {
-                    updateUserProfile();
-                }
-
-                break;
-
-            case R.id.btnChangePassword:
-                /*Fragment fragment = new ChangePasswordFragment();
+            mCbUpdateText.setEnabled(true);
+            mCbUpdateText.setClickable(true);
+        } else if (id == R.id.btnSave) {
+            if (isEditTextEmpty(mEdtName)) {
+                mEdtName.setError(getString(R.string.enter_name));
+                mEdtName.requestFocus();
+            } else if (isEditTextEmpty(mEdtEmail)) {
+                mEdtEmail.setError(getString(R.string.enter_email));
+                mEdtEmail.requestFocus();
+                // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
+            } else if (!Utils.isValidEmail(mEdtEmail.getText().toString().trim())) {
+                mEdtEmail.setError(getString(R.string.enter_valid_email));
+                mEdtEmail.requestFocus();
+            } else if (isEditTextEmpty(mEdtPhone)) {
+                mEdtPhone.setError(getString(R.string.enter_phone));
+                mEdtPhone.requestFocus();
+                // Toast.makeText(MainActivity.this, "EditText is empty", Toast.LENGTH_SHORT).show();
+            } else if (mEdtPhone.length() < 10 || mEdtPhone.length() > 10) {
+                mEdtPhone.setError(getString(R.string.password_max_length));
+                mEdtPhone.requestFocus();
+            } else if (!mCbUpdateEmail.isChecked() && !mCbUpdateCall.isChecked() && !mCbUpdateText.isChecked()) {
+                Toast.makeText(getActivity(), "Please select atleast one communication prefrences", Toast.LENGTH_SHORT).show();
+            } else {
+                updateUserProfile();
+            }
+        } else if (id == R.id.btnChangePassword) {/*Fragment fragment = new ChangePasswordFragment();
                 changeFragment(fragment);*/
-                final Intent intent = new Intent(getActivity(), ChangePasswordActivity.class);
-                startActivity(intent);
-                getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
-                //finish();
-                break;
-
-            case R.id.btnCancel:
-                getActivity().finish();
-                break;
+            final Intent intent = new Intent(getActivity(), ChangePasswordActivity.class);
+            startActivity(intent);
+            getActivity().overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
+            //finish();
+        } else if (id == R.id.btnCancel) {
+            getActivity().finish();
         }
     }
 

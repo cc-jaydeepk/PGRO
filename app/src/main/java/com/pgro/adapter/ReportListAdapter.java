@@ -13,10 +13,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.RequestOptions;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.requestVo.CreateReportRequestVo;
 
 import java.util.List;
@@ -31,6 +32,7 @@ public class ReportListAdapter extends BaseAdapter {
     private Typeface face = null;
     private Typeface faceRegular = null;
     private Typeface faceBold = null;
+    private final RequestOptions glideOptions;
 
     public ReportListAdapter(Context mContext, List<CreateReportRequestVo> reportList) {
         this.mContext = mContext;
@@ -49,6 +51,12 @@ public class ReportListAdapter extends BaseAdapter {
         face = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Light.ttf");
         faceRegular = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Regular.ttf");
         faceBold = Typeface.createFromAsset(mContext.getAssets(), "font/Montserrat-Bold.ttf");
+
+        // Increase network timeout for report images to reduce SocketTimeoutException failures
+        glideOptions = new RequestOptions()
+                .timeout(30000) // 30 seconds
+                .placeholder(R.drawable.iv_default_img)
+                .error(R.drawable.iv_default_img);
     }
 
     @Override
@@ -88,11 +96,11 @@ public class ReportListAdapter extends BaseAdapter {
         viewHolder.tvReportTitle.setText(getItem(position).getPest_disease().toUpperCase());
         viewHolder.tvFarmName.setText(getItem(position).getFarmName());
         viewHolder.tvReportDate.setText(getItem(position).getDatetime());
-       // ImageLoader.getInstance().displayImage(getItem(position).getImageUrl(), viewHolder.ivReportPicture, options);
-        //ImageLoader Change
+        // Load report image with Glide and an extended timeout to avoid intermittent timeouts
+        String imageUrl = getItem(position).getImageUrl();
         Glide.with(mContext)
-                .load(getItem(position).getImageUrl())
-                .error(R.drawable.iv_default_img)
+                .load(imageUrl)
+                .apply(glideOptions)
                 .into(viewHolder.ivReportPicture);
 
 

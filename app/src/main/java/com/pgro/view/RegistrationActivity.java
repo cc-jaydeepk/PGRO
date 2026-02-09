@@ -28,7 +28,7 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.database.DataBaseHelper;
@@ -100,14 +100,11 @@ public class RegistrationActivity extends BaseActivity implements View.OnClickLi
     @Override
     public void onClick(View v) {
 
-        switch (v.getId()) {
-            case R.id.ra_btnCancel:
-                finish();
-                break;
-
-            case R.id.ra_btnRegister:
-                validateInputs();
-                break;
+        int id = v.getId();
+        if (id == R.id.ra_btnCancel) {
+            finish();
+        } else if (id == R.id.ra_btnRegister) {
+            validateInputs();
         }
     }
 

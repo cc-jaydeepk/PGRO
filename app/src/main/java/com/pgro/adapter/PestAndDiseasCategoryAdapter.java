@@ -16,7 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.OnItemPestDieasesListener;
 import com.pgro.customview.CustomTextView;
 import com.pgro.dataBean.CategoryVo;

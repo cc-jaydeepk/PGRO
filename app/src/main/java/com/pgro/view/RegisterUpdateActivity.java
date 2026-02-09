@@ -38,7 +38,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.database.DataBaseHelper;
@@ -271,25 +271,17 @@ public class RegisterUpdateActivity extends BaseActivity implements View.OnClick
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnCancel:
-                finish();
-                break;
-
-
-            case R.id.btnRegister:
-                validateInputs();
-                break;
-
-            case R.id.txtPrivacyPolicy:
-                Intent privacyntent = new Intent(RegisterUpdateActivity.this, PrivacyPolicyActivity.class);
-                startActivity(privacyntent);
-                break;
-
-            case R.id.txtTermsAndCondition:
-                Intent teramCond = new Intent(RegisterUpdateActivity.this, TermsAndConditionActivity.class);
-                startActivity(teramCond);
-                break;
+        int id = view.getId();
+        if (id == R.id.btnCancel) {
+            finish();
+        } else if (id == R.id.btnRegister) {
+            validateInputs();
+        } else if (id == R.id.txtPrivacyPolicy) {
+            Intent privacyntent = new Intent(RegisterUpdateActivity.this, PrivacyPolicyActivity.class);
+            startActivity(privacyntent);
+        } else if (id == R.id.txtTermsAndCondition) {
+            Intent teramCond = new Intent(RegisterUpdateActivity.this, TermsAndConditionActivity.class);
+            startActivity(teramCond);
         }
     }
 
@@ -514,14 +506,11 @@ public class RegisterUpdateActivity extends BaseActivity implements View.OnClick
     @Override
     public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
         if (isChecked) {
-            switch (compoundButton.getId()) {
-                case R.id.cbPrivacyPolicy:
-                    isCheckedPrivacyPolicy = isChecked;
-                    break;
-                case R.id.cbTermsandCondition:
-                    isCheckedTerms = isChecked;
-                    break;
-
+            int id = compoundButton.getId();
+            if (id == R.id.cbPrivacyPolicy) {
+                isCheckedPrivacyPolicy = isChecked;
+            } else if (id == R.id.cbTermsandCondition) {
+                isCheckedTerms = isChecked;
             }
         }
     }

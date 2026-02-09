@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.customview.CustomTextView;
@@ -162,44 +162,32 @@ public class CalculatorActivity extends BaseActivity implements View.OnClickList
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-
-            case R.id.fcl_tvSeed:
-                isSeedRate = true;
-                clearAllInput();
-                mLlResultContainer.setVisibility(View.GONE);
-                mLlInputContainer.setVisibility(View.VISIBLE);
+        int id = view.getId();
+        if (id == R.id.fcl_tvSeed) {
+            isSeedRate = true;
+            clearAllInput();
+            mLlResultContainer.setVisibility(View.GONE);
+            mLlInputContainer.setVisibility(View.VISIBLE);
+            showSeedRateCalc();
+        } else if (id == R.id.fcl_tvLossInRate) {
+            isSeedRate = false;
+            clearAllInput();
+            mLlResultContainer.setVisibility(View.GONE);
+            mLlInputContainer.setVisibility(View.VISIBLE);
+            showLossWeightCalc();
+        } else if (id == R.id.fcl_tvCalculate) {
+            validateInputs();
+        } else if (id == R.id.fcl_tvClear) {
+            clearAllInput();
+        } else if (id == R.id.fcl_tvRestart) {
+            clearAllInput();
+            mLlResultContainer.setVisibility(View.GONE);
+            mLlInputContainer.setVisibility(View.VISIBLE);
+            if (isSeedRate) {
                 showSeedRateCalc();
-                break;
-
-            case R.id.fcl_tvLossInRate:
-                isSeedRate = false;
-                clearAllInput();
-                mLlResultContainer.setVisibility(View.GONE);
-                mLlInputContainer.setVisibility(View.VISIBLE);
+            } else {
                 showLossWeightCalc();
-                break;
-
-            case R.id.fcl_tvCalculate:
-                validateInputs();
-                break;
-
-            case R.id.fcl_tvClear:
-
-                clearAllInput();
-                break;
-
-            case R.id.fcl_tvRestart:
-
-                clearAllInput();
-                mLlResultContainer.setVisibility(View.GONE);
-                mLlInputContainer.setVisibility(View.VISIBLE);
-                if (isSeedRate) {
-                    showSeedRateCalc();
-                } else {
-                    showLossWeightCalc();
-                }
-                break;
+            }
         }
     }
 

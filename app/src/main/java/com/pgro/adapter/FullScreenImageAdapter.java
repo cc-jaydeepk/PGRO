@@ -13,7 +13,7 @@ import com.bumptech.glide.Glide;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.customview.TouchImageView;
 
 import java.util.ArrayList;

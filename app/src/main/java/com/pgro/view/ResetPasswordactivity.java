@@ -22,7 +22,7 @@ import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.LoginRequestVo;
@@ -84,16 +84,13 @@ public class ResetPasswordactivity extends AppCompatActivity implements View.OnC
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnCodeSubmit:
-                validateInputs();
+        int id = view.getId();
+        if (id == R.id.btnCodeSubmit) {
+            validateInputs();
                /* Intent intent = new Intent(OTPVarificationActivity.this, ResetPasswordactivity.class);
                 startActivity(intent);*/
-                break;
-            case R.id.btnCancel:
-                finish();
-                break;
-
+        } else if (id == R.id.btnCancel) {
+            finish();
         }
     }
 

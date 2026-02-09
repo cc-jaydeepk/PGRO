@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 
 public class HomeFragment extends Fragment implements View.OnClickListener {
@@ -76,67 +76,37 @@ public class HomeFragment extends Fragment implements View.OnClickListener {
 
         Fragment fragment = null;
 
-        switch (v.getId()) {
-
-            case R.id.hf_llPeas:
-                fragment = new PeasFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_llBeans:
-                fragment = new FieldBeansFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_llViningPeas:
-                fragment = new ViningPeasFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_llPulses:
-                fragment = new OtherPulsesFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_llLegumes:
-                fragment = new OtherLegumesFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_llBeanSeedFly:
-                fragment = new PestsAndDiseaseFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_tvPests:
-                fragment = new PestsAndDiseaseFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_tvGrowthStage:
-                fragment = new GrowthStageLookupFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_tvCalculator:
-                fragment = new CalculatorFragment();
-                changeFragment(fragment);
-
-                break;
-
-            case R.id.hf_tvReports:
-                fragment = new ReportsFragment();
-                changeFragment(fragment);
-
-                break;
+        int id = v.getId();
+        if (id == R.id.hf_llPeas) {
+            fragment = new PeasFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_llBeans) {
+            fragment = new FieldBeansFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_llViningPeas) {
+            fragment = new ViningPeasFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_llPulses) {
+            fragment = new OtherPulsesFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_llLegumes) {
+            fragment = new OtherLegumesFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_llBeanSeedFly) {
+            fragment = new PestsAndDiseaseFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_tvPests) {
+            fragment = new PestsAndDiseaseFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_tvGrowthStage) {
+            fragment = new GrowthStageLookupFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_tvCalculator) {
+            fragment = new CalculatorFragment();
+            changeFragment(fragment);
+        } else if (id == R.id.hf_tvReports) {
+            fragment = new ReportsFragment();
+            changeFragment(fragment);
         }
     }
 

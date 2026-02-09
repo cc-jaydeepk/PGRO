@@ -11,7 +11,7 @@ import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import com.pgro.R;
+import com.pgro.app.R;
 
 public class TermsAndConditionActivity extends AppCompatActivity {
 

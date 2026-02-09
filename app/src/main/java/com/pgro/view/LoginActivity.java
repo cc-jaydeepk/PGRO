@@ -29,7 +29,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
@@ -97,19 +97,14 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener 
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.txtForgotPsw:
-                Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
-                startActivity(intent);
-                break;
-
-            case R.id.btnLogin:
-                validateInputs();
-                break;
-            case R.id.btnCancel:
-                finish();
-                break;
-
+        int id = view.getId();
+        if (id == R.id.txtForgotPsw) {
+            Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.btnLogin) {
+            validateInputs();
+        } else if (id == R.id.btnCancel) {
+            finish();
         }
     }
 

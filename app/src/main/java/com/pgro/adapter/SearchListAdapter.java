@@ -11,7 +11,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.dataBean.CategoryVo;
 import com.pgro.dataBean.CombiningPeasVo;
 import com.pgro.dataBean.FieldBeansVo;

@@ -27,7 +27,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
 import com.pgro.requestVo.ForgotPassRequestVo;
@@ -91,21 +91,15 @@ public class ForgotPasswordActivity extends AppCompatActivity implements View.On
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.btnSubmit:
-                /*;*/
-                validateInputs();
-                break;
-            case R.id.btnCancel:
-                finish();
-                break;
-            case R.id.txtReturnLogin:
-                // Intent intent = new Intent(ForgotPasswordActivity.this, LoginActivity.class);
-                //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                // startActivity(intent);
-                finish();
-                break;
-
+        int id = view.getId();
+        if (id == R.id.btnSubmit) {/*;*/
+            validateInputs();
+        } else if (id == R.id.btnCancel) {
+            finish();
+        } else if (id == R.id.txtReturnLogin) {// Intent intent = new Intent(ForgotPasswordActivity.this, LoginActivity.class);
+            //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            // startActivity(intent);
+            finish();
         }
     }
 

@@ -11,7 +11,8 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.pgro.R;
+
+import com.pgro.app.R;
 import com.pgro.dataBean.CategoryVo;
 
 import java.util.List;

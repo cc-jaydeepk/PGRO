@@ -16,12 +16,18 @@ import android.os.Build;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 
 import com.androidnetworking.AndroidNetworking;
@@ -30,7 +36,7 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.AnalyticsListener;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.fragment.CalculatorFragment;
@@ -483,6 +489,21 @@ public class Utils {
         }
 
         return toFormat.format(toDate);
+    }
+
+    public static void applyRootInsets(View rootview) {
+        // Apply system bar insets directly as padding on the supplied root view.
+        // This is suitable for layouts like the splash screen where the whole root
+        // container (and its background image) should sit inside the status/nav bars.
+        View root = rootview;
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        ViewCompat.requestApplyInsets(root);
     }
 }
 

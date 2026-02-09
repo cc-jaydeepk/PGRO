@@ -65,7 +65,7 @@ import com.google.android.gms.location.LocationServices;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.adapter.CropTypeAdapter;
 import com.pgro.adapter.PestDieaseDropDownAdapter;
 import com.pgro.adapter.PestDiseasAdapter;
@@ -400,7 +400,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             rowItems.add(item);
         }
         PestDieaseDropDownAdapter adapter = new PestDieaseDropDownAdapter(getActivity(),
-                R.layout.drop_down_item, R.id.title, rowItems);
+                R.layout.drop_down_item, R.id.text, rowItems);
         spinner.setAdapter(adapter);
         mPestSpinner.setVisibility(View.GONE);
 
@@ -411,7 +411,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mCategoryList.add(0, ccc);
 
         CropTypeAdapter adapterList = new CropTypeAdapter(getActivity(),
-                R.layout.simple_spinner_dropdown_item, R.id.title, mCategoryList);
+                R.layout.simple_spinner_dropdown_item, android.R.id.text1, mCategoryList);
         mSpinnercroptop.setAdapter(adapterList);
         mSpinnercroptop.setId(0);
         mSpinnercroptop.setSelection(0);
@@ -423,7 +423,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         mSoilTypeList.add(0, soilTypeZero);
 
         SoilTypeAdapter soilTypeAdapter = new SoilTypeAdapter(getActivity(),
-                R.layout.simple_spinner_dropdown_item, R.id.title, mSoilTypeList);
+                R.layout.simple_spinner_dropdown_item, android.R.id.text1, mSoilTypeList);
         mSoilTypeSpinner.setAdapter(soilTypeAdapter);
         //mSoilTypeSpinner.setId(0);
         //mSoilTypeSpinner.setSelection(0);
@@ -433,7 +433,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
         pestDiseaseVo.setName("Pest/Disease name if known");
         mPestDiseaseList.add(0, pestDiseaseVo);
         PestDiseasAdapter pestDiseasAdapter = new PestDiseasAdapter(getActivity(),
-                R.layout.simple_spinner_dropdown_item, R.id.title, mPestDiseaseList);
+                R.layout.simple_spinner_dropdown_item, android.R.id.text1, mPestDiseaseList);
         mSpinnerPestDiseasList.setAdapter(pestDiseasAdapter);
 
 
@@ -643,7 +643,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                                 pestDiseaseVo.setName("Pest/Disease name if known");
                                 mPestDiseaseList.add(0, pestDiseaseVo);
                                 PestDiseasAdapter pestDiseasAdapter = new PestDiseasAdapter(getActivity(),
-                                        R.layout.simple_spinner_dropdown_item, R.id.title, mPestDiseaseList);
+                                        R.layout.simple_spinner_dropdown_item, android.R.id.text1, mPestDiseaseList);
                                 mSpinnerPestDiseasList.setAdapter(pestDiseasAdapter);
 
 
@@ -698,62 +698,50 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-
-            case R.id.cra_ivGps:
-                LocationManager manager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
-                isGpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-                if (isGpsEnabled) {
-                    getGpsData();
-                } else {
-                    Utils.showDialog(getActivity(), getActivity().getString(R.string.app_name), "Please enable the GPS provider from Settings.", false, Constants.DLG_NO_ACTION, true);
-                }
-                break;
-            case R.id.cra_ivPostCode:
-
-                showPostCodeInput();
-                break;
-
-            case R.id.cra_ivCamera:
-
-                if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(getActivity(),
-                            new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                            REQUEST_CAMERA_PERMISSION);
-                } else {
-                    openCameraUpdate();
-                }
+        int id = view.getId();
+        if (id == R.id.cra_ivGps) {
+            LocationManager manager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+            isGpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+            if (isGpsEnabled) {
+                getGpsData();
+            } else {
+                Utils.showDialog(getActivity(), getActivity().getString(R.string.app_name), "Please enable the GPS provider from Settings.", false, Constants.DLG_NO_ACTION, true);
+            }
+        } else if (id == R.id.cra_ivPostCode) {
+            showPostCodeInput();
+        } else if (id == R.id.cra_ivCamera) {
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
+                    != PackageManager.PERMISSION_GRANTED ||
+                    ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                            != PackageManager.PERMISSION_GRANTED) {
+                // Request permissions from the Fragment so results are delivered to this fragment
+                requestPermissions(
+                        new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                        REQUEST_CAMERA_PERMISSION
+                );
+            } else {
+                openCameraUpdate();
+            }
 
                 /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     checkCameraPermission();
                 } else {
                     openCamera();
                 }*/
-                break;
-
-            case R.id.cra_ivGallery:
-                galleryIntent();
-                break;
-
-            case R.id.cra_ivPostCodeSubmit:
-                addPostCode();
-                break;
-
-            case R.id.cra_ivPostCodeCancel:
-                rlPostCodeInputContainer.setVisibility(View.GONE);
-                break;
-            case R.id.txtDrillDate:
-                showDatePickerDialog();
-                break;
-            case R.id.btnSubmit:
-                validateInputs();
-                break;
-            case R.id.btnCancel:
-                getActivity().onBackPressed();
-                // getActivity().finish();
-                // fhojhkogbmjoftuyirofvjdjbgv
-                break;
+        } else if (id == R.id.cra_ivGallery) {
+            galleryIntent();
+        } else if (id == R.id.cra_ivPostCodeSubmit) {
+            addPostCode();
+        } else if (id == R.id.cra_ivPostCodeCancel) {
+            rlPostCodeInputContainer.setVisibility(View.GONE);
+        } else if (id == R.id.txtDrillDate) {
+            showDatePickerDialog();
+        } else if (id == R.id.btnSubmit) {
+            validateInputs();
+        } else if (id == R.id.btnCancel) {
+            getActivity().onBackPressed();
+            // getActivity().finish();
+            // fhojhkogbmjoftuyirofvjdjbgv
         }
     }
 
@@ -1274,36 +1262,23 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     private void checkCameraPermission() {
-        if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
 
             // Should we show an explanation?
-            if (ActivityCompat.shouldShowRequestPermissionRationale(getActivity(),
-                    Manifest.permission.CAMERA)) {
-
-                // Show an explanation to the user *asynchronously* -- don't block
-                // this thread waiting for the user's response! After the user
-                // sees the explanation, try again to request the permission.
-
-                // Toast.makeText(this, "This permission is required to capture the picture from camera.", Toast.LENGTH_LONG).show();
+            if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
+                // Toast.makeText(getActivity(), "This permission is required to capture the picture from camera.", Toast.LENGTH_LONG).show();
                 requestPermissions(new String[]{Manifest.permission.CAMERA},
-                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+                        MY_PERMISSIONS_REQUEST_CAMERA_ACCESS);
 
             } else {
-
                 // No explanation needed, we can request the permission.
                 requestPermissions(new String[]{Manifest.permission.CAMERA},
-                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
-
-                // MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE is an
-                // app-defined int constant. The callback method gets the
-                // result of the request.
+                        MY_PERMISSIONS_REQUEST_CAMERA_ACCESS);
             }
 
         } else {
-
             Log.d("CreateReport", " checkCameraPermission else");
             openCamera();
-
         }
     }
 
@@ -1369,6 +1344,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 } else {
                     Toast.makeText(getActivity(), "Camera permission is required to use the camera.", Toast.LENGTH_SHORT).show();
                 }
+                return;
             }
             case MY_PERMISSIONS_REQUEST_CAMERA_ACCESS: {
                 // If request is cancelled, the result arrays are empty.
@@ -1589,7 +1565,7 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
 
     private void openCameraUpdate() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        if (takePictureIntent.resolveActivity(getActivity().getPackageManager()) != null) {
+        if (takePictureIntent.resolveActivity(requireActivity().getPackageManager()) != null) {
             File photoFile = null;
             try {
                 photoFile = createImageFile();
@@ -1599,8 +1575,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
             }
             if (photoFile != null) {
                 imageFile = photoFile;
-                photoURI = FileProvider.getUriForFile(getActivity(),
-                        getActivity().getPackageName() + ".provider",
+                photoURI = FileProvider.getUriForFile(requireContext(),
+                        requireContext().getPackageName() + ".provider",
                         photoFile);
                 takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
                 startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
@@ -1611,6 +1587,8 @@ public class CreateReportFragment extends Fragment implements View.OnClickListen
                 Uri photoUri = FileProvider.getUriForFile(getActivity(), getActivity().getPackageName() + ".provider", file1);
                 cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
             }*/
+        } else {
+            Toast.makeText(getActivity(), "No camera app found to handle image capture.", Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -11,7 +11,7 @@ import android.widget.TextView;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nostra13.universalimageloader.core.DisplayImageOptions;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.adapter.PestAndDiseasListAdapter;
 import com.pgro.adapter.ProductCategoryAdapter;
 import com.pgro.app.BaseActivity;

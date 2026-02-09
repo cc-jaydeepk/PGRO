@@ -48,7 +48,7 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationServices;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;
 import com.pgro.network.ApiConstants;
@@ -281,52 +281,33 @@ public class CreateReportActivity extends BaseActivity implements View.OnClickLi
     @Override
     public void onClick(View v) {
 
-        switch (v.getId()) {
-
-            case R.id.cra_ivGps:
-                LocationManager manager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-                isGpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-                if (isGpsEnabled) {
-                    getGpsData();
-                } else {
-                    Utils.showDialog(mContext, mContext.getString(R.string.app_name), "Please enable the GPS provider from Settings.", false, Constants.DLG_NO_ACTION, true);
-                }
-
-                break;
-
-            case R.id.cra_ivPostCode:
-
-                showPostCodeInput();
-                break;
-
-            case R.id.cra_ivCamera:
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    checkCameraPermission();
-                } else {
-                    openCamera();
-                }
-                break;
-
-            case R.id.cra_ivGallery:
-                galleryIntent();
-                break;
-
-            case R.id.cra_ivPostCodeSubmit:
-                addPostCode();
-                break;
-
-            case R.id.cra_ivPostCodeCancel:
-                rlPostCodeInputContainer.setVisibility(View.GONE);
-                break;
-
-            case R.id.cra_tvCancel:
-                Utils.showDialog(mContext, mContext.getString(R.string.app_name), "Do you want to cancel the Report?", true, Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS, true);
-                break;
-
-            case R.id.cra_tvSend:
-                validateInputs();
-                break;
+        int id = v.getId();
+        if (id == R.id.cra_ivGps) {
+            LocationManager manager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+            isGpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+            if (isGpsEnabled) {
+                getGpsData();
+            } else {
+                Utils.showDialog(mContext, mContext.getString(R.string.app_name), "Please enable the GPS provider from Settings.", false, Constants.DLG_NO_ACTION, true);
+            }
+        } else if (id == R.id.cra_ivPostCode) {
+            showPostCodeInput();
+        } else if (id == R.id.cra_ivCamera) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                checkCameraPermission();
+            } else {
+                openCamera();
+            }
+        } else if (id == R.id.cra_ivGallery) {
+            galleryIntent();
+        } else if (id == R.id.cra_ivPostCodeSubmit) {
+            addPostCode();
+        } else if (id == R.id.cra_ivPostCodeCancel) {
+            rlPostCodeInputContainer.setVisibility(View.GONE);
+        } else if (id == R.id.cra_tvCancel) {
+            Utils.showDialog(mContext, mContext.getString(R.string.app_name), "Do you want to cancel the Report?", true, Constants.DLG_ACTION_REPORT_SUBMIT_SUCCESS, true);
+        } else if (id == R.id.cra_tvSend) {
+            validateInputs();
         }
     }
 
@@ -583,13 +564,13 @@ public class CreateReportActivity extends BaseActivity implements View.OnClickLi
 
                 // Toast.makeText(this, "This permission is required to capture the picture from camera.", Toast.LENGTH_LONG).show();
                 requestPermissions(new String[]{Manifest.permission.CAMERA},
-                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+                        MY_PERMISSIONS_REQUEST_CAMERA_ACCESS);
 
             } else {
 
                 // No explanation needed, we can request the permission.
                 requestPermissions(new String[]{Manifest.permission.CAMERA},
-                        MY_PERMISSIONS_REQUEST_GET_FINE_LOCATION);
+                        MY_PERMISSIONS_REQUEST_CAMERA_ACCESS);
 
                 // MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE is an
                 // app-defined int constant. The callback method gets the

@@ -6,7 +6,7 @@ import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.util.Log;
 
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.util.Utils;
 
 public class CustomTextView extends androidx.appcompat.widget.AppCompatTextView {

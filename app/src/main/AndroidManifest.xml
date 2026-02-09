@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.pgro">
+    package="com.pgro.app">
+
+    <!-- Declare external intents we query (needed when targeting newer Android versions) -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -15,7 +26,7 @@
     <uses-feature android:name="android.hardware.camera" />
 
     <application
-        android:name=".app.PGROApplication"
+        android:name=".PGROApplication"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/ic_launcher"
@@ -28,7 +39,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:node="merge">
         <activity
-            android:name=".view.SplashActivity"
+            android:name="com.pgro.view.SplashActivity"
             android:exported="true"
             android:screenOrientation="nosensor"
             android:theme="@style/Theme.AppCompat.NoActionBar.FullScreen">
@@ -39,63 +50,63 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".app.BaseActivity"
+            android:name=".BaseActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="nosensor"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".view.CreateReportActivity"
+            android:name="com.pgro.view.CreateReportActivity"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".view.MainActivity"
+            android:name="com.pgro.view.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:launchMode="singleTask" />
         <activity
-            android:name=".view.RegisterUpdateActivity"
+            android:name="com.pgro.view.RegisterUpdateActivity"
             android:exported="false" />
         <activity
-            android:name=".view.LoginActivity"
+            android:name="com.pgro.view.LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".view.LandingActivity"
+            android:name="com.pgro.view.LandingActivity"
             android:exported="false" />
         <activity
-            android:name=".view.ForgotPasswordActivity"
+            android:name="com.pgro.view.ForgotPasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".view.OTPVarificationActivity"
+            android:name="com.pgro.view.OTPVarificationActivity"
             android:exported="false" />
         <activity
-            android:name=".view.ResetPasswordactivity"
+            android:name="com.pgro.view.ResetPasswordactivity"
             android:exported="false" />
         <activity
-            android:name=".view.ChangePasswordActivity"
+            android:name="com.pgro.view.ChangePasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".view.PrivacyPolicyActivity"
+            android:name="com.pgro.view.PrivacyPolicyActivity"
             android:exported="false" />
         <activity
-            android:name=".view.TermsAndConditionActivity"
+            android:name="com.pgro.view.TermsAndConditionActivity"
             android:exported="false" />
         <activity
-            android:name=".view.MyProfileActivity"
+            android:name="com.pgro.view.MyProfileActivity"
             android:exported="false" />
-        <activity android:name=".view.RegistrationActivity" />
-        <activity android:name=".view.PeasVarietyActivity" />
-        <activity android:name=".view.PeasProductsActivity" />
-        <activity android:name=".view.FieldBeansVarietyActivity" />
-        <activity android:name=".view.FieldBeansProductActivity" />
-        <activity android:name=".view.ViningPeasMaturityActivity" />
-        <activity android:name=".view.ViningPeasProductActivity" />
-        <activity android:name=".view.CmsProductActivity" />
-        <activity android:name=".view.PestAndDiseaseActivity" />
-        <activity android:name=".view.PestsAndDiseaseDetailActivity" />
-        <activity android:name=".view.ReportDetailActivity" />
-        <activity android:name=".view.FulImageSwipeActivity" />
-        <activity android:name=".view.GrowthStageDetailActivity" />
-        <activity android:name=".view.SearchActivity" />
-        <activity android:name=".view.HelpActivity" />
-        <activity android:name=".view.CalculatorActivity" />
+        <activity android:name="com.pgro.view.RegistrationActivity" />
+        <activity android:name="com.pgro.view.PeasVarietyActivity" />
+        <activity android:name="com.pgro.view.PeasProductsActivity" />
+        <activity android:name="com.pgro.view.FieldBeansVarietyActivity" />
+        <activity android:name="com.pgro.view.FieldBeansProductActivity" />
+        <activity android:name="com.pgro.view.ViningPeasMaturityActivity" />
+        <activity android:name="com.pgro.view.ViningPeasProductActivity" />
+        <activity android:name="com.pgro.view.CmsProductActivity" />
+        <activity android:name="com.pgro.view.PestAndDiseaseActivity" />
+        <activity android:name="com.pgro.view.PestsAndDiseaseDetailActivity" />
+        <activity android:name="com.pgro.view.ReportDetailActivity" />
+        <activity android:name="com.pgro.view.FulImageSwipeActivity" />
+        <activity android:name="com.pgro.view.GrowthStageDetailActivity" />
+        <activity android:name="com.pgro.view.SearchActivity" />
+        <activity android:name="com.pgro.view.HelpActivity" />
+        <activity android:name="com.pgro.view.CalculatorActivity" />
 
         <!--<meta-data
             android:name="io.fabric.ApiKey"

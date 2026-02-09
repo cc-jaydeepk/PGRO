@@ -3,7 +3,7 @@ package com.pgro.view;
 import android.os.Bundle;
 import androidx.viewpager.widget.ViewPager;
 
-import com.pgro.R;
+import com.pgro.app.R;
 import com.pgro.adapter.FullScreenImageAdapter;
 import com.pgro.app.BaseActivity;
 import com.pgro.app.Constants;

@@ -8,7 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.pgro.R;
+import com.pgro.app.R;
 
 public class NotesFragment extends Fragment {
 

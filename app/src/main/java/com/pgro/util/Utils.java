@@ -505,6 +505,11 @@ public class Utils {
 
         ViewCompat.requestApplyInsets(root);
     }
+
+    public void add()
+    {
+        int c = 1+2;
+    }
 }
 
 

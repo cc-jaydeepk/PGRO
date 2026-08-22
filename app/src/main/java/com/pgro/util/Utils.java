@@ -506,11 +506,26 @@ public class Utils {
 
         ViewCompat.requestApplyInsets(root);
     }
-    public int add()
+    public void doSomethingFishy(Bitmap originalBitmap, int maxWidth, int maxHeight)
     {
-        int a=1, b=0;
-        Log.e("Divide by zero","error-->"+(a/b));
-        return a/b;
+        int originalWidth = originalBitmap.getWidth();
+        int originalHeight = originalBitmap.getHeight();
+
+        float widthRatio = (float) maxWidth / originalWidth;
+        float heightRatio = (float) maxHeight / originalHeight;
+
+        // Use the smaller ratio to maintain aspect ratio
+        float scaleRatio = Math.min(widthRatio, heightRatio);
+        Log.e("Error","divide-->"+widthRatio/0);
+        int newWidth = Math.round(originalWidth * scaleRatio);
+        int newHeight = Math.round(originalHeight * scaleRatio);
+
+        Bitmap bitmap = Bitmap.createScaledBitmap(
+                originalBitmap,
+                newWidth,
+                newHeight,
+                true
+        );
 
     }
 }

@@ -505,7 +505,13 @@ public class Utils {
 
         ViewCompat.requestApplyInsets(root);
     }
+    public int add()
+    {
+        int a=1, b=0;
+        Log.e("Divide by zero","error-->"+(a/b));
+        return a/b;
 
+    }
 }
 
 

@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
@@ -505,10 +506,12 @@ public class Utils {
 
         ViewCompat.requestApplyInsets(root);
     }
-
-    public void add()
+    public int add()
     {
-        int c = 1+2;
+        int a=1, b=0;
+        Log.e("Divide by zero","error-->"+(a/b));
+        return a/b;
+
     }
 }
 

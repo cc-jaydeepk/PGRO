@@ -107,6 +107,9 @@
         <activity android:name="com.pgro.view.SearchActivity" />
         <activity android:name="com.pgro.view.HelpActivity" />
         <activity android:name="com.pgro.view.CalculatorActivity" />
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="6c9c7b91de8305279b24097788fb1ff06c6aa11a" />
 
         <!--<meta-data
             android:name="io.fabric.ApiKey"

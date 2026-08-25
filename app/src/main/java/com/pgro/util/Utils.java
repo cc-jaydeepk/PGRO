@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
@@ -505,10 +506,27 @@ public class Utils {
 
         ViewCompat.requestApplyInsets(root);
     }
-
-    public void add()
+    public void doSomethingFishy(Bitmap originalBitmap, int maxWidth, int maxHeight)
     {
-        int c = 1+2;
+        int originalWidth = originalBitmap.getWidth();
+        int originalHeight = originalBitmap.getHeight();
+
+        float widthRatio = (float) maxWidth / originalWidth;
+        float heightRatio = (float) maxHeight / originalHeight;
+
+        // Use the smaller ratio to maintain aspect ratio
+        float scaleRatio = Math.min(widthRatio, heightRatio);
+        Log.e("Error","divide-->"+widthRatio/0);
+        int newWidth = Math.round(originalWidth * scaleRatio);
+        int newHeight = Math.round(originalHeight * scaleRatio);
+
+        Bitmap bitmap = Bitmap.createScaledBitmap(
+                originalBitmap,
+                newWidth,
+                newHeight,
+                true
+        );
+
     }
 }
 
